@@ -205,7 +205,22 @@
   </style>
 </head>
 
-<body>
+<body class="intro-playing">
+
+<!-- Five-second cinematic brand intro -->
+<div class="cinematic-intro" id="cinematicIntro" role="status" aria-label="Landmark Estates introduction">
+  <div class="intro-light intro-light-one"></div>
+  <div class="intro-light intro-light-two"></div>
+  <div class="intro-content">
+    <div class="intro-overline">A NEW WAY TO LIVE</div>
+    <div class="intro-monogram" aria-hidden="true">L<span>E</span></div>
+    <div class="intro-brand">LANDMARK <span>ESTATES</span></div>
+    <div class="intro-rule"></div>
+    <div class="intro-tagline">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
+  </div>
+  <div class="intro-bottom">YOUR FUTURE STARTS HERE</div>
+  <button class="intro-skip" id="introSkip" type="button">SKIP INTRO <span>›</span></button>
+</div>
 
 <div class="ambient-glow"></div>
 
@@ -612,6 +627,24 @@
   "use strict";
 
   const byId = (id) => document.getElementById(id);
+
+  // Run the cinematic brand intro for five seconds on each page load.
+  const cinematicIntro = byId("cinematicIntro");
+  const finishIntro = () => {
+    if (!cinematicIntro || cinematicIntro.classList.contains("intro-finished")) return;
+    cinematicIntro.classList.add("intro-finished");
+    document.body.classList.remove("intro-playing");
+    window.setTimeout(() => cinematicIntro.remove(), 750);
+  };
+  if (cinematicIntro) {
+    const skipIntro = byId("introSkip");
+    if (skipIntro) skipIntro.addEventListener("click", finishIntro);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishIntro();
+    } else {
+      window.setTimeout(finishIntro, 5000);
+    }
+  }
 
   // Optional content file: keep the built-in HTML if it is unavailable.
   async function loadWebsiteContent() {
