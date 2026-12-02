@@ -1213,3 +1213,136 @@ html, body {
   .nav .logo.logo-image { width: 148px; flex-basis: 148px; }
   .nav .logo.logo-image img { max-height: 42px; }
 }
+
+
+/* Five-second cinematic brand intro */
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f7f4ec;
+  background: radial-gradient(ellipse at 50% 48%, #142b43 0%, #091522 48%, #03070c 100%);
+  opacity: 1;
+  visibility: visible;
+}
+.cinematic-intro::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0 35%, rgba(218,190,133,.12) 42%, transparent 50% 85%, rgba(30,92,160,.12) 92%, transparent);
+  animation: introOrbit 9s linear infinite;
+}
+.intro-light {
+  position: absolute;
+  width: min(70vw, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .2;
+  pointer-events: none;
+}
+.intro-light-one { background: #b88b3b; left: -25%; top: -35%; animation: introGlow 4s ease-in-out infinite alternate; }
+.intro-light-two { background: #145ca0; right: -25%; bottom: -40%; animation: introGlow 4s ease-in-out infinite alternate-reverse; }
+.intro-content {
+  position: relative;
+  z-index: 1;
+  width: min(90vw, 850px);
+  text-align: center;
+  animation: introReveal 1.4s cubic-bezier(.2,.75,.2,1) both;
+}
+.intro-overline {
+  margin-bottom: 22px;
+  color: #d8bd82;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .38em;
+}
+.intro-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(218,190,133,.8);
+  border-radius: 50%;
+  color: #e2c889;
+  font-family: Georgia, serif;
+  font-size: 46px;
+  box-shadow: 0 0 38px rgba(218,190,133,.16), inset 0 0 24px rgba(218,190,133,.08);
+}
+.intro-monogram span { color: #fff; font-style: italic; }
+.intro-brand {
+  font-size: clamp(27px, 6vw, 62px);
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.15;
+}
+.intro-brand span { color: #d8bd82; }
+.intro-rule {
+  width: 0;
+  height: 1px;
+  margin: 24px auto 18px;
+  background: linear-gradient(90deg, transparent, #d8bd82, transparent);
+  animation: introRule 1.1s .65s ease forwards;
+}
+.intro-tagline {
+  color: #d8bd82;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .32em;
+  opacity: 0;
+  animation: introText .8s 1s ease forwards;
+}
+.intro-tagline i { padding: 0 8px; color: #fff; font-style: normal; }
+.intro-bottom {
+  position: absolute;
+  bottom: 9%;
+  color: rgba(255,255,255,.58);
+  font-size: 10px;
+  letter-spacing: .3em;
+  animation: introText 1s 1.3s ease both;
+}
+.intro-skip {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 2;
+  padding: 10px 14px;
+  border: 1px solid rgba(218,190,133,.45);
+  border-radius: 30px;
+  color: #e8d4a6;
+  background: rgba(4,10,17,.45);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+.intro-skip span { padding-left: 8px; font-size: 16px; }
+body.intro-playing { overflow: hidden; }
+.cinematic-intro.intro-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+@keyframes introReveal {
+  from { opacity: 0; transform: translateY(28px) scale(.94); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes introRule { to { width: min(65vw, 330px); } }
+@keyframes introText { to { opacity: 1; } }
+@keyframes introOrbit { to { transform: rotate(360deg); } }
+@keyframes introGlow { to { transform: scale(1.3); opacity: .32; } }
+@media (max-width: 600px) {
+  .intro-monogram { width: 70px; height: 70px; font-size: 38px; }
+  .intro-overline { font-size: 9px; letter-spacing: .28em; }
+  .intro-tagline { font-size: 10px; letter-spacing: .2em; }
+  .intro-bottom { font-size: 8px; letter-spacing: .2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro, .cinematic-intro * { animation: none !important; transition: none !important; }
+}
