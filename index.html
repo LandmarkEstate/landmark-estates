@@ -119,6 +119,89 @@
         padding: 13px 17px;
       }
     }
+  
+    /* Landmark Estates location popup */
+    .location-widget {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 99998;
+      font-family: 'Inter', sans-serif;
+    }
+    .location-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 1px solid rgba(212, 175, 55, .65);
+      border-radius: 50px;
+      background: #101820;
+      color: #f3d27a;
+      font: 600 14px 'Inter', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0,0,0,.24);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .location-toggle:hover {
+      background: #1a2935;
+      transform: translateY(-3px);
+    }
+    .location-toggle i { font-size: 17px; }
+    .location-panel {
+      display: none;
+      width: min(330px, calc(100vw - 40px));
+      margin-bottom: 12px;
+      padding: 20px;
+      border: 1px solid rgba(212, 175, 55, .45);
+      border-radius: 16px;
+      background: #101820;
+      color: #fff;
+      box-shadow: 0 12px 35px rgba(0,0,0,.3);
+    }
+    .location-panel.open { display: block; animation: locationPopupIn .22s ease-out; }
+    .location-panel h3 {
+      margin: 0 28px 10px 0;
+      color: #f3d27a;
+      font-size: 16px;
+    }
+    .location-panel p {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .location-panel a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #101820;
+      background: #d8b45a;
+      padding: 11px 15px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .location-close {
+      float: right;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @keyframes locationPopupIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      .location-widget { left: 12px; bottom: 15px; }
+      .location-toggle { padding: 12px 15px; font-size: 12px; }
+      .location-panel { width: min(300px, calc(100vw - 32px)); }
+    }
+
   </style>
 </head>
 
@@ -487,6 +570,27 @@
 
 </div>
 
+
+<!-- Floating office location popup -->
+<div class="location-widget" id="locationWidget">
+  <div class="location-panel" id="locationPanel" aria-hidden="true">
+    <button class="location-close" id="locationClose" type="button" aria-label="Close location details">&times;</button>
+    <h3>KHELYA PROFESSIONAL</h3>
+    <p>1636, 22nd Main Road, 40th Cross Road,<br>
+      4th T Block East, Jayanagar,<br>
+      Bengaluru, Karnataka 560041</p>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=KHELYA+PROFESSIONAL%2C+1636%2C+22nd+Main+Road%2C+40th+Cross+Road%2C+4th+T+Block+East%2C+Jayanagar%2C+Bengaluru%2C+Karnataka+560041"
+       target="_blank" rel="noopener noreferrer">
+      GET DIRECTIONS <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+  <button class="location-toggle" id="locationToggle" type="button"
+          aria-expanded="false" aria-controls="locationPanel">
+    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+    <span>OUR LOCATION</span>
+  </button>
+</div>
+
 <!-- Single WhatsApp Floating Button -->
 <a
   href="https://wa.me/918861946113?text=Hello%20Landmark%20Estates%2C%20I%20am%20interested%20in%20your%20properties."
@@ -648,6 +752,31 @@
         status.textContent = "WhatsApp will open in a new tab. Press Send in WhatsApp to submit your enquiry.";
       }
       window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  }
+
+
+  // Floating office location popup.
+  const locationToggle = byId("locationToggle");
+  const locationPanel = byId("locationPanel");
+  const locationClose = byId("locationClose");
+  function setLocationPanel(open) {
+    if (!locationToggle || !locationPanel) return;
+    locationPanel.classList.toggle("open", open);
+    locationPanel.setAttribute("aria-hidden", String(!open));
+    locationToggle.setAttribute("aria-expanded", String(open));
+  }
+  if (locationToggle && locationPanel) {
+    locationToggle.addEventListener("click", () => {
+      setLocationPanel(!locationPanel.classList.contains("open"));
+    });
+    if (locationClose) locationClose.addEventListener("click", () => setLocationPanel(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setLocationPanel(false);
+    });
+    document.addEventListener("click", (event) => {
+      const widget = byId("locationWidget");
+      if (widget && !widget.contains(event.target)) setLocationPanel(false);
     });
   }
 
