@@ -996,3 +996,123 @@ html, body {
   }
   .card-arrow { grid-column: 3; grid-row: 1; margin: 0; }
 }
+
+
+/* FINAL PHONE-FIRST HERO RESET */
+.hero, .hero-content, .hero-top, .hero-showcase, .hero-main, #featureCards {
+  box-sizing: border-box;
+}
+.hero-content {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.hero-showcase {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.hero-main {
+  display: block !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  padding: 30px 0 36px !important;
+}
+#featureCards {
+  position: static !important;
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+#featureCards .glass-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+  #featureCards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .hero {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 34px 18px 30px !important;
+    overflow: visible !important;
+  }
+  .hero-content { display: block !important; }
+  .hero-top { width: 100% !important; }
+  .hero-tagline { font-size: 11px !important; letter-spacing: 2px !important; }
+  .hero-main { padding: 26px 0 30px !important; }
+  .hero-headline {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(38px, 11vw, 54px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -1.8px !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  .hero-sub {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+  .hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 12px !important;
+    margin-top: 24px !important;
+  }
+  .hero-actions .btn {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+  }
+  #featureCards {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    margin-top: 6px !important;
+  }
+  #featureCards .glass-card {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) 20px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 18px !important;
+    min-height: 112px !important;
+  }
+  #featureCards .glass-card-icon { grid-column: 1; }
+  #featureCards .glass-card-copy { grid-column: 2; min-width: 0; }
+  #featureCards .glass-card-copy h3 {
+    margin: 0 0 6px !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+  #featureCards .glass-card-copy p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: break-word !important;
+  }
+  #featureCards .card-arrow { grid-column: 3; }
+}
+@media (max-width: 360px) {
+  .hero { padding-left: 14px !important; padding-right: 14px !important; }
+  .hero-headline { font-size: 36px !important; }
+  #featureCards .glass-card { padding: 14px !important; }
+}
