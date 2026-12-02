@@ -499,177 +499,168 @@
 </a>
 
 <script>
-  // Load content from content.json
+(() => {
+  "use strict";
+
+  const byId = (id) => document.getElementById(id);
+
+  // Optional content file: keep the built-in HTML if it is unavailable.
   async function loadWebsiteContent() {
     try {
-      const response = await fetch("content.json");
-
-      if (!response.ok) {
-        throw new Error("Could not load content.json");
-      }
-
+      const response = await fetch("./content.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("content.json returned " + response.status);
       const data = await response.json();
 
-      if (data.brand && data.brandSuffix) {
-        const brand = document.getElementById("brand");
-        brand.innerHTML =
-          `${data.brand} <span class="dot"></span> ${data.brandSuffix}`;
+      const brand = byId("brand");
+      if (brand && data.brand && data.brandSuffix) {
+        brand.replaceChildren(
+          document.createTextNode(data.brand + " "),
+          Object.assign(document.createElement("span"), { className: "dot" }),
+          document.createTextNode(" " + data.brandSuffix)
+        );
       }
 
-      if (data.tagline) {
-        document.getElementById("tagline").textContent = data.tagline;
+      if (data.tagline && byId("tagline")) byId("tagline").textContent = data.tagline;
+      if (data.description && byId("description")) byId("description").textContent = data.description;
+      if (data.secondaryButton && byId("secondaryButton")) {
+        byId("secondaryButton").textContent = data.secondaryButton;
       }
 
-      if (Array.isArray(data.headline) && data.headline.length >= 2) {
-        const headline = document.getElementById("headline");
-        headline.replaceChildren();
-
-        headline.append(document.createTextNode(data.headline[0]));
-
-        const lineBreak = document.createElement("br");
-        headline.appendChild(lineBreak);
-
+      if (Array.isArray(data.headline) && data.headline.length >= 2 && byId("headline")) {
+        const headline = byId("headline");
         const secondLine = document.createElement("span");
         secondLine.className = "light";
-        secondLine.textContent = data.headline[1];
-        headline.appendChild(secondLine);
+        secondLine.textContent = String(data.headline[1]);
+        headline.replaceChildren(
+          document.createTextNode(String(data.headline[0])),
+          document.createElement("br"),
+          secondLine
+        );
       }
 
-      if (data.description) {
-        document.getElementById("description").textContent =
-          data.description;
+      if (data.primaryButton && byId("primaryButton")) {
+        const primary = byId("primaryButton");
+        const arrow = primary.querySelector("i");
+        primary.textContent = data.primaryButton + " ";
+        if (arrow) primary.appendChild(arrow);
       }
 
-      if (data.primaryButton) {
-        const primary = document.getElementById("primaryButton");
-        primary.innerHTML =
-          `${data.primaryButton} <i class="fas fa-arrow-right"></i>`;
-      }
-
-      if (data.secondaryButton) {
-        document.getElementById("secondaryButton").textContent =
-          data.secondaryButton;
-      }
-
-      // Build feature cards safely
-      if (Array.isArray(data.cards)) {
-        const container = document.getElementById("featureCards");
+      if (Array.isArray(data.cards) && byId("featureCards")) {
+        const container = byId("featureCards");
         container.replaceChildren();
-
-        data.cards.forEach(card => {
+        data.cards.forEach((card) => {
           const cardElement = document.createElement("div");
           cardElement.className = "glass-card";
 
           const iconBox = document.createElement("div");
           iconBox.className = "glass-card-icon";
-
           const icon = document.createElement("i");
-          icon.className = card.icon || "fas fa-building";
+          icon.className = typeof card.icon === "string" ? card.icon : "fas fa-building";
+          icon.setAttribute("aria-hidden", "true");
           iconBox.appendChild(icon);
 
           const copy = document.createElement("div");
           copy.className = "glass-card-copy";
-
           const title = document.createElement("h3");
           title.textContent = card.title || "";
-
           const description = document.createElement("p");
           description.textContent = card.description || "";
-
           copy.append(title, description);
 
           const arrowBox = document.createElement("div");
           arrowBox.className = "card-arrow";
-          arrowBox.innerHTML = '<i class="fas fa-arrow-right"></i>';
+          const arrow = document.createElement("i");
+          arrow.className = "fas fa-arrow-right";
+          arrow.setAttribute("aria-hidden", "true");
+          arrowBox.appendChild(arrow);
 
           cardElement.append(iconBox, copy, arrowBox);
           container.appendChild(cardElement);
         });
       }
-
     } catch (error) {
-      console.warn("Using built-in website content:", error.message);
+      console.warn("Using built-in website content:", error);
     }
   }
 
   loadWebsiteContent();
 
-  // Mobile navigation
-  const hamburger = document.getElementById("hamburger");
-  const navLinks = document.getElementById("navLinks");
-
-  hamburger.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-
-    hamburger.classList.toggle("active", isOpen);
-    hamburger.setAttribute("aria-expanded", String(isOpen));
-    document.body.style.overflow = isOpen ? "hidden" : "";
-  });
-
-  navLinks.addEventListener("click", event => {
-    if (event.target.closest("a")) {
-      navLinks.classList.remove("open");
-      hamburger.classList.remove("active");
-      hamburger.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    }
-  });
-
-  // Enquiry form: opens WhatsApp with customer details
-  document.getElementById("enquiryForm").addEventListener("submit", event => {
-    event.preventDefault();
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const property = document.getElementById("propertyType").value;
-    const message = document.getElementById("customerMessage").value.trim();
-
-    if (!name || !phone || !property) {
-      document.getElementById("formMessage").textContent =
-        "Please complete all required fields.";
-      return;
-    }
-
-    const whatsappMessage =
-      `Hello Landmark Estates!\n\n` +
-      `I would like to enquire about a property.\n\n` +
-      `Name: ${name}\n` +
-      `Phone: ${phone}\n` +
-      `Property: ${property}\n` +
-      `Message: ${message || "No additional message"}\n\n` +
-      `Please contact me.`;
-
-    const whatsappURL =
-      "https://wa.me/918861946113?text=" +
-      encodeURIComponent(whatsappMessage);
-
-    document.getElementById("formMessage").textContent =
-      "Opening WhatsApp. Please press Send to submit your enquiry.";
-
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-  });
-
-  // Hero parallax animation
-  const hero = document.querySelector(".hero");
-
-  if (hero) {
-    const parallaxStyle = document.createElement("style");
-    document.head.appendChild(parallaxStyle);
-
-    hero.style.setProperty("--parallax-y", "0px");
-
-    window.addEventListener("scroll", () => {
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        hero.style.setProperty(
-          "--parallax-y",
-          `${window.scrollY * 0.15}px`
-        );
-      }
-    }, { passive: true });
-
-    parallaxStyle.textContent =
-      ".hero::before { transform: translateY(var(--parallax-y, 0px)); }";
+  // Mobile navigation.
+  const hamburger = byId("hamburger");
+  const navLinks = byId("navLinks");
+  function closeNavigation() {
+    if (!hamburger || !navLinks) return;
+    navLinks.classList.remove("open");
+    hamburger.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
   }
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      hamburger.classList.toggle("active", isOpen);
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeNavigation();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeNavigation();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeNavigation();
+    });
+  }
+
+  // Enquiry form opens a pre-filled WhatsApp message.
+  const enquiryForm = byId("enquiryForm");
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!enquiryForm.reportValidity()) return;
+
+      const name = byId("customerName")?.value.trim() || "";
+      const phone = byId("customerPhone")?.value.trim() || "";
+      const property = byId("propertyType")?.value || "";
+      const message = byId("customerMessage")?.value.trim() || "";
+      const status = byId("formMessage");
+
+      if (!name || !phone || !property) {
+        if (status) status.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      const whatsappMessage =
+        "Hello Landmark Estates!\n\n" +
+        "I would like to enquire about a property.\n\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Property: " + property + "\n" +
+        "Message: " + (message || "No additional message") + "\n\n" +
+        "Please contact me.";
+
+      const whatsappURL =
+        "https://wa.me/918861946113?text=" + encodeURIComponent(whatsappMessage);
+
+      if (status) {
+        status.textContent = "WhatsApp will open in a new tab. Press Send in WhatsApp to submit your enquiry.";
+      }
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Lightweight hero parallax; disabled for reduced-motion preferences.
+  const hero = document.querySelector(".hero");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (hero && !reduceMotion.matches) {
+    const updateParallax = () => {
+      hero.style.setProperty("--parallax-y", (window.scrollY * 0.12) + "px");
+    };
+    window.addEventListener("scroll", updateParallax, { passive: true });
+  }
+})();
 </script>
 
 </body>
