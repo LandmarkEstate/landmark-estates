@@ -1179,3 +1179,37 @@ html, body {
   }
   .property-image-card .property-category-image { transform: none; }
 }
+
+
+/* Landmark Estates supplied 3D logo */
+.nav .logo.logo-image {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 250px;
+  width: 250px;
+  max-width: 34vw;
+  min-width: 0;
+  height: auto;
+  line-height: 0;
+  text-decoration: none;
+}
+.nav .logo.logo-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 66px;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 900px) {
+  .nav .logo.logo-image { width: 215px; flex-basis: 215px; max-width: calc(100% - 64px); }
+  .nav .logo.logo-image img { max-height: 58px; }
+}
+@media (max-width: 600px) {
+  .nav .logo.logo-image { width: 175px; flex-basis: 175px; max-width: calc(100% - 58px); }
+  .nav .logo.logo-image img { max-height: 48px; }
+}
+@media (max-width: 360px) {
+  .nav .logo.logo-image { width: 148px; flex-basis: 148px; }
+  .nav .logo.logo-image img { max-height: 42px; }
+}
