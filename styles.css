@@ -1,355 +1,280 @@
 
 /* ==========================================
-   LANDMARK ESTATES - FULL WEBSITE RESPONSIVE
-   Desktop, Laptop, Tablet and Mobile
+   LANDMARK ESTATES - STEP 2
+   NEW SECTIONS & RESPONSIVE FIXES
 ========================================== */
 
-/* General responsive protection */
+/* General protection */
 html {
-  width: 100%;
-  overflow-x: hidden;
   scroll-behavior: smooth;
+  scroll-padding-top: 30px;
 }
 
 body {
-  width: 100%;
   overflow-x: hidden;
 }
 
-img, video, iframe {
+img, video {
   max-width: 100%;
 }
 
-/* Large desktop */
-@media (min-width: 1400px) {
-  .main-wrapper {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-  .hero-content {
-    padding: 70px;
-  }
+/* New website sections */
+.site-section {
+  position: relative;
+  margin-top: 20px;
+  padding: 70px 8%;
+  border-radius: 28px;
+  overflow: hidden;
 }
 
-/* Laptop and small desktop */
-@media (max-width: 1100px) {
-  .nav {
-    padding: 12px 22px;
-  }
+.section-heading {
+  max-width: 750px;
+  margin-bottom: 35px;
+}
 
-  .nav-links {
-    gap: 20px;
-  }
+.section-heading > span {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
 
-  .logo {
-    font-size: 1.15rem;
-  }
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 15px;
+}
 
-  .floating-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.section-heading p,
+.site-section > p {
+  font-size: 1rem;
+  line-height: 1.8;
+}
 
-  .hero-content {
-    padding: 45px;
-  }
+/* Section cards */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.section-card {
+  min-width: 0;
+  padding: 28px;
+  border-radius: 18px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.section-card h3 {
+  margin: 12px 0;
+  font-size: 1.2rem;
+}
+
+.section-card p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+.section-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Contact section */
+.enquiry-form {
+  width: 100%;
+  max-width: 650px;
+  display: grid;
+  gap: 12px;
+  padding: 30px;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.enquiry-form label {
+  font-size: .9rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 16px;
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+  border-color: #b99a58;
+}
+
+.enquiry-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.enquiry-form button {
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+#formMessage {
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
+/* WhatsApp button */
+.whatsapp-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 50px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+  transition: transform .3s ease, background .3s ease;
+}
+
+.whatsapp-button i {
+  font-size: 23px;
+}
+
+.whatsapp-button:hover {
+  background: #1ebe5d;
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+/* Navigation interaction */
+.nav-links a {
+  cursor: pointer;
+}
+
+.hamburger {
+  cursor: pointer;
+}
+
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+}
+
+/* Footer links */
+.footer-links {
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  text-decoration: none;
 }
 
 /* Tablet */
 @media (max-width: 900px) {
-  .main-wrapper {
-    padding: 14px 14px 35px;
+  .site-section {
+    padding: 50px 28px;
+    border-radius: 24px;
   }
 
-  .nav {
-    position: relative;
-    z-index: 1000;
-    border-radius: 22px;
-    padding: 12px 18px;
+  .section-grid {
+    gap: 16px;
   }
 
-  .nav-links {
-    width: min(320px, 85vw);
-    max-width: 85vw;
-    height: 100vh;
-    height: 100dvh;
-    overflow-y: auto;
-  }
-
-  .nav-links.open {
-    right: 0;
-  }
-
-  .hero {
-    min-height: 650px;
-    border-radius: 28px;
-  }
-
-  .hero-content {
-    padding: 35px 28px;
-  }
-
-  .hero-headline {
-    font-size: clamp(2.8rem, 8vw, 4.5rem);
-    overflow-wrap: break-word;
-  }
-
-  .hero-main {
-    padding: 35px 0;
-  }
-
-  .floating-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .footer {
-    padding: 25px;
+  .section-card {
+    padding: 22px;
   }
 }
 
-/* Mobile phones */
+/* Mobile */
 @media (max-width: 600px) {
-  .main-wrapper {
-    padding: 10px 10px 25px;
+  .site-section {
+    padding: 38px 19px;
+    border-radius: 20px;
   }
 
-  /* Navigation */
-  .nav {
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    border-radius: 18px;
-  }
-
-  .logo {
-    font-size: clamp(0.95rem, 4vw, 1.15rem);
-    letter-spacing: 1px;
-    gap: 6px;
-  }
-
-  .logo .dot {
-    width: 6px;
-    height: 6px;
-  }
-
-  .nav-right {
-    gap: 8px;
-  }
-
-  .hamburger {
-    padding: 8px;
-  }
-
-  .nav-links {
-    width: 85vw;
-    padding: 35px 24px;
-    gap: 25px;
-  }
-
-  .nav-links > li > a {
-    font-size: 1rem;
-  }
-
-  /* Hero section */
-  .hero {
-    min-height: auto;
-    border-radius: 22px;
-  }
-
-  .hero-content {
-    padding: 30px 19px 24px;
-  }
-
-  .hero-top {
-    gap: 12px;
-  }
-
-  .hero-tagline {
-    font-size: 0.68rem;
-    letter-spacing: 2px;
-    gap: 9px;
-  }
-
-  .hero-tagline .line {
-    width: 25px;
-  }
-
-  .hero-main {
-    padding: 65px 0 35px;
-  }
-
-  .hero-headline {
-    font-size: clamp(2.1rem, 10.5vw, 3.4rem);
-    line-height: 1.02;
-    margin-bottom: 18px;
-    overflow-wrap: anywhere;
-  }
-
-  .hero-sub {
-    font-size: 0.92rem;
-    line-height: 1.6;
+  .section-heading {
     margin-bottom: 25px;
   }
 
-  /* Buttons */
-  .hero-actions {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 12px;
+  .section-heading h2 {
+    font-size: 2rem;
   }
 
-  .btn {
-    width: 100%;
-    min-height: 50px;
-    padding: 14px 18px;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-  }
-
-  /* Property feature cards */
-  .floating-cards {
-    display: grid;
+  .section-grid {
     grid-template-columns: 1fr;
-    gap: 11px;
-    margin-top: 20px;
+    gap: 13px;
   }
 
-  .glass-card {
-    width: 100%;
-    min-width: 0;
-    padding: 16px;
+  .section-card {
+    padding: 20px;
+  }
+
+  .enquiry-form {
+    padding: 20px 15px;
     border-radius: 16px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
   }
 
-  .glass-card-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    margin-bottom: 0;
-    font-size: 1rem;
+  .enquiry-form input,
+  .enquiry-form select,
+  .enquiry-form textarea {
+    font-size: 16px;
   }
 
-  .glass-card-copy {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .glass-card h3 {
-    font-size: 0.92rem;
-    margin-bottom: 3px;
-  }
-
-  .glass-card p {
-    font-size: 0.76rem;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
-
-  .glass-card .card-arrow {
-    display: none;
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 14px;
-    padding: 23px 15px;
-    border-radius: 18px;
-  }
-
-  .footer-top {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 20px;
-  }
-
-  .footer-right {
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .footer-links {
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-  }
-
-  .footer-links a {
-    font-size: 0.82rem;
-  }
-
-  .footer-social {
-    justify-content: center;
-  }
-
-  .footer-bottom {
-    font-size: 0.72rem;
-    line-height: 1.6;
-    margin-top: 20px;
-    padding-top: 16px;
+  .whatsapp-button {
+    right: 15px;
+    bottom: 15px;
+    padding: 13px 17px;
   }
 }
 
-/* Very small phones */
+/* Very small mobile screens */
 @media (max-width: 380px) {
-  .main-wrapper {
-    padding-left: 7px;
-    padding-right: 7px;
+  .site-section {
+    padding: 30px 14px;
   }
 
-  .nav {
-    padding: 10px;
+  .section-heading h2 {
+    font-size: 1.7rem;
   }
 
-  .logo {
-    font-size: 0.88rem;
-    letter-spacing: 0.5px;
-  }
-
-  .hero-content {
-    padding: 25px 15px;
-  }
-
-  .hero-headline {
-    font-size: clamp(1.9rem, 10vw, 2.6rem);
-  }
-
-  .glass-card {
-    padding: 13px;
-  }
-
-  .glass-card h3 {
-    font-size: 0.85rem;
-  }
-
-  .glass-card p {
-    font-size: 0.72rem;
+  .enquiry-form {
+    padding: 16px 12px;
   }
 }
 
-/* Touchscreen and accessibility */
-@media (hover: none) {
-  .glass-card:hover {
-    transform: none;
-  }
-
-  .btn:hover {
-    transform: none;
-  }
-}
-
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
