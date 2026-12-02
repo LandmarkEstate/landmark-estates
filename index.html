@@ -15,7 +15,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=cinematic-20261202">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <style>
@@ -207,19 +207,18 @@
 
 <body class="intro-playing">
 
-<!-- Five-second cinematic brand intro -->
-<div class="cinematic-intro" id="cinematicIntro" role="status" aria-label="Landmark Estates introduction">
-  <div class="intro-light intro-light-one"></div>
-  <div class="intro-light intro-light-two"></div>
-  <div class="intro-content">
-    <div class="intro-overline">A NEW WAY TO LIVE</div>
-    <div class="intro-monogram" aria-hidden="true">L<span>E</span></div>
-    <div class="intro-brand">LANDMARK <span>ESTATES</span></div>
-    <div class="intro-rule"></div>
-    <div class="intro-tagline">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
+<!-- Cinematic Landmark Estates opening -->
+<div class="cinematic-intro" id="cinematicIntro" aria-label="Landmark Estates opening" role="status">
+  <div class="intro-film-grain"></div><div class="intro-orbit"></div>
+  <div class="intro-scene">
+    <div class="intro-eyebrow">A LANDMARK IN LIVING</div>
+    <div class="intro-emblem">L<span>E</span></div>
+    <div class="intro-title">LANDMARK <span>ESTATES</span></div>
+    <div class="intro-line"></div>
+    <div class="intro-mantra">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
   </div>
-  <div class="intro-bottom">YOUR FUTURE STARTS HERE</div>
-  <button class="intro-skip" id="introSkip" type="button">SKIP INTRO <span>›</span></button>
+  <div class="intro-footer">YOUR FUTURE STARTS HERE</div>
+  <button class="intro-skip" id="introSkip" type="button">SKIP <span>↗</span></button>
 </div>
 
 <div class="ambient-glow"></div>
@@ -262,8 +261,10 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero" id="hero">
-
+  <section class="hero cinematic-hero" id="hero">
+    <div class="hero-image-layer" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
     <div class="hero-content">
 
       <div class="hero-top">
@@ -361,8 +362,21 @@
     </div>
   </section>
 
+  <!-- Scroll-led cinematic property story -->
+  <section class="story-chapter chapter-land" aria-label="Landmark Estates property story">
+    <div class="chapter-image"></div><div class="chapter-shade"></div>
+    <div class="chapter-copy reveal-on-scroll">
+      <span class="chapter-index">01 / THE FOUNDATION</span>
+      <p class="chapter-kicker">SPACE TO BUILD YOUR FUTURE</p>
+      <h2>Find your<br><em>place in the world.</em></h2>
+      <p>From considered plots to distinctive homes, discover spaces where your next chapter can begin.</p>
+      <a href="#properties" class="chapter-link">DISCOVER PROPERTY <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="chapter-scroll-label">SCROLL TO EXPLORE <span>↓</span></div>
+  </section>
+
   <!-- Properties Section -->
-  <section class="site-section" id="properties">
+  <section class="site-section cinematic-properties" id="properties">
 
     <div class="section-heading">
       <span>OUR PROPERTY OPTIONS</span>
@@ -416,7 +430,7 @@
   </section>
 
   <!-- About Section -->
-  <section class="site-section" id="about">
+  <section class="site-section cinematic-about" id="about">
 
     <div class="section-heading">
       <span>ABOUT LANDMARK ESTATES</span>
@@ -437,7 +451,7 @@
   </section>
 
   <!-- Services Section -->
-  <section class="site-section" id="services">
+  <section class="site-section cinematic-services" id="services">
 
     <div class="section-heading">
       <span>WHAT WE OFFER</span>
@@ -471,7 +485,7 @@
   </section>
 
   <!-- Contact / Enquiry Section -->
-  <section class="site-section" id="contact">
+  <section class="site-section cinematic-contact" id="contact">
 
     <div class="section-heading">
       <span>GET IN TOUCH</span>
@@ -628,22 +642,61 @@
 
   const byId = (id) => document.getElementById(id);
 
-  // Run the cinematic brand intro for five seconds on each page load.
+  // Cinematic intro: reliable 4.5-second reveal with an accessible skip.
   const cinematicIntro = byId("cinematicIntro");
   const finishIntro = () => {
-    if (!cinematicIntro || cinematicIntro.classList.contains("intro-finished")) return;
+    if (!cinematicIntro || cinematicIntro.dataset.finished === "true") return;
+    cinematicIntro.dataset.finished = "true";
     cinematicIntro.classList.add("intro-finished");
     document.body.classList.remove("intro-playing");
-    window.setTimeout(() => cinematicIntro.remove(), 750);
+    window.setTimeout(() => cinematicIntro.remove(), 950);
   };
   if (cinematicIntro) {
-    const skipIntro = byId("introSkip");
-    if (skipIntro) skipIntro.addEventListener("click", finishIntro);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finishIntro();
-    } else {
-      window.setTimeout(finishIntro, 5000);
-    }
+    byId("introSkip")?.addEventListener("click", finishIntro);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishIntro();
+    else window.setTimeout(finishIntro, 4500);
+  }
+
+  // Scroll reveals and cinematic image depth, with reduced-motion support.
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealItems = document.querySelectorAll(".reveal-on-scroll, .section-card, .section-heading");
+  if ("IntersectionObserver" in window && !motionPreference.matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+    revealItems.forEach(item => { item.classList.add("will-reveal"); revealObserver.observe(item); });
+  } else revealItems.forEach(item => item.classList.add("is-visible"));
+
+  // Lightweight animated gold particles: no WebGL dependency, safe on phones.
+  const particleCanvas = byId("experienceCanvas");
+  if (particleCanvas && !motionPreference.matches) {
+    const ctx = particleCanvas.getContext("2d");
+    let particles = [], width = 0, height = 0, frame = 0;
+    const resizeScene = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth; height = window.innerHeight;
+      particleCanvas.width = Math.round(width * dpr);
+      particleCanvas.height = Math.round(height * dpr);
+      particleCanvas.style.width = width + "px"; particleCanvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(65, Math.max(24, Math.round(width / 20)));
+      particles = Array.from({length: count}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.5,v:.12+Math.random()*.28,a:.15+Math.random()*.45}));
+    };
+    const drawScene = () => {
+      ctx.clearRect(0,0,width,height);
+      particles.forEach(p => {
+        p.y -= p.v; if(p.y < -5){p.y=height+5;p.x=Math.random()*width;}
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(222,190,124,"+p.a+")";ctx.fill();
+      });
+      frame = window.requestAnimationFrame(drawScene);
+    };
+    resizeScene(); drawScene(); window.addEventListener("resize", resizeScene, {passive:true});
+    document.addEventListener("visibilitychange", () => { if(document.hidden) cancelAnimationFrame(frame); else drawScene(); });
   }
 
   // Optional content file: keep the built-in HTML if it is unavailable.
