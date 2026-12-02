@@ -5,21 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Discover exceptional properties and experience extraordinary living with Landmark Estates.">
+  <meta name="description" content="Discover exceptional real estate opportunities with Landmark Estates. Explore properties and contact our team.">
 
-  <title>LANDMARK ESTATES | Your Future Starts Here</title>
+  <meta name="theme-color" content="#101820">
+  <title>Landmark Estates | Your Future Starts Here</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
-  <!-- WhatsApp Button Styling -->
   <style>
+    /* WhatsApp floating button */
     .whatsapp-button {
       position: fixed;
       right: 24px;
@@ -31,14 +31,14 @@
       gap: 10px;
       padding: 14px 22px;
       background: #25D366;
-      color: #ffffff;
+      color: #fff;
       text-decoration: none;
       font-family: 'Inter', sans-serif;
       font-size: 14px;
       font-weight: 600;
       border-radius: 50px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      transition: .3s ease;
     }
 
     .whatsapp-button i {
@@ -47,12 +47,72 @@
 
     .whatsapp-button:hover {
       background: #1ebe5d;
-      color: #ffffff;
+      color: #fff;
       transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* New content sections - design will be matched in styles.css */
+    .site-section {
+      padding: 70px 8%;
+      scroll-margin-top: 30px;
+    }
+
+    .section-heading {
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 12px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .section-card {
+      padding: 25px;
+      border-radius: 16px;
+    }
+
+    .enquiry-form {
+      display: grid;
+      gap: 15px;
+      max-width: 650px;
+    }
+
+    .enquiry-form input,
+    .enquiry-form select,
+    .enquiry-form textarea {
+      width: 100%;
+      padding: 14px;
+      font: inherit;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .enquiry-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .enquiry-form button {
+      cursor: pointer;
+      border: none;
+      font: inherit;
     }
 
     @media (max-width: 600px) {
+      .site-section {
+        padding: 45px 20px;
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
       .whatsapp-button {
         right: 15px;
         bottom: 15px;
@@ -64,390 +124,553 @@
 
 <body>
 
-  <div class="ambient-glow"></div>
+<div class="ambient-glow"></div>
 
-  <div class="main-wrapper">
+<div class="main-wrapper">
 
-    <!-- Navigation -->
-    <nav class="nav">
+  <!-- Navigation -->
+  <nav class="nav">
 
-      <a href="#" class="logo" id="brand">
+    <a href="#hero" class="logo" id="brand">
+      LANDMARK <span class="dot"></span> ESTATES
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li class="has-submenu">
+        <a href="#about">About</a>
+        <ul class="submenu">
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a></li>
+        </ul>
+      </li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="hamburger" id="hamburger"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-top">
+        <div class="hero-tagline">
+          <span class="line"></span>
+          <span id="tagline">LUXURY REAL ESTATE</span>
+        </div>
+      </div>
+
+      <div class="hero-main">
+
+        <h1 class="hero-headline" id="headline">
+          YOUR FUTURE<br>
+          <span class="light">STARTS HERE.</span>
+        </h1>
+
+        <p class="hero-sub" id="description">
+          Discover exceptional properties. Experience extraordinary living.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#properties" class="btn btn-primary" id="primaryButton">
+            EXPLORE PROPERTIES
+            <i class="fas fa-arrow-right"></i>
+          </a>
+
+          <a href="#contact" class="btn btn-ghost" id="secondaryButton">
+            CONTACT US
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="floating-cards" id="featureCards">
+
+        <div class="glass-card">
+          <div class="glass-card-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="glass-card-copy">
+            <h3>Premium Properties</h3>
+            <p>Handpicked luxury residences and commercial spaces.</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="glass-card-copy">
+            <h3>Prime Locations</h3>
+            <p>Strategically located in high-growth urban corridors.</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="glass-card-copy">
+            <h3>Verified Developments</h3>
+            <p>Legally approved and fully verified projects.</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="glass-card-copy">
+            <h3>Investment Opportunities</h3>
+            <p>Property investment opportunities with expert guidance.</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Properties Section -->
+  <section class="site-section" id="properties">
+
+    <div class="section-heading">
+      <span>OUR PROPERTY OPTIONS</span>
+      <h2>Explore Properties</h2>
+      <p>Discover property opportunities with Landmark Estates.</p>
+    </div>
+
+    <div class="section-grid">
+
+      <div class="section-card glass-card">
+        <div class="glass-card-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <h3>Residential Properties</h3>
+        <p>Explore residential property opportunities for your future.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <div class="glass-card-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <h3>Commercial Properties</h3>
+        <p>Explore commercial property opportunities for your business.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <div class="glass-card-icon">
+          <i class="fas fa-map"></i>
+        </div>
+        <h3>Plots &amp; Land</h3>
+        <p>Find land and plotted development opportunities.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <div class="glass-card-icon">
+          <i class="fas fa-house-user"></i>
+        </div>
+        <h3>Independent Villas</h3>
+        <p>Explore independent home and villa opportunities.</p>
+      </div>
+
+    </div>
+
+    <a href="#contact" class="btn btn-primary">
+      ENQUIRE NOW <i class="fas fa-arrow-right"></i>
+    </a>
+
+  </section>
+
+  <!-- About Section -->
+  <section class="site-section" id="about">
+
+    <div class="section-heading">
+      <span>ABOUT LANDMARK ESTATES</span>
+      <h2>Your Property, Our Priority!</h2>
+    </div>
+
+    <p>
+      Landmark Estates is focused on real estate development,
+      marketing and property opportunities. Our aim is to help
+      customers explore suitable properties with clear information
+      and professional assistance.
+    </p>
+
+    <p>
+      LIVE &bull; INVEST &bull; GROW
+    </p>
+
+  </section>
+
+  <!-- Services Section -->
+  <section class="site-section" id="services">
+
+    <div class="section-heading">
+      <span>WHAT WE OFFER</span>
+      <h2>Our Services</h2>
+    </div>
+
+    <div class="section-grid">
+
+      <div class="section-card glass-card">
+        <h3>Real Estate Solutions</h3>
+        <p>Explore residential and commercial real estate opportunities.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <h3>Loan Assistance</h3>
+        <p>Get information and assistance with property loan enquiries.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <h3>Site Development</h3>
+        <p>Explore site development and property-related services.</p>
+      </div>
+
+      <div class="section-card glass-card">
+        <h3>Site Visit Assistance</h3>
+        <p>Contact our team to enquire about arranging a property visit.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact / Enquiry Section -->
+  <section class="site-section" id="contact">
+
+    <div class="section-heading">
+      <span>GET IN TOUCH</span>
+      <h2>Start Your Property Enquiry</h2>
+      <p>Share your details and our team can follow up with you.</p>
+    </div>
+
+    <form class="enquiry-form" id="enquiryForm">
+
+      <label for="customerName">Full Name</label>
+      <input
+        type="text"
+        id="customerName"
+        name="name"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required
+      >
+
+      <label for="customerPhone">Phone Number</label>
+      <input
+        type="tel"
+        id="customerPhone"
+        name="phone"
+        placeholder="Enter your phone number"
+        autocomplete="tel"
+        pattern="[0-9+\-\s()]{8,18}"
+        required
+      >
+
+      <label for="propertyType">Property Interested In</label>
+      <select id="propertyType" name="property" required>
+        <option value="">Select property type</option>
+        <option value="Residential Property">Residential Property</option>
+        <option value="Commercial Property">Commercial Property</option>
+        <option value="Plots and Land">Plots and Land</option>
+        <option value="Independent Villa">Independent Villa</option>
+        <option value="Farmland">Farmland</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="customerMessage">Your Message</label>
+      <textarea
+        id="customerMessage"
+        name="message"
+        placeholder="Tell us what you are looking for"
+      ></textarea>
+
+      <button type="submit" class="btn btn-primary">
+        SUBMIT ENQUIRY <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <p id="formMessage" role="status" aria-live="polite">
+        Your enquiry will open in WhatsApp for you to send.
+      </p>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <div class="logo footer-brand">
         LANDMARK <span class="dot"></span> ESTATES
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#">Home</a></li>
-        <li><a href="#properties">Properties</a></li>
-
-        <li class="has-submenu">
-          <a href="#about">About</a>
-          <ul class="submenu">
-            <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          </ul>
-        </li>
-
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-right">
-
-        <div class="nav-icon" aria-label="Search">
-          <i class="fas fa-search"></i>
-        </div>
-
-        <div class="nav-icon" aria-label="Account">
-          <i class="fas fa-user"></i>
-        </div>
-
-        <button
-          class="hamburger"
-          id="hamburger"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          type="button"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-
-      <div class="hero-content">
-
-        <div class="hero-top">
-          <div class="hero-tagline">
-            <span class="line"></span>
-            <span id="tagline">LUXURY REAL ESTATE</span>
-          </div>
-        </div>
-
-        <div class="hero-main">
-
-          <h1 class="hero-headline" id="headline">
-            YOUR FUTURE<br>
-            <span class="light">STARTS HERE.</span>
-          </h1>
-
-          <p class="hero-sub" id="description">
-            Discover exceptional properties. Experience extraordinary living.
-          </p>
-
-          <div class="hero-actions">
-
-            <a href="#properties" class="btn btn-primary" id="primaryButton">
-              EXPLORE PROPERTIES
-              <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i>
-            </a>
-
-            <a href="#contact" class="btn btn-ghost" id="secondaryButton">
-              CONTACT US
-            </a>
-
-          </div>
-        </div>
-
-        <!-- Feature Cards -->
-        <div class="floating-cards" id="featureCards">
-
-          <div class="glass-card">
-            <div class="glass-card-icon">
-              <i class="fas fa-building"></i>
-            </div>
-            <div class="glass-card-copy">
-              <h3>Premium Properties</h3>
-              <p>Handpicked luxury residences and commercial spaces.</p>
-            </div>
-            <div class="card-arrow">
-              <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="glass-card-icon">
-              <i class="fas fa-map-marker-alt"></i>
-            </div>
-            <div class="glass-card-copy">
-              <h3>Prime Locations</h3>
-              <p>Strategically located in high-growth urban corridors.</p>
-            </div>
-            <div class="card-arrow">
-              <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="glass-card-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-            <div class="glass-card-copy">
-              <h3>Verified Developments</h3>
-              <p>Legally approved and fully verified projects.</p>
-            </div>
-            <div class="card-arrow">
-              <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="glass-card-icon">
-              <i class="fas fa-chart-line"></i>
-            </div>
-            <div class="glass-card-copy">
-              <h3>Investment Opportunities</h3>
-              <p>High-return property investments with expert guidance.</p>
-            </div>
-            <div class="card-arrow">
-              <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-
-      <div class="footer-top">
-
-        <div class="logo footer-brand">
-          LANDMARK <span class="dot"></span> ESTATES
-        </div>
-
-        <div class="footer-right">
-
-          <ul class="footer-links">
-            <li>
-              <a href="terms.html">Terms &amp; Conditions</a>
-            </li>
-            <li>
-              <a href="cancellation-refund-policy.html">
-                Cancellation &amp; Refund Policy
-              </a>
-            </li>
-          </ul>
-
-          <div class="footer-social">
-
-            <a
-              href="https://www.facebook.com/profile.php?id=61596802313785"
-              class="nav-icon"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Landmark Estates on Facebook"
-            >
-              <i class="fab fa-facebook-f"></i>
-            </a>
-
-            <a
-              href="https://www.instagram.com/landmarkestates7?avpt=MXgzdDRkdDl4Mzl2Zw=="
-              class="nav-icon"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Landmark Estates on Instagram"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
-
-          </div>
-        </div>
       </div>
 
-      <div class="footer-bottom">
-        &copy; 2026 Landmark Estates. All Rights Reserved.
+      <div class="footer-right">
+
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li>
+            <a href="cancellation-refund-policy.html">
+              Cancellation &amp; Refund Policy
+            </a>
+          </li>
+        </ul>
+
+        <div class="footer-social">
+
+          <a
+            href="https://www.facebook.com/profile.php?id=61596802313785"
+            class="nav-icon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Landmark Estates on Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a
+            href="https://www.instagram.com/landmarkestates7?avpt=MXgzdDRkdDl4Mzl2Zw=="
+            class="nav-icon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Landmark Estates on Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+        </div>
+
       </div>
+    </div>
 
-    </footer>
+    <div class="footer-bottom">
+      &copy; 2026 Landmark Estates. All Rights Reserved.
+    </div>
 
-  </div>
+  </footer>
 
-  <!-- WhatsApp Floating Button -->
-  <a
-    href="https://wa.me/8861946113?text=Hello%20Landmark%20Estates%2C%20I%20am%20interested%20in%20your%20properties."
-    class="whatsapp-button"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with Landmark Estates on WhatsApp"
-  >
-    <i class="fab fa-whatsapp"></i>
-    <span>Chat with us</span>
-  </a>
+</div>
 
-  <!-- Existing Website JavaScript -->
-  <script>
+<!-- Single WhatsApp Floating Button -->
+<a
+  href="https://wa.me/918861946113?text=Hello%20Landmark%20Estates%2C%20I%20am%20interested%20in%20your%20properties."
+  class="whatsapp-button"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Landmark Estates on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span>Chat with us</span>
+</a>
 
-    // Load website content
-    fetch("content.json")
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("content.json unavailable");
-        }
-        return response.json();
-      })
-      .then(data => {
+<script>
+  // Load content from content.json
+  async function loadWebsiteContent() {
+    try {
+      const response = await fetch("content.json");
 
-        document.getElementById("brand").innerHTML =
-          `${data.brand} <span class="dot"></span> ${data.brandSuffix}`;
-
-        document.getElementById("tagline").textContent = data.tagline;
-
-        document.getElementById("headline").innerHTML =
-          `${data.headline[0]}<br><span class="light">${data.headline[1]}</span>`;
-
-        document.getElementById("description").textContent = data.description;
-
-        document.getElementById("primaryButton").innerHTML =
-          `${data.primaryButton} <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i>`;
-
-        document.getElementById("secondaryButton").textContent =
-          data.secondaryButton;
-
-        const links = data.navigation || [];
-
-        const aboutSubmenu =
-          '<ul class="submenu"><li><a href="terms.html">Terms &amp; Conditions</a></li></ul>';
-
-        document.getElementById("navLinks").innerHTML =
-          links.map((label, index) => {
-
-            const link =
-              `<a href="${["#", "#properties", "#about", "#services", "#contact"][index] || "#"}">${label}</a>`;
-
-            return label === "About"
-              ? `<li class="has-submenu">${link}${aboutSubmenu}</li>`
-              : `<li>${link}</li>`;
-
-          }).join("");
-
-        document.getElementById("featureCards").innerHTML =
-          data.cards.map(card => `
-            <div class="glass-card">
-              <div class="glass-card-icon">
-                <i class="${card.icon}"></i>
-              </div>
-              <div class="glass-card-copy">
-                <h3>${card.title}</h3>
-                <p>${card.description}</p>
-              </div>
-              <div class="card-arrow">
-                <i class="fas fa-arrow-right"></i>
-              </div>
-            </div>
-          `).join("");
-
-      })
-      .catch(() => {
-        // Keep built-in HTML content if content.json is unavailable.
-      });
-
-
-    // Mobile Navigation
-    const hamburger = document.getElementById("hamburger");
-    const navLinks = document.getElementById("navLinks");
-
-    hamburger.addEventListener("click", () => {
-
-      const isOpen = navLinks.classList.toggle("open");
-
-      hamburger.classList.toggle("active", isOpen);
-
-      hamburger.setAttribute("aria-expanded", String(isOpen));
-
-      document.body.style.overflow = isOpen ? "hidden" : "";
-
-    });
-
-
-    navLinks.addEventListener("click", event => {
-
-      if (event.target.closest("a")) {
-
-        navLinks.classList.remove("open");
-
-        hamburger.classList.remove("active");
-
-        hamburger.setAttribute("aria-expanded", "false");
-
-        document.body.style.overflow = "";
-
+      if (!response.ok) {
+        throw new Error("Could not load content.json");
       }
 
-    });
+      const data = await response.json();
 
+      if (data.brand && data.brandSuffix) {
+        const brand = document.getElementById("brand");
+        brand.innerHTML =
+          `${data.brand} <span class="dot"></span> ${data.brandSuffix}`;
+      }
 
-    // Hero Parallax Animation
-    const hero = document.querySelector(".hero");
+      if (data.tagline) {
+        document.getElementById("tagline").textContent = data.tagline;
+      }
 
+      if (Array.isArray(data.headline) && data.headline.length >= 2) {
+        const headline = document.getElementById("headline");
+        headline.replaceChildren();
+
+        headline.append(document.createTextNode(data.headline[0]));
+
+        const lineBreak = document.createElement("br");
+        headline.appendChild(lineBreak);
+
+        const secondLine = document.createElement("span");
+        secondLine.className = "light";
+        secondLine.textContent = data.headline[1];
+        headline.appendChild(secondLine);
+      }
+
+      if (data.description) {
+        document.getElementById("description").textContent =
+          data.description;
+      }
+
+      if (data.primaryButton) {
+        const primary = document.getElementById("primaryButton");
+        primary.innerHTML =
+          `${data.primaryButton} <i class="fas fa-arrow-right"></i>`;
+      }
+
+      if (data.secondaryButton) {
+        document.getElementById("secondaryButton").textContent =
+          data.secondaryButton;
+      }
+
+      // Build feature cards safely
+      if (Array.isArray(data.cards)) {
+        const container = document.getElementById("featureCards");
+        container.replaceChildren();
+
+        data.cards.forEach(card => {
+          const cardElement = document.createElement("div");
+          cardElement.className = "glass-card";
+
+          const iconBox = document.createElement("div");
+          iconBox.className = "glass-card-icon";
+
+          const icon = document.createElement("i");
+          icon.className = card.icon || "fas fa-building";
+          iconBox.appendChild(icon);
+
+          const copy = document.createElement("div");
+          copy.className = "glass-card-copy";
+
+          const title = document.createElement("h3");
+          title.textContent = card.title || "";
+
+          const description = document.createElement("p");
+          description.textContent = card.description || "";
+
+          copy.append(title, description);
+
+          const arrowBox = document.createElement("div");
+          arrowBox.className = "card-arrow";
+          arrowBox.innerHTML = '<i class="fas fa-arrow-right"></i>';
+
+          cardElement.append(iconBox, copy, arrowBox);
+          container.appendChild(cardElement);
+        });
+      }
+
+    } catch (error) {
+      console.warn("Using built-in website content:", error.message);
+    }
+  }
+
+  loadWebsiteContent();
+
+  // Mobile navigation
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+
+  hamburger.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+
+    hamburger.classList.toggle("active", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  });
+
+  navLinks.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+      navLinks.classList.remove("open");
+      hamburger.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+  });
+
+  // Enquiry form: opens WhatsApp with customer details
+  document.getElementById("enquiryForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const property = document.getElementById("propertyType").value;
+    const message = document.getElementById("customerMessage").value.trim();
+
+    if (!name || !phone || !property) {
+      document.getElementById("formMessage").textContent =
+        "Please complete all required fields.";
+      return;
+    }
+
+    const whatsappMessage =
+      `Hello Landmark Estates!\n\n` +
+      `I would like to enquire about a property.\n\n` +
+      `Name: ${name}\n` +
+      `Phone: ${phone}\n` +
+      `Property: ${property}\n` +
+      `Message: ${message || "No additional message"}\n\n` +
+      `Please contact me.`;
+
+    const whatsappURL =
+      "https://wa.me/918861946113?text=" +
+      encodeURIComponent(whatsappMessage);
+
+    document.getElementById("formMessage").textContent =
+      "Opening WhatsApp. Please press Send to submit your enquiry.";
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+
+  // Hero parallax animation
+  const hero = document.querySelector(".hero");
+
+  if (hero) {
     const parallaxStyle = document.createElement("style");
-
     document.head.appendChild(parallaxStyle);
 
     hero.style.setProperty("--parallax-y", "0px");
 
     window.addEventListener("scroll", () => {
-
-      hero.style.setProperty(
-        "--parallax-y",
-        `${window.scrollY * 0.15}px`
-      );
-
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hero.style.setProperty(
+          "--parallax-y",
+          `${window.scrollY * 0.15}px`
+        );
+      }
     }, { passive: true });
 
     parallaxStyle.textContent =
       ".hero::before { transform: translateY(var(--parallax-y, 0px)); }";
-
-  </script>
+  }
+</script>
 
 </body>
-  
-<!-- WhatsApp Contact Button -->
-<a
-  href="https://wa.me/8861946113?text=Hello%20Landmark%20Estates%2C%20I%20am%20interested%20in%20your%20properties."
-  class="whatsapp-button"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat with Landmark Estates on WhatsApp"
->
-  <i class="fab fa-whatsapp"></i>
-  <span>Chat with us</span>
-</a>
-
-<style>
-  .whatsapp-button {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 22px;
-    background: #25D366;
-    color: white;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 50px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
-  }
-
-  .whatsapp-button i {
-    font-size: 24px;
-  }
-
-  .whatsapp-button:hover {
-    background: #1ebe5d;
-    color: white;
-  }
-</style>
-</body>
-</html>
-
 </html>
