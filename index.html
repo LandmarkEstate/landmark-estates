@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=dashboard-intro-20261203">
+  <link rel="stylesheet" href="styles.css?v=original-3d-city-intro-20261203">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <style>
@@ -213,42 +213,66 @@
 
 <body class="intro-playing">
 
-<!-- Five-second real-estate dashboard-inspired brand intro -->
-<div class="cinematic-intro dashboard-intro" id="cinematicIntro" aria-label="Landmark Estates opening" role="status">
-  <div class="intro-dashboard-top">
-    <span class="intro-dash-brand"><i></i> LANDMARK ESTATES</span>
-    <span class="intro-dash-status"><b></b> PROPERTY INTELLIGENCE</span>
-  </div>
-  <div class="intro-dashboard-grid" aria-hidden="true">
-    <div class="intro-dash-panel intro-dash-left">
-      <span class="intro-panel-label">PROPERTY DISCOVERY</span>
-      <div class="intro-map-visual">
-        <span class="map-ring ring-one"></span><span class="map-ring ring-two"></span>
-        <span class="map-road road-one"></span><span class="map-road road-two"></span>
-        <span class="map-road road-three"></span>
-        <i class="map-pin pin-one"></i><i class="map-pin pin-two"></i><i class="map-pin pin-three"></i>
+<!-- Original CSS/SVG 3D city intro: no stock or copyrighted image assets -->
+<div class="cinematic-intro estate-intro" id="cinematicIntro" aria-label="Landmark Estates five-second introduction" role="status">
+  <div class="estate-intro-top"><span class="estate-brand-mark">LE</span><span>LANDMARK <b>ESTATES</b></span><small><i></i> PROPERTY DISCOVERY EXPERIENCE</small></div>
+  <div class="estate-intro-main">
+    <div class="estate-city-wrap" aria-hidden="true">
+      <div class="estate-city-glow"></div>
+      <svg class="estate-city" viewBox="0 0 760 520" role="presentation">
+        <defs>
+          <linearGradient id="cityTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6879d8"/><stop offset="1" stop-color="#293d83"/></linearGradient>
+          <linearGradient id="citySide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26376e"/><stop offset="1" stop-color="#101a3a"/></linearGradient>
+          <linearGradient id="cityFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3b4e9b"/><stop offset="1" stop-color="#18244d"/></linearGradient>
+          <filter id="cityGlow"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <g class="city-model" transform="translate(55 65)">
+          <polygon points="330,5 660,180 330,355 0,180" fill="#121d42" stroke="#6176d0" stroke-width="2"/>
+          <polygon points="330,28 633,188 330,348 27,188" fill="#182858" stroke="#344b9a" stroke-width="1.5"/>
+          <g class="city-road-lines" fill="none" stroke="#7b91ed" stroke-width="3" opacity=".65">
+            <path d="M30 188 L330 348 L630 188 M90 155 L390 315 M150 123 L450 283 M210 91 L510 251"/>
+            <path d="M330 28 L27 188 M390 60 L87 220 M450 92 L147 252 M510 124 L207 284"/>
+            <path d="M40 205 L340 365 L640 205" stroke="#c39b56" stroke-width="2"/>
+          </g>
+          <g class="city-park">
+            <polygon points="78,188 158,146 228,184 148,226" fill="#147d76" stroke="#55d0b2" stroke-width="2"/>
+            <polygon points="365,264 445,222 510,257 430,300" fill="#147d76" stroke="#55d0b2" stroke-width="2"/>
+            <path d="M95 188 L150 216 L207 185 M383 264 L438 292 L493 260" fill="none" stroke="#8ce7cc" stroke-width="2"/>
+          </g>
+          <g class="city-buildings">
+            <g transform="translate(90 105)"><polygon points="0,0 38,-20 78,0 39,21" fill="url(#cityTop)"/><polygon points="0,0 39,21 39,67 0,46" fill="url(#cityFront)"/><polygon points="39,21 78,0 78,46 39,67" fill="url(#citySide)"/></g>
+            <g transform="translate(195 65)"><polygon points="0,0 30,-16 62,0 31,17" fill="#7888e3"/><polygon points="0,0 31,17 31,89 0,72" fill="#3a4c99"/><polygon points="31,17 62,0 62,72 31,89" fill="#1b2857"/></g>
+            <g transform="translate(300 110)"><polygon points="0,0 46,-24 94,0 47,25" fill="url(#cityTop)"/><polygon points="0,0 47,25 47,83 0,58" fill="url(#cityFront)"/><polygon points="47,25 94,0 94,58 47,83" fill="url(#citySide)"/></g>
+            <g transform="translate(435 70)"><polygon points="0,0 34,-18 70,0 35,19" fill="#6879d8"/><polygon points="0,0 35,19 35,99 0,80" fill="#344789"/><polygon points="35,19 70,0 70,80 35,99" fill="#17234c"/></g>
+            <g transform="translate(510 155)"><polygon points="0,0 42,-22 84,0 42,23" fill="#6174d2"/><polygon points="0,0 42,23 42,76 0,53" fill="#334684"/><polygon points="42,23 84,0 84,53 42,76" fill="#17234c"/></g>
+            <g transform="translate(245 225)"><polygon points="0,0 35,-18 72,0 36,20" fill="#7182df"/><polygon points="0,0 36,20 36,72 0,52" fill="#3a4b96"/><polygon points="36,20 72,0 72,52 36,72" fill="#1c2958"/></g>
+            <g transform="translate(125 245)"><polygon points="0,0 26,-14 54,0 27,15" fill="#6274d0"/><polygon points="0,0 27,15 27,55 0,40" fill="#344583"/><polygon points="27,15 54,0 54,40 27,55" fill="#19254f"/></g>
+            <g transform="translate(390 190)"><polygon points="0,0 26,-14 54,0 27,15" fill="#8290e7"/><polygon points="0,0 27,15 27,52 0,37" fill="#3b4d98"/><polygon points="27,15 54,0 54,37 27,52" fill="#1a2754"/></g>
+            <g transform="translate(555 220)"><polygon points="0,0 30,-16 62,0 31,17" fill="#6478d5"/><polygon points="0,0 31,17 31,61 0,44" fill="#35488b"/><polygon points="31,17 62,0 62,44 31,61" fill="#1b2854"/></g>
+            <g transform="translate(55 175)"><polygon points="0,0 23,-12 48,0 24,13" fill="#6476d2"/><polygon points="0,0 24,13 24,49 0,36" fill="#334582"/><polygon points="24,13 48,0 48,36 24,49" fill="#19254f"/></g>
+          </g>
+          <path class="city-scan" d="M5 175 L330 348 L655 175" fill="none" stroke="#75e3d0" stroke-width="3" opacity=".9"/>
+        </g>
+      </svg>
+      <div class="estate-city-caption">A NEW PERSPECTIVE ON PROPERTY</div>
+    </div>
+    <div class="estate-intro-content">
+      <div class="estate-kicker">LIVE • INVEST • GROW</div>
+      <h1>Find your<br><em>place in the world.</em></h1>
+      <p>Explore spaces. Discover opportunity. Build your future with Landmark Estates.</p>
+      <div class="estate-feature-list">
+        <div><i>⌂</i><span>Residential Plots</span><b>01</b></div>
+        <div><i>▦</i><span>Commercial Spaces</span><b>02</b></div>
+        <div><i>⌂</i><span>Independent Villas</span><b>03</b></div>
+        <div><i>⌁</i><span>Land &amp; Farmland</span><b>04</b></div>
+        <div><i>↗</i><span>Property Opportunities</span><b>05</b></div>
+        <div><i>◎</i><span>Location Insights</span><b>06</b></div>
       </div>
-      <div class="intro-map-legend"><span> <i></i> RESIDENTIAL</span><span><i></i> COMMERCIAL</span></div>
-    </div>
-    <div class="intro-dash-center">
-      <div class="intro-eyebrow">A LANDMARK IN LIVING</div>
-      <div class="intro-emblem">L<span>E</span></div>
-      <div class="intro-title">LANDMARK <span>ESTATES</span></div>
-      <div class="intro-line"></div>
-      <div class="intro-mantra">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
-      <p class="intro-center-caption">FIND A PLACE TO BELONG</p>
-    </div>
-    <div class="intro-dash-panel intro-dash-right">
-      <span class="intro-panel-label">MARKET INSIGHTS</span>
-      <div class="intro-insight"><span class="insight-icon">₹</span><span><b>Rental prices</b><small>Regional market view</small></span><i class="insight-spark"></i></div>
-      <div class="intro-insight"><span class="insight-icon">↗</span><span><b>Traffic layers</b><small>Location connectivity</small></span><i class="insight-spark spark-two"></i></div>
-      <div class="intro-insight"><span class="insight-icon">⌁</span><span><b>Urban development</b><small>Growth &amp; infrastructure</small></span><i class="insight-spark spark-three"></i></div>
-      <div class="intro-insight"><span class="insight-icon">◎</span><span><b>Area environment</b><small>Local area context</small></span><i class="insight-spark spark-four"></i></div>
     </div>
   </div>
-  <div class="intro-dashboard-bottom"><span>RESIDENTIAL PLOTS</span><i></i><span>COMMERCIAL SPACES</span><i></i><span>INDEPENDENT VILLAS</span><i></i><span>FARMLAND</span></div>
-  <div class="intro-progress"><span></span></div>
-  <button class="intro-skip" id="introSkip" type="button">SKIP INTRO <span>↗</span></button>
+  <div class="estate-intro-footer"><span>LANDMARK ESTATES</span><span>YOUR PROPERTY, OUR PRIORITY</span><span>01 — 05 SEC</span></div>
+  <div class="estate-intro-progress"><span></span></div>
+  <button class="intro-skip estate-skip" id="introSkip" type="button">SKIP INTRO <span>↗</span></button>
 </div>
 
 <div class="ambient-glow"></div>
