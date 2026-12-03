@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=cinematic-typefix-20261202">
+  <link rel="stylesheet" href="styles.css?v=dashboard-intro-20261203">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <style>
@@ -213,18 +213,42 @@
 
 <body class="intro-playing">
 
-<!-- Cinematic Landmark Estates opening -->
-<div class="cinematic-intro" id="cinematicIntro" aria-label="Landmark Estates opening" role="status">
-  <div class="intro-film-grain"></div><div class="intro-orbit"></div>
-  <div class="intro-scene">
-    <div class="intro-eyebrow">A LANDMARK IN LIVING</div>
-    <div class="intro-emblem">L<span>E</span></div>
-    <div class="intro-title">LANDMARK <span>ESTATES</span></div>
-    <div class="intro-line"></div>
-    <div class="intro-mantra">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
+<!-- Five-second real-estate dashboard-inspired brand intro -->
+<div class="cinematic-intro dashboard-intro" id="cinematicIntro" aria-label="Landmark Estates opening" role="status">
+  <div class="intro-dashboard-top">
+    <span class="intro-dash-brand"><i></i> LANDMARK ESTATES</span>
+    <span class="intro-dash-status"><b></b> PROPERTY INTELLIGENCE</span>
   </div>
-  <div class="intro-footer">YOUR FUTURE STARTS HERE</div>
-  <button class="intro-skip" id="introSkip" type="button">SKIP <span>↗</span></button>
+  <div class="intro-dashboard-grid" aria-hidden="true">
+    <div class="intro-dash-panel intro-dash-left">
+      <span class="intro-panel-label">PROPERTY DISCOVERY</span>
+      <div class="intro-map-visual">
+        <span class="map-ring ring-one"></span><span class="map-ring ring-two"></span>
+        <span class="map-road road-one"></span><span class="map-road road-two"></span>
+        <span class="map-road road-three"></span>
+        <i class="map-pin pin-one"></i><i class="map-pin pin-two"></i><i class="map-pin pin-three"></i>
+      </div>
+      <div class="intro-map-legend"><span> <i></i> RESIDENTIAL</span><span><i></i> COMMERCIAL</span></div>
+    </div>
+    <div class="intro-dash-center">
+      <div class="intro-eyebrow">A LANDMARK IN LIVING</div>
+      <div class="intro-emblem">L<span>E</span></div>
+      <div class="intro-title">LANDMARK <span>ESTATES</span></div>
+      <div class="intro-line"></div>
+      <div class="intro-mantra">LIVE <i>•</i> INVEST <i>•</i> GROW</div>
+      <p class="intro-center-caption">FIND A PLACE TO BELONG</p>
+    </div>
+    <div class="intro-dash-panel intro-dash-right">
+      <span class="intro-panel-label">MARKET INSIGHTS</span>
+      <div class="intro-insight"><span class="insight-icon">₹</span><span><b>Rental prices</b><small>Regional market view</small></span><i class="insight-spark"></i></div>
+      <div class="intro-insight"><span class="insight-icon">↗</span><span><b>Traffic layers</b><small>Location connectivity</small></span><i class="insight-spark spark-two"></i></div>
+      <div class="intro-insight"><span class="insight-icon">⌁</span><span><b>Urban development</b><small>Growth &amp; infrastructure</small></span><i class="insight-spark spark-three"></i></div>
+      <div class="intro-insight"><span class="insight-icon">◎</span><span><b>Area environment</b><small>Local area context</small></span><i class="insight-spark spark-four"></i></div>
+    </div>
+  </div>
+  <div class="intro-dashboard-bottom"><span>RESIDENTIAL PLOTS</span><i></i><span>COMMERCIAL SPACES</span><i></i><span>INDEPENDENT VILLAS</span><i></i><span>FARMLAND</span></div>
+  <div class="intro-progress"><span></span></div>
+  <button class="intro-skip" id="introSkip" type="button">SKIP INTRO <span>↗</span></button>
 </div>
 
 <div class="ambient-glow"></div>
@@ -658,7 +682,7 @@
   if (cinematicIntro) {
     byId("introSkip")?.addEventListener("click", finishIntro);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishIntro();
-    else window.setTimeout(finishIntro, 4500);
+    else window.setTimeout(finishIntro, 5000);
   }
 
   // Scroll reveals and cinematic image depth, with reduced-motion support.
