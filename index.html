@@ -294,6 +294,7 @@
         <a href="#about">About</a>
         <ul class="submenu">
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="admin.html">Admin Login</a></li>
           <li><a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a></li>
         </ul>
       </li>
@@ -568,6 +569,9 @@
         required
       >
 
+      <label for="customerEmail">Email Address (Optional)</label>
+      <input type="email" id="customerEmail" name="email" placeholder="Enter your email address" autocomplete="email">
+
       <label for="propertyType">Property Interested In</label>
       <select id="propertyType" name="property" required>
         <option value="">Select property type</option>
@@ -591,7 +595,7 @@
       </button>
 
       <p id="formMessage" role="status" aria-live="polite">
-        Your enquiry will open in WhatsApp for you to send.
+        Your enquiry will be securely saved and WhatsApp will open for you to send.
       </p>
 
     </form>
@@ -861,42 +865,7 @@
     });
   }
 
-  // Enquiry form opens a pre-filled WhatsApp message.
-  const enquiryForm = byId("enquiryForm");
-  if (enquiryForm) {
-    enquiryForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!enquiryForm.reportValidity()) return;
-
-      const name = byId("customerName")?.value.trim() || "";
-      const phone = byId("customerPhone")?.value.trim() || "";
-      const property = byId("propertyType")?.value || "";
-      const message = byId("customerMessage")?.value.trim() || "";
-      const status = byId("formMessage");
-
-      if (!name || !phone || !property) {
-        if (status) status.textContent = "Please complete all required fields.";
-        return;
-      }
-
-      const whatsappMessage =
-        "Hello Landmark Estates!\n\n" +
-        "I would like to enquire about a property.\n\n" +
-        "Name: " + name + "\n" +
-        "Phone: " + phone + "\n" +
-        "Property: " + property + "\n" +
-        "Message: " + (message || "No additional message") + "\n\n" +
-        "Please contact me.";
-
-      const whatsappURL =
-        "https://wa.me/918861946113?text=" + encodeURIComponent(whatsappMessage);
-
-      if (status) {
-        status.textContent = "WhatsApp will open in a new tab. Press Send in WhatsApp to submit your enquiry.";
-      }
-      window.open(whatsappURL, "_blank", "noopener,noreferrer");
-    });
-  }
+  // Website enquiry form is connected by the Supabase module below.
 
 
   // Floating office location popup.
@@ -933,6 +902,65 @@
     window.addEventListener("scroll", updateParallax, { passive: true });
   }
 })();
+</script>
+
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+  const supabase = createClient(
+    "https://kuapqigmdsbshigydwab.supabase.co",
+    "sb_publishable_8k1GtuEWWJWQ6f9JAjWeoA_XjWS3bDh"
+  );
+
+  const form = document.getElementById("enquiryForm");
+  if (form) form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const status = document.getElementById("formMessage");
+    const button = form.querySelector('button[type="submit"]');
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const property = document.getElementById("propertyType").value;
+    const message = document.getElementById("customerMessage").value.trim();
+
+    const waText = "Hello Landmark Estates!\\n\\nI would like to enquire about a property.\\n\\n" +
+      "Name: " + name + "\\nPhone: " + phone + "\\n" +
+      (email ? "Email: " + email + "\\n" : "") +
+      "Property: " + property + "\\nMessage: " + (message || "No additional message") +
+      "\\n\\nPlease contact me.";
+    const waUrl = "https://wa.me/918861946113?text=" + encodeURIComponent(waText);
+
+    // Open the tab during the click event to avoid popup blockers while the database saves.
+    const waWindow = window.open("about:blank", "_blank");
+    if (waWindow) waWindow.opener = null;
+    button.disabled = true;
+    button.textContent = "SAVING ENQUIRY...";
+    status.textContent = "Saving your enquiry securely...";
+
+    const { error } = await supabase.from("enquiries").insert({
+      customer_name: name,
+      phone,
+      email: email || null,
+      property_interest: property,
+      message: message || null,
+      status: "New"
+    });
+
+    if (waWindow) waWindow.location.href = waUrl;
+    else window.location.href = waUrl;
+
+    if (error) {
+      console.error("Supabase enquiry save failed:", error);
+      status.textContent = "WhatsApp is opening. Automatic saving failed; please press Send in WhatsApp so our team receives your enquiry.";
+    } else {
+      status.textContent = "Thank you! Your enquiry has been saved. Please press Send in WhatsApp to message our team.";
+      form.reset();
+    }
+    button.disabled = false;
+    button.innerHTML = 'SUBMIT ENQUIRY <i class="fas fa-arrow-right"></i>';
+  });
 </script>
 
 </body>
