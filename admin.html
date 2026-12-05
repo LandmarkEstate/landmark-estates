@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin Dashboard | Landmark Estates">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#172431;--gold:#d8b45a;--light:#f3d27a;--text:#f5f3ed;--muted:#aeb8c1;--line:rgba(216,180,90,.22)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b3040,var(--bg) 52%,#080e14);color:var(--text);font-family:Inter,Arial,sans-serif}
+.shell{width:min(1180px,calc(100% - 32px));margin:auto;padding:30px 0 60px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}
+a{color:var(--light)}.brand{color:var(--text);font-weight:800;letter-spacing:.16em;text-decoration:none;font-size:14px}.brand span,.eyebrow{color:var(--light)}
+.panel{padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 22px 70px #0003}
+.login{width:min(460px,100%);margin:7vh auto}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:10px 0}
+.muted{color:var(--muted);line-height:1.65;font-size:13px}label{display:block;margin:16px 0 8px;font-size:13px}
+input,select{width:100%;min-height:43px;padding:11px 13px;border:1px solid #ffffff2b;border-radius:9px;background:#0d1822;color:var(--text);font:inherit}
+button{border:0;border-radius:9px;padding:13px 18px;background:linear-gradient(120deg,#b99142,var(--light));color:#151a1e;font-weight:800;font-size:11px;letter-spacing:.07em;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.wide{width:100%;margin-top:20px}.secondary{background:transparent;border:1px solid var(--line);color:var(--light)}
+.status{min-height:24px;color:var(--light);font-size:13px;line-height:1.6}.actions{display:flex;align-items:center;gap:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{padding:17px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em}.stat strong{display:block;font-size:27px;margin-top:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{max-width:260px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;min-width:820px;border-collapse:collapse}
+th,td{padding:13px;border-bottom:1px solid #ffffff14;text-align:left;vertical-align:top;font-size:12px;line-height:1.5}th{color:var(--light);font-size:10px;letter-spacing:.1em}td small{display:block;color:var(--muted);margin-top:4px}td select{min-width:120px;padding:7px;font-size:11px}
+.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:26px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.actions{flex-direction:column;align-items:flex-end}}
+</style></head><body><main class="shell">
+<header><a class="brand" href="index.html">LANDMARK <span>ESTATES</span></a><div class="actions"><a href="index.html" class="muted">Back to website</a><button id="logout" class="secondary hidden">SIGN OUT</button></div></header>
+<section class="panel login" id="loginPanel"><div class="eyebrow">PRIVATE ADMIN ACCESS</div><h1>Welcome back.</h1><p class="muted">Sign in with your administrator email and password created in Supabase Authentication.</p>
+<form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="wide" id="loginButton">SIGN IN</button></form><p id="loginStatus" class="status" role="status"></p></section>
+<section id="dashboard" class="hidden"><div class="eyebrow">LANDMARK ESTATES / LEAD MANAGEMENT</div><h1>Enquiry dashboard</h1><p class="muted">View website enquiries and update each lead's follow-up status.</p>
+<div class="stats"><div class="stat"><span>TOTAL ENQUIRIES</span><strong id="total">0</strong></div><div class="stat"><span>NEW</span><strong id="new">0</strong></div><div class="stat"><span>CONTACTED</span><strong id="contacted">0</strong></div><div class="stat"><span>INTERESTED</span><strong id="interested">0</strong></div></div>
+<div class="panel"><div class="toolbar"><input id="search" type="search" placeholder="Search name, phone or property"><select id="filter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Interested</option><option>Closed</option></select><button id="refresh" class="secondary">REFRESH</button></div>
+<div class="table-wrap"><table><thead><tr><th>DATE</th><th>CUSTOMER</th><th>PHONE / EMAIL</th><th>PROPERTY</th><th>MESSAGE</th><th>STATUS</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Loading enquiries...</td></tr></tbody></table></div><p id="dashStatus" class="status" role="status"></p></div></section></main>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const db=createClient("https://kuapqigmdsbshigydwab.supabase.co","sb_publishable_8k1GtuEWWJWQ6f9JAjWeoA_XjWS3bDh");
+const $=id=>document.getElementById(id);let leads=[];
+function show(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");}
+function render(){
+ const q=$("search").value.toLowerCase().trim(),f=$("filter").value;
+ const list=leads.filter(x=>(!q||[x.customer_name,x.phone,x.email,x.property_interest,x.message].join(" ").toLowerCase().includes(q))&&(!f||x.status===f));
+ $("total").textContent=leads.length;$("new").textContent=leads.filter(x=>x.status==="New").length;$("contacted").textContent=leads.filter(x=>x.status==="Contacted").length;$("interested").textContent=leads.filter(x=>x.status==="Interested").length;
+ const body=$("rows");body.replaceChildren();if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="No enquiries found.";tr.append(td);body.append(tr);return;}
+ list.forEach(x=>{const tr=document.createElement("tr");const cells=[];
+ const date=document.createElement("td");date.textContent=x.created_at?new Date(x.created_at).toLocaleString("en-IN"):"—";cells.push(date);
+ const name=document.createElement("td");name.textContent=x.customer_name||"—";cells.push(name);
+ const phone=document.createElement("td");phone.textContent=x.phone||"—";if(x.email){const small=document.createElement("small");small.textContent=x.email;phone.append(small);}cells.push(phone);
+ const prop=document.createElement("td");prop.textContent=x.property_interest||"—";cells.push(prop);
+ const msg=document.createElement("td");msg.textContent=x.message||"—";cells.push(msg);
+ const status=document.createElement("td"),select=document.createElement("select");["New","Contacted","Interested","Closed"].forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;o.selected=x.status===s;select.append(o);});
+ select.addEventListener("change",async()=>{const next=select.value;select.disabled=true;const{error}=await db.from("enquiries").update({status:next}).eq("id",x.id);select.disabled=false;if(error){$("dashStatus").textContent="Update failed: "+error.message;select.value=x.status;return;}x.status=next;render();$("dashStatus").textContent="Lead status updated.";});status.append(select);cells.push(status);cells.forEach(c=>tr.append(c));body.append(tr);});
+}
+async function load(){ $("dashStatus").textContent="Loading enquiries...";const{data,error}=await db.from("enquiries").select("id,customer_name,phone,email,property_interest,message,status,created_at").order("created_at",{ascending:false});if(error){$("dashStatus").textContent="Could not load enquiries: "+error.message;return;}leads=data||[];render();$("dashStatus").textContent=leads.length?"Enquiries loaded successfully.":"No enquiries yet. New website submissions will appear here.";}
+async function checkAdmin(){const{data:{user}}=await db.auth.getUser();if(!user)return;const{data,error}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();if(error||!data){await db.auth.signOut();$("loginStatus").textContent="This account is not registered as a Landmark Estates administrator.";return;}show();await load();}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginButton");b.disabled=true;b.textContent="SIGNING IN...";$("loginStatus").textContent="";const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;b.textContent="SIGN IN";if(error){$("loginStatus").textContent="Sign-in failed. Please check your email and password.";return;}await checkAdmin();});
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();leads=[];$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("logout").classList.add("hidden");$("loginStatus").textContent="You have signed out.";});
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);await checkAdmin();
+</script></body></html>
