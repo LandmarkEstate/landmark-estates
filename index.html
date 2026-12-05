@@ -126,6 +126,92 @@
       }
     }
   
+    /* Featured Landmark Green Valley project */
+    .green-valley-project {
+      display: grid;
+      grid-template-columns: minmax(260px, .82fr) minmax(0, 1.5fr);
+      margin: 34px 0 42px;
+      overflow: hidden;
+      border: 1px solid rgba(198,166,106,.34);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(22,39,53,.96), rgba(9,19,30,.98));
+      box-shadow: 0 22px 55px rgba(0,0,0,.24);
+    }
+    .green-valley-image-panel {
+      position: relative;
+      display: flex;
+      min-height: 460px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(83,133,100,.32), transparent 50%),
+        linear-gradient(150deg, #18382f, #0c1c21 72%);
+    }
+    .green-valley-image-panel::before,
+    .green-valley-image-panel::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(216,189,130,.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .green-valley-image-panel::after { width: 340px; height: 340px; }
+    .green-valley-image-kicker,.green-valley-image-panel h3,.green-valley-image-panel p,.green-valley-image-link,.green-valley-image-symbol { position: relative; z-index: 1; }
+    .green-valley-image-kicker,.green-valley-eyebrow {
+      color: #d8bd82; font-size: 10px; font-weight: 800; letter-spacing: .2em;
+    }
+    .green-valley-image-symbol { margin: 35px 0 12px; font-size: 55px; filter: drop-shadow(0 5px 18px rgba(90,180,125,.25)); }
+    .green-valley-image-panel h3 { margin: 0; color: #f7f5ef; font: 500 clamp(30px,4vw,46px)/1.02 Georgia,serif; letter-spacing: .04em; }
+    .green-valley-image-panel h3 em { color: #d8bd82; font-style: normal; }
+    .green-valley-image-panel p { margin: 17px 0 25px; color: rgba(255,255,255,.68); font-size: 9px; letter-spacing: .2em; }
+    .green-valley-image-link {
+      display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px;
+      border: 1px solid rgba(216,189,130,.55); border-radius: 30px;
+      color: #f1dfb8; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-decoration: none;
+    }
+    .green-valley-details { min-width: 0; padding: clamp(24px,3vw,42px); }
+    .green-valley-details h3 { margin: 9px 0 5px; color: #f6f2e9; font-size: clamp(25px,3vw,36px); line-height: 1.15; }
+    .green-valley-tagline { margin: 0 0 16px; color: #d8bd82; font-family: Georgia,serif; font-style: italic; font-size: 18px; }
+    .green-valley-location { color: #d8bd82; font-size: 13px; line-height: 1.6; }
+    .green-valley-location i { margin-right: 7px; }
+    .green-valley-intro,.green-valley-surroundings { color: rgba(255,255,255,.74); font-size: 14px; line-height: 1.75; }
+    .green-valley-offer { margin: 22px 0; padding: 18px 20px; border: 1px solid rgba(216,189,130,.35); border-radius: 14px; background: rgba(216,189,130,.075); }
+    .green-valley-offer>span { display: block; color: #d8bd82; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+    .green-valley-offer strong { display: block; margin-top: 5px; color: #fff; font-size: clamp(32px,4vw,43px); line-height: 1.1; }
+    .green-valley-offer strong small { color: #d8bd82; font-size: 14px; font-weight: 500; }
+    .green-valley-offer p { margin: 8px 0 0; color: rgba(255,255,255,.8); font-size: 13px; }
+    .green-valley-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 24px; }
+    .green-valley-info-grid h4,.green-valley-why h4 { margin: 0 0 10px; color: #d8bd82; font-size: 13px; letter-spacing: .04em; }
+    .green-valley-checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .green-valley-checks li { position: relative; padding-left: 19px; color: rgba(255,255,255,.76); font-size: 12px; line-height: 1.6; }
+    .green-valley-checks li::before { content: "✓"; position: absolute; left: 0; color: #d8bd82; font-weight: 800; }
+    .green-valley-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .green-valley-pills span { padding: 7px 10px; border: 1px solid rgba(216,189,130,.28); border-radius: 30px; color: #f1dfb8; font-size: 11px; }
+    .green-valley-surroundings { margin: 22px 0; }
+    .green-valley-why { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+    .green-valley-visit { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.045); }
+    .green-valley-visit>i { color: #d8bd82; font-size: 23px; }
+    .green-valley-visit p { margin: 0; color: rgba(255,255,255,.75); font-size: 12px; line-height: 1.6; }
+    .green-valley-visit strong { color: #f4e5c4; }
+    .green-valley-closing { margin: 20px 0 8px; color: #e8d7b2; font-size: 13px; font-weight: 700; line-height: 1.65; }
+    .green-valley-mantra { color: rgba(255,255,255,.66); font-family: Georgia,serif; font-size: 14px; font-style: italic; line-height: 1.6; }
+    .green-valley-cta { margin-top: 8px; }
+    @media (max-width: 760px) {
+      .green-valley-project { grid-template-columns: 1fr; }
+      .green-valley-image-panel { min-height: 310px; }
+      .green-valley-details { padding: 24px 20px; }
+    }
+    @media (max-width: 460px) {
+      .green-valley-info-grid { grid-template-columns: 1fr; gap: 18px; }
+      .green-valley-image-panel { min-height: 280px; }
+    }
+
     /* Landmark Estates location popup */
     .location-widget {
       position: fixed;
@@ -439,6 +525,88 @@
       <h2>Plots, Villas &amp; Real Estate in Bangalore</h2>
       <p>Explore residential plots, commercial properties, independent villas and farmland opportunities in North, South and East Bangalore. Landmark Estates helps property buyers and investors across India enquire about Bangalore real estate opportunities.</p>
     </div>
+
+    <!-- Featured project: Landmark Green Valley -->
+    <article class="green-valley-project">
+      <div class="green-valley-image-panel">
+        <span class="green-valley-image-kicker">FEATURED DEVELOPMENT</span>
+        <div class="green-valley-image-symbol" aria-hidden="true">🌿</div>
+        <h3>LANDMARK<br><em>GREEN VALLEY</em></h3>
+        <p>WHERE YOUR DREAM HOME BEGINS</p>
+        <a class="green-valley-image-link" href="https://ibb.co/gMkRtJG1" target="_blank" rel="noopener noreferrer">VIEW PROJECT IMAGE <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="green-valley-details">
+        <span class="green-valley-eyebrow">LANDMARK ESTATES PRESENTS</span>
+        <h3>🌿 Landmark Green Valley</h3>
+        <p class="green-valley-tagline">Where Your Dream Home Begins</p>
+        <p class="green-valley-location"><i class="fas fa-map-marker-alt"></i> Vasanth Nagar, Kasaba Hobli, Nelamangala, Bangalore North</p>
+        <p class="green-valley-intro">Own a premium residential plot in one of Bangalore's fastest growing locations.</p>
+
+        <div class="green-valley-offer">
+          <span>GRAND LAUNCH OFFER</span>
+          <strong>₹1,499 <small>/ Sq.ft.</small></strong>
+          <p>Booking Amount: <b>₹1,00,000</b> Only</p>
+        </div>
+
+        <div class="green-valley-info-grid">
+          <div>
+            <h4>Project Highlights</h4>
+            <ul class="green-valley-checks">
+              <li>DC Conversion Approved</li>
+              <li>E-Khata Property</li>
+              <li>Ready for Registration</li>
+              <li>Ready for Immediate Construction</li>
+              <li>Up to 80% Bank Loan Available</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Available Plot Dimensions</h4>
+            <p class="green-valley-pills"><span>20 × 40</span><span>30 × 40</span><span>Premium Odd-Sized Plots</span></p>
+          </div>
+          <div>
+            <h4>World-Class Infrastructure</h4>
+            <ul class="green-valley-checks">
+              <li>30 Ft Wide CC Roads</li>
+              <li>Water Connection</li>
+              <li>Underground Drainage &amp; Sewage</li>
+              <li>Electricity</li>
+              <li>24×7 Security</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Excellent Connectivity</h4>
+            <ul class="green-valley-checks">
+              <li>5 Minutes to Nelamangala Town</li>
+              <li>20 Minutes to 8th Mile</li>
+              <li>Walkable Distance to Narayana PU College &amp; Schools</li>
+              <li>Close to Harsha Super Speciality Hospital</li>
+              <li>Easy Access to D-Mart, IKEA, Rockline Mall &amp; Golden Palms Resort</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="green-valley-surroundings">Surrounded by reputed hospitals, educational institutions, shopping destinations and lifestyle conveniences.</p>
+
+        <div class="green-valley-why">
+          <h4>Why Invest in Landmark Green Valley?</h4>
+          <ul class="green-valley-checks">
+            <li>Premium Location with High Appreciation Potential</li>
+            <li>Clear Legal Documentation</li>
+            <li>Ideal for Both Investment &amp; Dream Home Construction</li>
+            <li>Peaceful Environment with Excellent Future Growth</li>
+          </ul>
+        </div>
+
+        <div class="green-valley-visit">
+          <i class="fas fa-car"></i>
+          <p><strong>Complimentary Sanitized Private Cab</strong><br>Arrange a site visit with your family.</p>
+        </div>
+        <p class="green-valley-closing">Limited Period Launch Offer – Secure Your Plot Today Before Prices Increase.</p>
+        <p class="green-valley-mantra">Landmark Green Valley – Invest Today. Build Tomorrow. Create a Lifetime of Memories.</p>
+        <a class="btn btn-primary green-valley-cta" href="#contact">ENQUIRE ABOUT GREEN VALLEY <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
 
     <div class="section-grid">
 
