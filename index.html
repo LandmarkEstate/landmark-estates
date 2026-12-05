@@ -925,11 +925,11 @@
     const property = document.getElementById("propertyType").value;
     const message = document.getElementById("customerMessage").value.trim();
 
-    const waText = "Hello Landmark Estates!\\n\\nI would like to enquire about a property.\\n\\n" +
-      "Name: " + name + "\\nPhone: " + phone + "\\n" +
-      (email ? "Email: " + email + "\\n" : "") +
-      "Property: " + property + "\\nMessage: " + (message || "No additional message") +
-      "\\n\\nPlease contact me.";
+    const waText = "Hello Landmark Estates!\n\nI would like to enquire about a property.\n\n" +
+      "Name: " + name + "\nPhone: " + phone + "\n" +
+      (email ? "Email: " + email + "\n" : "") +
+      "Property: " + property + "\nMessage: " + (message || "No additional message") +
+      "\n\nPlease contact me.";
     const waUrl = "https://wa.me/918861946113?text=" + encodeURIComponent(waText);
 
     // Open the tab during the click event to avoid popup blockers while the database saves.
