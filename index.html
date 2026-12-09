@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=original-3d-city-intro-20261203">
+  <link rel="stylesheet" href="styles.css?v=real-threejs-property-20261209">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <style>
@@ -674,6 +674,7 @@
 
         <div class="le-process-art" aria-label="Animated layered illustration of a planned residential development">
           <div class="le-process-art-label">LANDMARK ESTATES <span>PROPERTY IN LAYERS</span></div>
+          <canvas id="leProperty3D" class="le-property-3d" aria-label="Interactive 3D residential development model"></canvas>
           <svg class="le-property-model" viewBox="0 0 900 610" role="img" aria-labelledby="leModelTitle leModelDesc">
             <title id="leModelTitle">Exploded view of a planned residential property</title>
             <desc id="leModelDesc">Five illustrated layers show land, plot layout, infrastructure, planning details and a completed residential community.</desc>
@@ -1243,6 +1244,8 @@
 })();
 </script>
 
+
+<script type="module" src="property-3d.js?v=1"></script>
 
 <script type="module">
   import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
