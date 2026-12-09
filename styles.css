@@ -2647,3 +2647,27 @@ body { background: var(--le-ink); }
   .footer-links a { white-space: normal; }
   .footer-bottom { font-size: 12px; }
 }
+
+
+/* Icon-only floating location control */
+.location-toggle.location-icon-only {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.location-toggle.location-icon-only i { margin: 0; }
+.location-toggle.location-icon-only span { display: none; }
+@media (max-width: 600px) {
+  .location-toggle.location-icon-only {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    font-size: 19px;
+  }
+}
