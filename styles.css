@@ -2437,3 +2437,21 @@ body { background: var(--le-ink); }
 @media(prefers-reduced-motion:reduce) {
   .le-model-layer,.le-process-step,.le-process-link span { transition: none !important; }
 }
+
+
+/* REAL 3D PROPERTY SCENE — Three.js canvas with SVG fallback */
+.le-process-art { isolation: isolate; }
+.le-property-3d {
+  position: absolute; inset: 24px 0 20px; z-index: 2;
+  display: block; width: 100%; height: calc(100% - 44px);
+  opacity: 0; pointer-events: none;
+}
+.le-process-art.has-real-3d .le-property-3d { opacity: 1; }
+.le-process-art.has-real-3d .le-property-model { opacity: 0; }
+.le-property-model { transition: opacity .5s ease; }
+@media (max-width:600px) {
+  .le-property-3d { inset: 22px 0 18px; height: calc(100% - 40px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .le-property-3d { transition:none; }
+}
