@@ -509,7 +509,13 @@ button, input, select, textarea { font: inherit; }
   padding: 38px 0 20px;
   border-top: 1px solid rgba(255,255,255,.1);
 }
-.footer-top { display: flex; justify-content: space-between; gap: 30px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+.footer-left { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-width: 250px; }
+.footer-location { max-width: 340px; }
+.footer-location h3 { margin: 0 0 12px; color: var(--site-gold-light); font-size: .88rem; letter-spacing: .12em; }
+.footer-location h3 i { margin-right: 8px; color: var(--site-gold); }
+.footer-location p { display: flex; align-items: flex-start; gap: 10px; margin: 0; color: var(--site-muted); font-size: .88rem; line-height: 1.8; }
+.footer-location p i { margin-top: 5px; color: var(--site-gold); }
 .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 20px; }
 .footer-links { flex-wrap: wrap; justify-content: flex-end; gap: 12px 20px; }
 .footer-social { display: flex; gap: 10px; }
