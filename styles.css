@@ -2282,3 +2282,45 @@ body { background: var(--le-ink); }
 @media (prefers-reduced-motion: reduce) {
   .hero-image-layer { animation: none !important; transform: none !important; }
 }
+
+
+/* ==========================================
+   DESKTOP HERO SPACING + FLOATING WIDGET FIX
+   Prevents the location pill from covering the
+   primary hero actions and gives them breathing room.
+========================================== */
+@media (min-width: 901px) {
+  .cinematic-hero {
+    min-height: max(680px, calc(100svh - 82px));
+    padding-bottom: 112px !important;
+  }
+  .location-widget {
+    left: auto !important;
+    right: 24px !important;
+    bottom: 96px !important;
+    z-index: 90;
+  }
+}
+
+@media (max-width: 900px) {
+  .cinematic-hero {
+    padding-bottom: 72px !important;
+  }
+  .location-widget {
+    left: auto !important;
+    right: 14px !important;
+    bottom: 82px !important;
+    z-index: 90;
+  }
+}
+
+@media (max-width: 600px) {
+  .cinematic-hero {
+    padding-bottom: 54px !important;
+  }
+  .location-widget {
+    right: 12px !important;
+    bottom: 78px !important;
+    left: auto !important;
+  }
+}
