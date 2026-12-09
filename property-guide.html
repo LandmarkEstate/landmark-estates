@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plots, Villas & Bangalore Property Guide | Landmark Estates</title>
+<meta name="description" content="Explore residential plots, villas, Bangalore locations, Landmark Estates projects and practical property buyer guides.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://landmarkestate.github.io/landmark-estates/property-guide.html">
+<link rel="stylesheet" href="styles.css?v=property-guide-20261209">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.guide-page{width:min(1180px,calc(100% - 40px));margin:auto;padding:42px 0 80px}
+.guide-hero{padding:70px clamp(22px,5vw,58px);border:1px solid rgba(198,166,106,.28);border-radius:22px;background:radial-gradient(ellipse at 85% 25%,rgba(198,166,106,.16),transparent 34%),linear-gradient(120deg,rgba(7,20,35,.98),rgba(18,39,55,.96));overflow:hidden}
+.guide-kicker{color:#d8bd82;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.guide-hero h1{max-width:850px;margin:16px 0;font-size:clamp(38px,6vw,68px);line-height:1.06}
+.guide-hero h1 span{color:#d8bd82}.guide-hero p{max-width:720px;line-height:1.8;opacity:.82}
+.guide-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.guide-actions a{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border:1px solid #c6a66a;border-radius:5px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.1em}
+.guide-actions .primary{background:#c6a66a;color:#101820}.guide-actions .secondary{color:#e0c58d}
+.guide-section{padding:68px 0 0;scroll-margin-top:28px}.guide-heading{max-width:780px;margin-bottom:28px}.guide-heading>span{color:#d8bd82;font-size:10px;font-weight:800;letter-spacing:.2em}.guide-heading h2{margin:10px 0;font-size:clamp(28px,4vw,42px);line-height:1.2}.guide-heading p{opacity:.78;line-height:1.8}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.guide-card{padding:23px;border:1px solid rgba(198,166,106,.25);border-radius:15px;background:rgba(15,29,43,.82);min-width:0}.guide-card h3{margin:14px 0 8px;font-size:18px}.guide-card p{margin:0;font-size:13px;line-height:1.8;opacity:.78}.guide-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(198,166,106,.4);border-radius:12px;color:#e0c58d;background:rgba(198,166,106,.08);font-size:20px}.guide-label{display:inline-block;margin-top:14px;color:#d8bd82;font-size:10px;font-weight:800;letter-spacing:.15em}
+.guide-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guide-panel{padding:25px;border:1px solid rgba(198,166,106,.25);border-radius:15px;background:rgba(15,29,43,.82)}.guide-panel h3{margin:0 0 10px;font-size:21px}.guide-panel p,.guide-panel li{font-size:13px;line-height:1.8;opacity:.82}.guide-panel ul{padding-left:19px}.guide-panel li::marker{color:#d8bd82}
+.guide-poster{padding:clamp(28px,5vw,50px);border:1px solid rgba(216,189,130,.45);border-radius:18px;background:radial-gradient(circle at 88% 40%,rgba(198,166,106,.2),transparent 34%),linear-gradient(120deg,#081626,#1a3040);position:relative;overflow:hidden}
+.guide-poster:after{content:"";position:absolute;right:-75px;top:20px;width:300px;height:300px;border:1px solid rgba(216,189,130,.3);border-radius:50%;box-shadow:0 0 0 40px rgba(216,189,130,.04),0 0 0 80px rgba(216,189,130,.025)}
+.guide-poster>*{position:relative;z-index:1}.guide-poster h2{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:13px 0}.guide-poster h2 span{color:#e0c58d}.guide-poster p{max-width:590px;opacity:.8;line-height:1.8}
+.project-card{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:23px;border:1px solid rgba(198,166,106,.28);border-radius:16px;background:rgba(15,29,43,.88);margin:16px 0}
+.project-mark{min-height:170px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#1b3a36,#0f2431);color:#d8bd82;font-size:42px}
+.project-card h3{font-size:22px;margin:4px 0 8px}.project-card p{font-size:13px;line-height:1.8;opacity:.82}.project-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.project-meta span{padding:6px 10px;border:1px solid rgba(216,189,130,.3);border-radius:30px;color:#e0c58d;font-size:10px}
+.guide-note{padding:17px 19px;border-left:3px solid #c6a66a;background:rgba(198,166,106,.07);border-radius:7px;font-size:12px;line-height:1.8;opacity:.88}
+.guide-checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.guide-check{display:flex;gap:11px;padding:15px;border:1px solid rgba(198,166,106,.22);border-radius:10px;background:rgba(15,29,43,.75);font-size:13px;line-height:1.6}.guide-check i{color:#d8bd82;margin-top:3px}
+.guide-cta{text-align:center;padding:38px;border:1px solid rgba(198,166,106,.3);border-radius:16px;background:linear-gradient(110deg,#172b3b,#101b29)}.guide-cta h2{font-size:clamp(27px,4vw,38px);margin:0 0 10px}.guide-cta p{max-width:650px;margin:0 auto 20px;opacity:.78;font-size:13px;line-height:1.8}
+@media(max-width:820px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-card{grid-template-columns:170px 1fr}}
+@media(max-width:600px){.guide-page{width:calc(100% - 28px);padding-top:25px}.guide-hero{padding:38px 22px}.guide-section{padding-top:48px}.guide-grid,.guide-two,.guide-checks{grid-template-columns:1fr}.project-card{grid-template-columns:1fr}.project-mark{min-height:125px}.guide-cta{padding:28px 20px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a href="index.html#hero" class="logo" id="brand">LANDMARK <span class="dot"></span> ESTATES</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html#hero">Home</a></li>
+<li class="has-submenu"><a href="index.html#properties" aria-current="page">Properties</a><ul class="submenu">
+<li><a href="#plots">Residential Plots</a></li><li><a href="#locations">Bangalore Locations</a></li><li><a href="#villas">Villas &amp; Homes</a></li><li><a href="#projects">Project Details</a></li><li><a href="#guides">Buyer Guides</a></li>
+</ul></li>
+<li class="has-submenu"><a href="index.html#about">About</a><ul class="submenu"><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a></li></ul></li>
+<li><a href="index.html#services">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="index.html#contact">Contact</a></li>
+</ul><div class="nav-right"><button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks" type="button"><span></span><span></span><span></span></button></div>
+</nav>
+<main class="guide-page">
+<section class="guide-hero"><div class="guide-kicker">LANDMARK ESTATES · BANGALORE PROPERTY GUIDE</div><h1>Plots, Villas &amp;<br><span>Real Estate in Bangalore</span></h1><p>Explore residential plots, independent villas, property locations and Landmark Estates project information. Use this guide to understand property types, compare areas and prepare the right questions before arranging a site visit.</p><div class="guide-actions"><a class="primary" href="#projects">Explore Projects <i class="fas fa-arrow-right"></i></a><a class="secondary" href="#guides">Read Buyer Guides</a></div></section>
+
+<section class="guide-section" id="plots"><div class="guide-heading"><span>01 · PLOTS &amp; LAND</span><h2>Residential Plots in Bangalore</h2><p>Choose a plot based on your intended use, location, budget, dimensions and verified project documents. A plot's suitability depends on its specific approvals and land-use status.</p></div><div class="guide-grid">
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-ruler-combined"></i></div><h3>Plot Sizes</h3><p>Common examples include 20×30 ft (600 sq. ft.), 30×40 ft (1,200 sq. ft.) and 40×60 ft (2,400 sq. ft.). Confirm actual dimensions from the approved plan and on-site survey.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-file-signature"></i></div><h3>Documents &amp; Approvals</h3><p>Ask for title and ownership records, layout sanction, land-use details, conversion status where applicable, khata information and registration records. Have them independently checked.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-road"></i></div><h3>Roads &amp; Infrastructure</h3><p>Check approach roads, internal roads, drainage, water, electricity, street lighting and the current stage of development.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-map-marked-alt"></i></div><h3>Location &amp; Access</h3><p>Compare everyday travel, public transport, schools, healthcare, shopping and access to your workplace or family destinations.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-wallet"></i></div><h3>Budget Planning</h3><p>Consider the quoted price, registration and stamp duty, legal verification, loan costs, development charges and future construction budget.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-hard-hat"></i></div><h3>Site Visit</h3><p>Visit the actual plot, verify boundaries and dimensions, review the surrounding area and ask for current project documents before paying.</p></article>
+</div></section>
+
+<section class="guide-section"><div class="guide-poster"><div class="guide-kicker">LANDMARK ESTATES · LIVE · INVEST · GROW</div><h2>Find Your Space.<br><span>Build Your Future.</span></h2><p>From residential plots to independent homes, explore property opportunities with clear project information and a careful approach to verification.</p><div class="guide-actions"><a class="primary" href="index.html#contact">Enquire with Landmark Estates <i class="fas fa-arrow-right"></i></a></div></div></section>
+
+<section class="guide-section" id="locations"><div class="guide-heading"><span>02 · LOCATION DIRECTORY</span><h2>Explore Bangalore Property Locations</h2><p>These are broad area guides, not a ranking of investment returns. Check the exact project address, commute and local infrastructure before making a decision.</p></div><div class="guide-grid">
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-plane-departure"></i></div><h3>Devanahalli</h3><p>North Bangalore area associated with airport-side access and large development corridors.</p><span class="guide-label">NORTH BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-city"></i></div><h3>Yelahanka</h3><p>Established North Bangalore residential area with schools, services and road connections.</p><span class="guide-label">NORTH BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-road"></i></div><h3>Hennur</h3><p>North-East Bangalore corridor with residential communities and access towards Manyata and airport routes.</p><span class="guide-label">NORTH-EAST BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-building"></i></div><h3>Whitefield</h3><p>Major East Bangalore employment and residential hub, with metro and technology-park connectivity.</p><span class="guide-label">EAST BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-leaf"></i></div><h3>Sarjapur Road</h3><p>South-East residential corridor with access towards several employment hubs.</p><span class="guide-label">SOUTH-EAST BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-tree"></i></div><h3>Varthur</h3><p>East Bangalore locality connecting residential neighbourhoods around Whitefield and Sarjapur.</p><span class="guide-label">EAST BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-industry"></i></div><h3>Electronic City</h3><p>Recognised technology and employment hub with residential options in surrounding neighbourhoods.</p><span class="guide-label">SOUTH BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-train"></i></div><h3>Kanakapura Road</h3><p>Southern corridor with established communities and metro connectivity along parts of the route.</p><span class="guide-label">SOUTH BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-house"></i></div><h3>Bannerghatta Road</h3><p>Major South Bangalore corridor with residential communities, hospitals, education and retail destinations.</p><span class="guide-label">SOUTH BANGALORE</span></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-map-pin"></i></div><h3>Nelamangala</h3><p>North-West Bangalore area; Landmark Green Valley is listed at Vasanth Nagar, Kasaba Hobli, Nelamangala.</p><span class="guide-label">BANGALORE NORTH-WEST</span></article>
+</div></section>
+
+<section class="guide-section" id="villas"><div class="guide-heading"><span>03 · VILLAS &amp; HOMES</span><h2>Independent Villas in Bangalore</h2><p>When comparing independent villas or villa communities, look beyond the exterior design. Understand the layout, construction, ownership, maintenance and handover documents.</p></div><div class="guide-grid">
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-bed"></i></div><h3>Space &amp; Layout</h3><p>Compare bedroom count, built-up area, usable spaces, parking, balconies, garden and ventilation.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-shield-alt"></i></div><h3>Security &amp; Community</h3><p>Ask about access control, common amenities, maintenance fees, association rules and services.</p></article>
+<article class="guide-card"><div class="guide-icon"><i class="fas fa-file-contract"></i></div><h3>Construction &amp; Handover</h3><p>Review sanctioned building plans, specifications, title, applicable completion or occupancy documents and sale agreement conditions.</p></article>
+</div></section>
+
+<section class="guide-section" id="projects"><div class="guide-heading"><span>04 · LANDMARK ESTATES PORTFOLIO</span><h2>Project Details &amp; Featured Developments</h2><p>Explore project names and the details currently available on the Landmark Estates website and project communications. Ask our team for current inventory, latest pricing, exact documents and site-visit availability.</p></div>
+<article class="project-card"><div class="project-mark"><i class="fas fa-seedling"></i></div><div><div class="guide-kicker">FEATURED PLOTTED DEVELOPMENT</div><h3>Landmark Green Valley</h3><p><strong>Tagline:</strong> Where Your Dream Home Begins. <strong>Location:</strong> Vasanth Nagar, Kasaba Hobli, Nelamangala, Bangalore North.</p><div class="project-meta"><span>20×40 &amp; 30×40 plots</span><span>30 ft CC roads</span><span>E-Khata stated</span><span>DC conversion approval stated</span></div><p>Project information published on the main website lists readiness for registration and construction, water connection, underground drainage and sewage, electricity, 24×7 security and up to 80% bank loan availability. Confirm every approval, facility, loan eligibility and availability directly before proceeding.</p><a class="btn btn-primary" href="index.html#properties">View Main Website Details <i class="fas fa-arrow-right"></i></a></div></article>
+<article class="project-card"><div class="project-mark"><i class="fas fa-water"></i></div><div><div class="guide-kicker">PLOTTED RESIDENTIAL PROJECT</div><h3>Landmark Lake View Residency</h3><p>Project communication describes this development near Bannerghatta Road and Gottigere. Previous promotional material mentioned a launch offer; pricing and offer validity may change, so request the current written quotation and project documents.</p><div class="project-meta"><span>Near Gottigere</span><span>Bannerghatta Road area</span><span>Ask for current offer</span></div></div></article>
+<article class="project-card"><div class="project-mark"><i class="fas fa-city"></i></div><div><div class="guide-kicker">RESIDENTIAL PLOTTED COMMUNITY</div><h3>Swarnabhoomi Enclave</h3><p>Landmark Estates project information describes this as a residential plotted community in East Bangalore. Contact the team for exact location, layout details, available plot sizes, approvals and current availability.</p><div class="project-meta"><span>East Bangalore</span><span>Residential plots</span><span>Details on enquiry</span></div></div></article>
+<article class="project-card"><div class="project-mark"><i class="fas fa-tree"></i></div><div><div class="guide-kicker">LANDMARK ESTATES PROJECT</div><h3>Oakridge Meadows</h3><p>Listed among Landmark Estates' featured projects. Request the latest project profile, location, plot or property options, approvals and availability from the team.</p><div class="project-meta"><span>Project details on enquiry</span><span>Availability to be confirmed</span></div></div></article>
+<article class="project-card"><div class="project-mark"><i class="fas fa-landmark"></i></div><div><div class="guide-kicker">LANDMARK ESTATES PROJECT</div><h3>Sovereign Park Estates</h3><p>Listed among Landmark Estates' featured projects. Contact the team for its current location, project type, layout details, documentation and availability.</p><div class="project-meta"><span>Project details on enquiry</span><span>Availability to be confirmed</span></div></div></article>
+<div class="guide-note">Project information can change. Published descriptions are not a substitute for checking the latest approved plan, title and statutory documents. Do not rely on indicative or historic promotional pricing as a current offer.</div>
+</section>
+
+<section class="guide-section" id="guides"><div class="guide-heading"><span>05 · BUYER EDUCATION</span><h2>Property Guides &amp; Helpful Checklists</h2><p>Use these practical points to prepare for a property discussion, site visit and independent document review.</p></div><div class="guide-two">
+<div class="guide-panel"><h3><i class="fas fa-clipboard-check"></i> Before Buying a Plot</h3><ul><li>Verify ownership and title chain through an independent property lawyer.</li><li>Check the competent authority's layout approval and land-use status.</li><li>Review conversion status, khata and encumbrance records where applicable.</li><li>Confirm dimensions, boundaries, access roads and actual site conditions.</li><li>Understand stamp duty, registration, taxes and all additional charges.</li></ul></div>
+<div class="guide-panel"><h3><i class="fas fa-house-user"></i> Before Buying a Villa</h3><ul><li>Review land title and sanctioned building plan.</li><li>Check construction specifications and included fittings.</li><li>Understand common-area ownership and maintenance obligations.</li><li>Review completion or occupancy documentation where applicable.</li><li>Read the sale agreement, payment milestones and handover terms.</li></ul></div>
+</div>
+<div class="guide-section" style="padding-top:22px"><div class="guide-heading"><span>QUICK SITE VISIT CHECKLIST</span><h2>Questions to Ask During Your Visit</h2></div><div class="guide-checks">
+<div class="guide-check"><i class="fas fa-check-circle"></i>What is the exact project address and survey number?</div><div class="guide-check"><i class="fas fa-check-circle"></i>Which authority approved the layout or building plan?</div>
+<div class="guide-check"><i class="fas fa-check-circle"></i>Can I review title and approval documents?</div><div class="guide-check"><i class="fas fa-check-circle"></i>What plot sizes or home configurations are available?</div>
+<div class="guide-check"><i class="fas fa-check-circle"></i>What is included in the quoted price and what is extra?</div><div class="guide-check"><i class="fas fa-check-circle"></i>What are the payment, registration and possession terms?</div>
+</div></div></section>
+
+<section class="guide-section"><div class="guide-cta"><div class="guide-kicker">YOUR PROPERTY JOURNEY STARTS HERE</div><h2>Looking for Plots or Villas in Bangalore?</h2><p>Tell Landmark Estates your preferred location, property type and budget. Our team can share current project information and discuss the next steps.</p><a class="btn btn-primary" href="index.html#contact">Contact Landmark Estates <i class="fas fa-arrow-right"></i></a></div></section>
+</main>
+<footer class="footer"><div class="footer-inner"><p>© <span id="guideYear"></span> LANDMARK ESTATES. All rights reserved.</p><p>LIVE · INVEST · GROW</p><p><a href="index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="index.html#contact">Contact</a></p></div></footer>
+<script>
+document.getElementById("guideYear").textContent=new Date().getFullYear();
+const menuButton=document.getElementById("hamburger");
+const navLinks=document.getElementById("navLinks");
+if(menuButton&&navLinks){menuButton.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!open));navLinks.classList.toggle("active",!open);});}
+</script>
+</body></html>
