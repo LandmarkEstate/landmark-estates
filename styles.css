@@ -1992,3 +1992,293 @@ body, button, input, select, textarea {
 @media(max-width:760px){.estate-intro-top{top:3.5%;font-size:9px}.estate-intro-top small{font-size:6px}.estate-intro-main{inset:12% 5% 13%;grid-template-columns:1fr;gap:0;align-content:center}.estate-city-wrap{width:min(100%,560px);margin:-3% auto -8%}.estate-city{max-height:43vh}.estate-city-caption{font-size:6px}.estate-intro-content{max-width:520px;margin:0 auto;width:100%}.estate-intro-content h1{font-size:clamp(25px,6vw,38px)}.estate-intro-content>p{margin:8px 0 12px;font-size:10px}.estate-feature-list{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.estate-feature-list>div{padding:7px 0;font-size:9px;grid-template-columns:25px 1fr 16px}.estate-feature-list i{width:21px;height:21px;font-size:12px}.estate-intro-footer{bottom:3%;font-size:6px}.estate-skip{bottom:7%;right:5%}}
 @media(max-width:420px){.estate-intro-main{inset:12% 5% 12%}.estate-city-wrap{margin:-6% auto -10%}.estate-city{max-height:36vh}.estate-intro-content h1{font-size:27px}.estate-intro-content>p{font-size:9px;margin:6px 0 9px}.estate-feature-list>div{padding:6px 0;font-size:8px}.estate-intro-footer span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.estate-intro *{animation:none!important;transition:none!important}.estate-feature-list>div{opacity:1}.estate-intro-progress span{width:100%}}
+
+
+/* ==========================================================
+   LANDMARK ESTATES — EDITORIAL LUXURY HOMEPAGE REFINEMENT
+   Design inspiration: cinematic, minimal, gallery-like layouts.
+   Brand palette and all existing functionality are preserved.
+========================================================== */
+:root {
+  --le-ink: #071426;
+  --le-ink-soft: #0c1d30;
+  --le-gold: #d6b36a;
+  --le-gold-light: #f2d596;
+  --le-cream: #f5f1e8;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--le-ink); }
+.main-wrapper { background: var(--le-ink); }
+.nav {
+  min-height: 82px;
+  padding: 0 clamp(22px,5.5vw,88px);
+  background: rgba(5,15,27,.91);
+  border-bottom: 1px solid rgba(214,179,106,.22);
+}
+.nav .logo {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .19em;
+}
+.nav-links { gap: clamp(16px,2.4vw,34px); }
+.nav-links a {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.nav-links a::after {
+  height: 1px;
+  background: var(--le-gold);
+}
+.cinematic-hero {
+  min-height: min(900px, calc(100svh - 82px));
+  padding: clamp(72px,9vw,132px) clamp(24px,8vw,124px) 64px !important;
+  background: #071426 !important;
+}
+.hero-image-layer {
+  background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90");
+  background-position: center 54%;
+  transform: scale(1.035);
+}
+.hero-shade {
+  background:
+    linear-gradient(90deg,rgba(3,11,20,.94) 0%,rgba(3,11,20,.77) 40%,rgba(3,11,20,.22) 100%),
+    linear-gradient(0deg,rgba(3,11,20,.83),transparent 58%);
+}
+.cinematic-hero .hero-content { max-width: 1440px; }
+.cinematic-hero .hero-top { margin-bottom: 28px; }
+.cinematic-hero .hero-tagline {
+  color: var(--le-gold-light);
+  font-size: 10px !important;
+  letter-spacing: .32em !important;
+}
+.cinematic-hero .hero-main { max-width: 880px; }
+.cinematic-hero .hero-headline {
+  max-width: 900px !important;
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-size: clamp(58px,8.2vw,112px) !important;
+  font-weight: 400 !important;
+  line-height: .98 !important;
+  letter-spacing: -.055em !important;
+  text-transform: none;
+}
+.cinematic-hero .hero-headline .light {
+  color: var(--le-gold-light) !important;
+  font-style: italic;
+  font-weight: 400;
+}
+.cinematic-hero .hero-sub {
+  max-width: 500px !important;
+  margin-top: 28px !important;
+  color: rgba(255,255,255,.78) !important;
+  font-size: clamp(15px,1.2vw,18px) !important;
+  line-height: 1.85 !important;
+}
+.cinematic-hero .hero-actions { margin-top: 34px; gap: 12px; }
+.cinematic-hero .hero-actions .btn {
+  min-height: 54px;
+  padding: 0 25px;
+  border-radius: 2px !important;
+  font-size: 10px !important;
+  letter-spacing: .16em !important;
+}
+.cinematic-hero .btn-primary {
+  background: var(--le-gold) !important;
+  color: #101820 !important;
+}
+.cinematic-hero .btn-ghost {
+  border: 1px solid rgba(242,213,150,.7) !important;
+  background: rgba(5,15,27,.24) !important;
+  color: #fff !important;
+}
+.cinematic-hero #featureCards {
+  max-width: 1180px;
+  margin-top: clamp(42px,7vh,76px) !important;
+  gap: 0 !important;
+  border-top: 1px solid rgba(242,213,150,.35);
+  border-bottom: 1px solid rgba(242,213,150,.25);
+}
+.cinematic-hero #featureCards .glass-card {
+  min-height: 112px;
+  padding: 20px 18px;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.15);
+  border-radius: 0 !important;
+  background: rgba(5,15,27,.24);
+  backdrop-filter: blur(8px);
+}
+.cinematic-hero #featureCards .glass-card:last-child { border-right: 0; }
+.cinematic-hero #featureCards .glass-card:hover {
+  transform: translateY(-3px);
+  background: rgba(5,15,27,.58);
+}
+.cinematic-hero #featureCards .glass-card-icon { color: var(--le-gold-light); }
+.cinematic-hero #featureCards .glass-card-copy h3 {
+  color: #fff;
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+}
+.cinematic-hero #featureCards .glass-card-copy p {
+  color: rgba(255,255,255,.65);
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+.story-chapter {
+  min-height: min(800px,90svh);
+  padding: clamp(70px,10vw,145px) clamp(26px,11vw,170px);
+}
+.chapter-shade {
+  background: linear-gradient(90deg,rgba(3,11,20,.91),rgba(3,11,20,.64) 48%,rgba(3,11,20,.16)),
+              linear-gradient(0deg,rgba(3,11,20,.45),transparent 50%);
+}
+.chapter-copy { max-width: 650px; }
+.chapter-copy h2 {
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: clamp(52px,7vw,94px);
+  font-weight: 400;
+  line-height: .99;
+}
+.chapter-copy h2 em { color: var(--le-gold-light); }
+.site-section {
+  padding: clamp(76px,9vw,132px) clamp(22px,8vw,124px) !important;
+}
+.cinematic-properties {
+  background: linear-gradient(180deg,#0a1a2b 0%,#071426 100%);
+}
+.section-heading { max-width: 820px; margin-bottom: 56px; }
+.section-heading>span {
+  color: var(--le-gold-light);
+  letter-spacing: .3em;
+}
+.section-heading h2 {
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: clamp(38px,5.4vw,72px) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.035em;
+  line-height: 1.06 !important;
+}
+.section-heading p {
+  max-width: 690px;
+  margin: 18px auto 0;
+  color: rgba(255,255,255,.68);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.section-card {
+  border: 1px solid rgba(214,179,106,.2) !important;
+  border-radius: 2px !important;
+  background: rgba(255,255,255,.035) !important;
+}
+.section-card h3 {
+  font-family: Georgia,"Times New Roman",serif;
+  font-weight: 400;
+}
+.property-image-card { min-height: 420px; }
+.cinematic-about {
+  background: linear-gradient(125deg,#0d2032,#091827);
+}
+.cinematic-about>p {
+  max-width: 850px;
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: clamp(19px,2.1vw,25px);
+  line-height: 1.8;
+}
+.cinematic-services { background: #071426; }
+.cinematic-services .section-card { min-height: 190px; }
+.cinematic-contact {
+  background: linear-gradient(135deg,#10263a,#071426 72%);
+}
+.enquiry-form {
+  border-radius: 2px !important;
+  background: rgba(3,11,20,.48);
+}
+.footer {
+  margin-top: 0;
+  padding: 58px clamp(22px,7vw,100px) 24px;
+  background: #050f1b;
+  border-top: 1px solid rgba(214,179,106,.2);
+}
+.footer-brand {
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+.footer-links a {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .nav { min-height: 74px; }
+  .cinematic-hero {
+    min-height: auto;
+    padding: 76px 30px 54px !important;
+  }
+  .cinematic-hero #featureCards {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  .cinematic-hero #featureCards .glass-card:nth-child(2) { border-right: 0; }
+  .cinematic-hero #featureCards .glass-card:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+}
+@media (max-width: 600px) {
+  .nav { min-height: 66px; padding: 0 18px; }
+  .nav .logo { font-size: 12px; letter-spacing: .13em; }
+  .cinematic-hero {
+    min-height: auto;
+    padding: 74px 20px 34px !important;
+  }
+  .hero-image-layer {
+    background-position: 62% center;
+    transform: scale(1.02);
+  }
+  .hero-shade {
+    background: linear-gradient(90deg,rgba(3,11,20,.9),rgba(3,11,20,.57)),
+                linear-gradient(0deg,rgba(3,11,20,.88),transparent 70%);
+  }
+  .cinematic-hero .hero-headline {
+    font-size: clamp(47px,13vw,70px) !important;
+    line-height: 1.01 !important;
+  }
+  .cinematic-hero .hero-sub {
+    max-width: 100% !important;
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+  }
+  .cinematic-hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .cinematic-hero .hero-actions .btn { width: 100%; }
+  .cinematic-hero #featureCards {
+    margin-top: 34px !important;
+    grid-template-columns: 1fr !important;
+  }
+  .cinematic-hero #featureCards .glass-card {
+    min-height: 78px;
+    padding: 13px 8px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+  }
+  .cinematic-hero #featureCards .glass-card:last-child { border-bottom: 0; }
+  .cinematic-hero #featureCards .glass-card-copy h3 { font-size: 16px !important; }
+  .cinematic-hero #featureCards .glass-card-copy p { font-size: 12px !important; }
+  .story-chapter {
+    min-height: 640px;
+    padding: 76px 24px 90px;
+  }
+  .chapter-copy h2 { font-size: clamp(46px,12vw,64px); }
+  .site-section { padding: 70px 20px !important; }
+  .section-heading { margin-bottom: 34px; }
+  .section-heading h2 { font-size: clamp(35px,10vw,48px) !important; }
+  .section-heading p { font-size: 14px; }
+  .property-image-card { min-height: 330px; }
+  .footer { padding: 42px 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-layer { animation: none !important; transform: none !important; }
+}
