@@ -88,7 +88,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
 
   const houseLayer = new THREE.Group(); site.add(houseLayer);
   const loader = new GLTFLoader();
-  loader.load("assets/modern-house-exterior.glb", (gltf) => {
+loader.load("./modern-house-exterior.glb", (gltf) => {
     const model = gltf.scene;
     model.traverse((obj) => {
       if (obj.isMesh) {
@@ -110,7 +110,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
     host.classList.add("has-real-3d");
     if (fallback) fallback.setAttribute("aria-hidden", "true");
   }, undefined, (error) => {
-    console.warn("Could not load assets/modern-house-exterior.glb. Upload the model to that exact path.", error);
+console.warn("Could not load modern-house-exterior.glb. Check that the model exists in the repository root.", error);
   });
 
   const stageLayers = [site, layout, plots, infrastructure, houseLayer];
