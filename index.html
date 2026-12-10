@@ -502,7 +502,7 @@
       </div>
 
       <div class="section-card glass-card property-image-card">
-        <img class="property-category-image" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Open green land and plotted property area" loading="lazy">
+        <img class="property-category-image" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Contemporary residential property and landscaped plot surroundings" loading="lazy">
         <div class="glass-card-icon">
           <i class="fas fa-map"></i>
         </div>
@@ -944,7 +944,10 @@
       if (data.tagline && byId("tagline")) byId("tagline").textContent = data.tagline;
       if (data.description && byId("description")) byId("description").textContent = data.description;
       if (data.secondaryButton && byId("secondaryButton")) {
-        byId("secondaryButton").textContent = data.secondaryButton;
+        const secondary = byId("secondaryButton");
+        const arrow = secondary.querySelector("span");
+        secondary.textContent = data.secondaryButton + " ";
+        if (arrow) secondary.appendChild(arrow);
       }
 
       if (Array.isArray(data.headline) && data.headline.length >= 2 && byId("headline")) {
