@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.landmarkestates.site/</loc>
-  </url>
-  <url>
-    <loc>https://www.landmarkestates.site/blog.html</loc>
-  </url>
+  <url><loc>https://www.landmarkestates.site/</loc></url>
+  <url><loc>https://www.landmarkestates.site/property-guide.html</loc></url>
+  <url><loc>https://www.landmarkestates.site/blog.html</loc></url>
+  <url><loc>https://www.landmarkestates.site/terms.html</loc></url>
+  <url><loc>https://www.landmarkestates.site/cancellation-refund-policy.html</loc></url>
+  <url><loc>https://www.landmarkestates.site/privacy-policy.html</loc></url>
 </urlset>
