@@ -3508,3 +3508,12 @@ body { background: var(--editorial-ink) !important; }
   .cinematic-contact .enquiry-form { padding: 22px 16px; }
   .footer { padding-top: 44px; }
 }
+
+
+/* Dynamic content.json headline accent */
+.editorial-headline .light {
+  color: var(--editorial-champagne);
+  font-family: var(--editorial-serif);
+  font-style: italic;
+  font-weight: 400;
+}
