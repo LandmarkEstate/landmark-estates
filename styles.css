@@ -5600,3 +5600,18 @@ body { overflow-x: clip; }
     height:200px;
   }
 }
+
+
+/* Slightly larger Landmark Estates wordmark in the website navigation */
+.main-wrapper .nav > #brand.logo {
+  font-size:clamp(17px,1.35vw,20px);
+  letter-spacing:.14em;
+  gap:10px;
+}
+@media(max-width:680px) {
+  .main-wrapper .nav > #brand.logo {
+    font-size:16px;
+    letter-spacing:.10em;
+    gap:7px;
+  }
+}
