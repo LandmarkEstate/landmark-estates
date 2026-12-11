@@ -5701,3 +5701,32 @@ body { overflow-x: clip; }
   .le-architectural-intro .le-arch-heading-one { top:205px; }
   .le-architectural-intro .le-arch-heading-one h2 { font-size:58px; }
 }
+
+
+/* Landmark Estates logo in the main website header (visible after intro) */
+.main-wrapper .nav > #brand.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  white-space:nowrap;
+}
+.main-wrapper .nav-brand-logo {
+  display:block;
+  width:clamp(42px,4.2vw,56px);
+  height:clamp(42px,4.2vw,56px);
+  object-fit:contain;
+  flex:0 0 auto;
+}
+.main-wrapper .nav-brand-name {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+@media(max-width:680px) {
+  .main-wrapper .nav-brand-logo {
+    width:42px;
+    height:42px;
+  }
+  .main-wrapper .nav > #brand.logo { gap:8px; }
+  .main-wrapper .nav-brand-name { gap:5px; }
+}
