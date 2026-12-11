@@ -14,10 +14,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=original-3d-city-intro-20261203">
+  <link rel="stylesheet" href="styles.css?v=visibility-fix-20261211">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* Blog-only layout rules. All colours, type and visual treatments come from the existing site stylesheet. */
+    /* Blog readability and editorial layout correction — 11 Dec 2026 */
+    body { background:#F7F5F0 !important; color:#18232D !important; }
+    .blog-page { color:#18232D; }
+    .blog-back { color:#35424B !important; font-weight:600; }
+    .blog-back:hover { color:#80602F !important; }
+    .blog-intro .eyebrow { color:#80602F !important; }
+    .blog-intro h1 { color:#18232D !important; }
+    .blog-intro p { color:#59636A !important; }
+    .blog-article, .blog-sidebar-card {
+      background:#FFFFFF !important;
+      color:#18232D !important;
+      border:0 !important;
+      border-radius:14px !important;
+      box-shadow:0 12px 34px rgba(24,35,45,.07) !important;
+    }
+    .blog-article h2, .blog-article h3,
+    .blog-sidebar-card h3 { color:#18232D !important; }
+    .blog-article p, .blog-article li,
+    .blog-sidebar-card p, .blog-category-list li { color:#59636A !important; }
+    .blog-article strong { color:#18232D !important; }
+    .blog-meta { color:#6A7378 !important; opacity:1 !important; }
+    .blog-meta i { color:#8C744C !important; }
+    .blog-summary {
+      background:#F6F3ED !important;
+      color:#35424B !important;
+      border-left:3px solid #B99A65 !important;
+      border-radius:4px 10px 10px 4px !important;
+    }
+    .blog-category-list li { border-bottom:1px solid #EEEAE2 !important; }
+    .blog-sidebar-card a, .blog-cta a { color:#80602F !important; font-weight:600; }
+    .blog-sidebar-card a:hover, .blog-cta a:hover { color:#5E4728 !important; }
+    .blog-cta .btn.primary-btn {
+      background:#B99A65 !important;
+      color:#18232D !important;
+      border:1px solid #B99A65 !important;
+      border-radius:5px !important;
+      padding:14px 20px !important;
+    }
+    .blog-cta .btn.primary-btn:hover { background:#D2B985 !important; }
+    @media (max-width:560px) {
+      .blog-page { width:calc(100% - 28px); }
+      .blog-intro h1 { font-size:clamp(2rem,9vw,2.8rem); }
+      .blog-article p, .blog-article li, .blog-sidebar-card p { font-size:1rem; line-height:1.8; }
+    }
+\n    /* Blog-only layout rules. All colours, type and visual treatments come from the existing site stylesheet. */
     .blog-page { width: min(1180px, 100% - 40px); margin: 0 auto; padding: 54px 0 80px; }
     .blog-intro { max-width: 780px; margin: 0 auto 38px; text-align: center; }
     .blog-intro .eyebrow { display: inline-block; margin-bottom: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
