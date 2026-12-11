@@ -5084,3 +5084,148 @@ body { color: var(--le-heading-ink); }
   .editorial-hero-photo { animation: none !important; transform: none !important; }
   .le-property-3d { visibility: hidden; }
 }
+
+
+/* IMMERSIVE FULL-VIEWPORT HOMEPAGE TRIAL
+   Monument-inspired composition, using Landmark Estates' existing palette.
+   Sections grow beyond the viewport when their content needs more room. */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { overflow-x: clip; }
+.main-wrapper {
+  width: 100%;
+  max-width: none !important;
+  margin: 0;
+  padding: 0 !important;
+}
+.nav {
+  width: 100%;
+  max-width: none !important;
+  padding-inline: clamp(22px, 5vw, 84px) !important;
+}
+.editorial-hero,
+.editorial-introduction,
+.cinematic-properties,
+.le-process-section,
+.editorial-about,
+.cinematic-services,
+.cinematic-contact,
+.footer {
+  width: 100%;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-hero {
+  min-height: calc(100svh - 78px) !important;
+  height: auto !important;
+  padding-inline: clamp(22px, 7vw, 110px) !important;
+  display: flex;
+  align-items: center;
+}
+.editorial-hero-visual { position: absolute; inset: 0; }
+.editorial-hero-copy {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-block: clamp(70px, 11vh, 140px);
+}
+.editorial-introduction,
+.editorial-about {
+  min-height: 100svh;
+  padding: clamp(64px, 9vh, 120px) clamp(22px, 7vw, 110px) !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+}
+.editorial-intro-image,
+.editorial-about-image {
+  width: 100%;
+  min-width: 0;
+}
+.editorial-intro-image img,
+.editorial-about-image img {
+  width: 100%;
+  height: min(68svh, 760px);
+  min-height: 390px;
+  object-fit: cover;
+}
+.editorial-intro-copy,
+.editorial-about-copy {
+  width: 100%;
+  max-width: 650px;
+}
+.cinematic-properties,
+.cinematic-services,
+.cinematic-contact {
+  min-height: 92svh;
+  padding: clamp(64px, 9vh, 120px) clamp(22px, 7vw, 110px) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.cinematic-properties > *,
+.cinematic-services > *,
+.cinematic-contact > * {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.cinematic-properties .green-valley-project {
+  margin-top: clamp(28px, 5vh, 64px);
+}
+.cinematic-properties .section-grid,
+.cinematic-services .section-grid {
+  margin-top: clamp(32px, 5vh, 64px);
+}
+.le-process-section {
+  min-height: 100svh;
+  padding: clamp(70px, 10vh, 130px) clamp(22px, 7vw, 110px) !important;
+  display: flex;
+  align-items: center;
+}
+.le-process-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.footer {
+  padding-inline: clamp(22px, 7vw, 110px) !important;
+}
+@media (max-width: 900px) {
+  .editorial-introduction,
+  .editorial-about {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .editorial-intro-image img,
+  .editorial-about-image img {
+    height: clamp(300px, 58vw, 560px);
+    min-height: 0;
+  }
+  .editorial-hero { min-height: calc(100svh - 76px) !important; }
+  .le-process-section { min-height: auto; }
+}
+@media (max-width: 680px) {
+  .editorial-hero {
+    min-height: calc(100svh - 70px) !important;
+    padding-inline: 20px !important;
+  }
+  .editorial-hero-copy {
+    min-height: calc(100svh - 70px);
+    padding: 54px 0 76px;
+  }
+  .cinematic-properties,
+  .cinematic-services,
+  .cinematic-contact {
+    min-height: auto;
+    padding: 70px 20px !important;
+  }
+  .cinematic-properties .green-valley-project { margin-top: 28px; }
+  .le-process-section { padding: 70px 20px !important; }
+  .footer { padding-inline: 20px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
