@@ -30,6 +30,20 @@
 
 <body>
 
+
+  <!-- 7-second cinematic property opening -->
+  <div class="le-cinematic-intro" id="leCinematicIntro" aria-label="Landmark Estates introduction">
+    <div class="le-intro-scene">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" alt="" fetchpriority="high">
+      <div class="le-intro-shade"></div>
+      <div class="le-intro-copy le-intro-copy-one"><span>LAND · LIFESTYLE · POSSIBILITY</span><h2>Discover a new<br><em>perspective.</em></h2></div>
+      <div class="le-intro-copy le-intro-copy-two"><span>THOUGHTFUL SPACES. PROMISING LOCATIONS.</span><h2>Find the place<br>to <em>belong.</em></h2></div>
+      <div class="le-intro-brand"><span>LANDMARK <i></i> ESTATES</span><small>LIVE · INVEST · GROW</small></div>
+      <div class="le-intro-progress"><span></span></div>
+      <button class="le-intro-skip" id="leIntroSkip" type="button">SKIP INTRO <span>↗</span></button>
+    </div>
+  </div>
+
 <div class="main-wrapper">
 
   <!-- Navigation -->
@@ -924,6 +938,27 @@
     button.disabled = false;
     button.innerHTML = 'SUBMIT ENQUIRY <i class="fas fa-arrow-right"></i>';
   });
+</script>
+
+
+<script>
+(() => {
+  const intro = document.getElementById("leCinematicIntro");
+  const skip = document.getElementById("leIntroSkip");
+  if (!intro) return;
+  let closed = false;
+  const finish = () => {
+    if (closed) return;
+    closed = true;
+    intro.classList.add("is-finished");
+    window.setTimeout(() => intro.remove(), 950);
+  };
+  if (skip) skip.addEventListener("click", finish);
+  window.setTimeout(finish, 7000);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.setTimeout(finish, 900);
+  }
+})();
 </script>
 
 </body>
