@@ -5576,12 +5576,12 @@ body { overflow-x: clip; }
 }
 
 
-/* Match the supplied reference: compact brand mark in the upper-left */
+/* Match the supplied reference: slightly larger brand mark in the upper-left */
 .le-logo-stage {
   left:40px;
   top:28px;
-  width:160px;
-  height:160px;
+  width:190px;
+  height:190px;
   max-width:none;
   margin:0;
   transform:none;
@@ -5596,7 +5596,7 @@ body { overflow-x: clip; }
   .le-logo-stage {
     left:20px;
     top:18px;
-    width:126px;
-    height:126px;
+    width:148px;
+    height:148px;
   }
 }
