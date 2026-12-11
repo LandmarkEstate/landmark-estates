@@ -4456,3 +4456,228 @@ textarea:focus-visible {
   .cinematic-services .section-heading h2,
   .cinematic-contact .section-heading h2 { overflow-wrap: anywhere; }
 }
+
+
+/* RESPONSIVE QA PATCH — HOMEPAGE, NAVIGATION AND FOOTER — 11 DEC 2026
+   Keep the Landmark navy / gold identity. Prevent clipped content and
+   make every editorial feature readable on desktop, tablet and mobile. */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.main-wrapper {
+  width: 100%;
+  max-width: 1540px;
+  margin-inline: auto;
+}
+.nav {
+  width: 100%;
+  min-width: 0;
+  padding-inline: clamp(18px, 3.2vw, 48px) !important;
+  gap: clamp(12px, 2vw, 28px);
+}
+.nav .logo {
+  flex: 0 0 auto;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+}
+.nav-links {
+  min-width: 0;
+  gap: clamp(10px, 1.55vw, 22px) !important;
+}
+.nav-links a {
+  white-space: nowrap;
+  font-size: clamp(.66rem, .78vw, .76rem) !important;
+}
+
+/* Intro copy and value points: never inherit white-on-white text. */
+.editorial-introduction,
+.editorial-introduction * {
+  color: inherit;
+}
+.editorial-introduction {
+  color: #18232D !important;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+}
+.editorial-introduction .editorial-intro-copy,
+.editorial-introduction .editorial-intro-copy * {
+  min-width: 0;
+}
+.editorial-introduction .editorial-intro-copy h2,
+.editorial-introduction .editorial-intro-copy h2 em,
+.editorial-introduction .editorial-section-label,
+.editorial-introduction .editorial-value h3,
+.editorial-introduction .glass-card h3 {
+  color: #18232D !important;
+}
+.editorial-introduction .editorial-intro-copy > p,
+.editorial-introduction .editorial-value p,
+.editorial-introduction .glass-card p {
+  color: #59636A !important;
+  opacity: 1 !important;
+}
+.editorial-introduction .editorial-section-label,
+.editorial-introduction .editorial-value > span,
+.editorial-introduction .glass-card-icon,
+.editorial-introduction .glass-card > i {
+  color: #80602F !important;
+}
+.editorial-introduction .editorial-underlined-link {
+  color: #18232D !important;
+}
+.editorial-introduction .editorial-values {
+  width: 100%;
+  margin-top: 30px;
+}
+.editorial-introduction .editorial-value,
+.editorial-introduction .glass-card {
+  min-width: 0;
+  background: transparent !important;
+  border-color: #EAE5DC !important;
+  box-shadow: none !important;
+}
+.editorial-introduction .editorial-value p,
+.editorial-introduction .glass-card p {
+  line-height: 1.7;
+}
+
+/* Footer: allow the navigation to wrap instead of running off-screen. */
+.footer {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(34px, 5vw, 64px) clamp(20px, 4.5vw, 68px) 20px !important;
+}
+.footer-top {
+  display: grid !important;
+  grid-template-columns: minmax(180px, .7fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px) !important;
+  width: 100%;
+}
+.footer-left, .footer-right {
+  min-width: 0;
+  max-width: 100%;
+}
+.footer-right {
+  width: 100%;
+  align-items: flex-end;
+}
+.footer-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-items: center;
+  gap: 12px 18px !important;
+  width: 100%;
+  max-width: 100%;
+}
+.footer-links li {
+  min-width: 0;
+  max-width: 100%;
+}
+.footer-links a {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: .72rem !important;
+}
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+}
+.footer-bottom {
+  width: 100%;
+  line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+  .nav { padding-inline: 22px !important; }
+  .nav-links { gap: 12px !important; }
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 26px !important;
+  }
+  .footer-right { align-items: flex-start; }
+  .footer-links { justify-content: flex-start !important; }
+  .footer-social { justify-content: flex-start; }
+}
+@media (max-width: 900px) {
+  .nav { position: relative; }
+  .nav .hamburger { display: inline-flex !important; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0 !important;
+    padding: 12px 18px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #EAE3D6;
+    box-shadow: 0 16px 38px rgba(24,35,45,.12);
+  }
+  .nav-links.active { display: flex; }
+  .nav-links > li > a {
+    display: block;
+    padding: 12px 8px;
+    color: #35424B !important;
+  }
+  .nav-links .submenu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 4px 12px;
+    box-shadow: none;
+    border: 0;
+  }
+  .nav-links .has-submenu:focus-within .submenu,
+  .nav-links .has-submenu:hover .submenu { display: block; }
+  .editorial-introduction { grid-template-columns: 1fr; }
+  .editorial-intro-copy { max-width: 760px; }
+}
+@media (max-width: 600px) {
+  .main-wrapper { padding-inline: 0 !important; }
+  .nav { min-height: 68px; padding-inline: 16px !important; }
+  .nav .logo { font-size: .98rem; }
+  .editorial-introduction {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding: 54px 20px !important;
+  }
+  .editorial-intro-image,
+  .editorial-intro-copy { width: 100%; max-width: 100%; }
+  .editorial-intro-image img {
+    width: 100%;
+    height: clamp(260px, 78vw, 390px);
+    min-height: 0;
+    object-fit: cover;
+  }
+  .editorial-intro-copy h2 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+    line-height: 1;
+    overflow-wrap: normal;
+  }
+  .editorial-introduction .editorial-value {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .footer { padding: 36px 20px 18px !important; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-right { align-items: flex-start; }
+  .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: start !important;
+    gap: 10px 16px !important;
+  }
+  .footer-links a { font-size: .7rem !important; }
+  .footer-social { justify-content: flex-start; }
+  .footer-bottom { text-align: left; font-size: .75rem; }
+}
