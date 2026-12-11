@@ -5421,3 +5421,78 @@ body { overflow-x: clip; }
   .le-film-scene-one { opacity: 1; }
   .le-film-copy-one { opacity: 1; transform: none; }
 }
+
+
+/* LANDMARK ESTATES — architectural intro only; existing homepage styles untouched */
+.le-architectural-intro { background:radial-gradient(ellipse at 50% 48%,#142B40 0%,#09192B 52%,#071426 100%); }
+.le-architectural-intro:before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center,transparent 28%,rgba(2,8,15,.52) 100%); pointer-events:none; z-index:1; }
+.le-arch-grid { position:absolute; inset:-25%; opacity:.23; transform:perspective(700px) rotateX(62deg) scale(1.5); transform-origin:50% 65%; background-image:linear-gradient(rgba(214,179,106,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(214,179,106,.24) 1px,transparent 1px); background-size:62px 62px; animation:leArchGridMove 7s linear both; }
+.le-arch-orbit { position:absolute; width:min(78vw,900px); aspect-ratio:1; left:50%; top:48%; border:1px solid rgba(214,179,106,.16); border-radius:50%; transform:translate(-50%,-50%) rotateX(68deg); }
+.le-arch-orbit-a { animation:leArchOrbit 7s ease-out both; }
+.le-arch-orbit-b { width:min(58vw,680px); border-style:dashed; animation:leArchOrbit 7s ease-out both reverse; }
+.le-arch-stage { position:absolute; z-index:2; width:min(76vw,1040px); left:50%; top:53%; transform:translate(-50%,-50%); perspective:1000px; animation:leArchStage 7s cubic-bezier(.2,.7,.2,1) both; }
+.le-arch-city { display:block; width:100%; overflow:visible; filter:drop-shadow(0 28px 28px rgba(0,0,0,.35)); transform-origin:50% 55%; animation:leArchCamera 7s cubic-bezier(.2,.7,.2,1) both; }
+.le-arch-land { animation:leArchLand 7s ease both; transform-origin:50% 55%; }
+.le-arch-road { stroke-dasharray:1200; stroke-dashoffset:1200; animation:leArchRoad 7s ease both; }
+.le-arch-plots { opacity:0; animation:leArchReveal 7s ease both; }
+.le-arch-buildings { transform-origin:50% 70%; animation:leArchRise 7s cubic-bezier(.15,.8,.25,1) both; }
+.le-arch-tower-one { transform-origin:300px 335px; animation:leArchTowerOne 7s ease both; }
+.le-arch-tower-two { transform-origin:695px 325px; animation:leArchTowerTwo 7s ease both; }
+.le-arch-villa { transform-origin:480px 390px; animation:leArchVilla 7s ease both; }
+.le-arch-scan { stroke-dasharray:900; stroke-dashoffset:900; animation:leArchScan 7s ease both; }
+.le-arch-pin { opacity:0; animation:leArchPin 7s ease both; }
+.le-arch-pin-two { animation-delay:.2s; }
+.le-arch-heading { position:absolute; z-index:4; left:clamp(24px,8vw,120px); top:42%; color:#fff; opacity:0; pointer-events:none; }
+.le-arch-heading>span { display:block; margin-bottom:20px; color:#F2D596; font-size:10px; letter-spacing:.25em; }
+.le-arch-heading h2 { margin:0; font-size:clamp(40px,6.4vw,82px); font-weight:400; line-height:.98; letter-spacing:-.045em; }
+.le-arch-heading h2 em { color:#F2D596; font-family:Georgia,serif; font-weight:400; }
+.le-arch-heading-one { animation:leArchTextOne 7s ease both; }
+.le-arch-heading-two { animation:leArchTextTwo 7s ease both; }
+.le-arch-signature { position:absolute; z-index:4; left:clamp(24px,8vw,120px); bottom:clamp(58px,9vh,100px); display:flex; flex-direction:column; gap:9px; opacity:0; animation:leArchBrand 7s ease both; }
+.le-arch-signature>span { color:#fff; font-size:clamp(18px,2.2vw,26px); font-weight:600; letter-spacing:.18em; }
+.le-arch-signature i { display:inline-block; width:7px; height:7px; margin:0 3px 3px; border-radius:50%; background:#D6B36A; }
+.le-arch-signature small { color:#F2D596; font-size:9px; letter-spacing:.24em; }
+.le-arch-caption { position:absolute; z-index:4; right:clamp(24px,5vw,70px); bottom:clamp(58px,9vh,100px); display:flex; flex-direction:column; gap:8px; color:rgba(255,255,255,.48); font-size:8px; letter-spacing:.2em; text-align:right; }
+.le-architectural-intro .le-intro-progress { z-index:6; }
+.le-architectural-intro .le-intro-progress span { animation:leIntroProgress 7s linear both; }
+@keyframes leArchGridMove { from{background-position:0 0;opacity:0} 20%{opacity:.23} to{background-position:0 130px;opacity:.08} }
+@keyframes leArchOrbit { from{opacity:0;scale:.7} 25%{opacity:1} to{opacity:.15;scale:1.2} }
+@keyframes leArchStage { 0%{opacity:0;filter:blur(8px)} 15%{opacity:1;filter:blur(0)} 100%{opacity:1} }
+@keyframes leArchCamera { 0%{transform:scale(.76) translate3d(0,42px,0) rotateX(9deg) rotateZ(-2deg)} 38%{transform:scale(1.03) translate3d(-3%,0,0) rotateX(0) rotateZ(1deg)} 72%{transform:scale(1.16) translate3d(4%,-2%,0) rotateX(-3deg) rotateZ(-1deg)} 100%{transform:scale(1.02) translate3d(0,0,0) rotateX(0) rotateZ(0)} }
+@keyframes leArchLand { 0%,12%{opacity:0;transform:translateY(35px) scale(.8)} 30%,100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes leArchRoad { 0%,18%{stroke-dashoffset:1200;opacity:0} 48%,100%{stroke-dashoffset:0;opacity:1} }
+@keyframes leArchReveal { 0%,35%{opacity:0} 54%,100%{opacity:1} }
+@keyframes leArchRise { 0%,20%{opacity:0;transform:translateY(55px) scale(.72)} 48%,100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes leArchTowerOne { 0%,22%{opacity:0;transform:scaleY(.05)} 43%,100%{opacity:1;transform:scaleY(1)} }
+@keyframes leArchTowerTwo { 0%,28%{opacity:0;transform:scaleY(.05)} 50%,100%{opacity:1;transform:scaleY(1)} }
+@keyframes leArchVilla { 0%,38%{opacity:0;transform:translateY(24px) scale(.7)} 58%,100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes leArchScan { 0%,40%{stroke-dashoffset:900;opacity:0} 65%,100%{stroke-dashoffset:0;opacity:.85} }
+@keyframes leArchPin { 0%,48%{opacity:0;scale:.2} 60%,100%{opacity:1;scale:1} }
+@keyframes leArchTextOne { 0%,4%{opacity:0;transform:translateY(22px)} 12%,32%{opacity:1;transform:translateY(0)} 40%,100%{opacity:0;transform:translateY(-16px)} }
+@keyframes leArchTextTwo { 0%,39%{opacity:0;transform:translateY(22px)} 48%,68%{opacity:1;transform:translateY(0)} 77%,100%{opacity:0;transform:translateY(-16px)} }
+@keyframes leArchBrand { 0%,70%{opacity:0;transform:translateY(14px)} 80%,95%{opacity:1;transform:translateY(0)} 100%{opacity:0} }
+@media(max-width:680px) {
+ .le-arch-stage { width:115vw; top:39%; }
+ .le-arch-heading { left:24px; top:58%; }
+ .le-arch-heading h2 { font-size:clamp(34px,9vw,54px); }
+ .le-arch-heading>span { font-size:8px; margin-bottom:12px; }
+ .le-arch-signature { bottom:48px; }
+ .le-arch-signature>span { font-size:17px; }
+ .le-arch-caption { right:20px; bottom:52px; font-size:6px; }
+ .le-arch-orbit { width:125vw; top:38%; }
+ .le-arch-orbit-b { width:94vw; }
+}
+@media(max-width:390px) {
+ .le-arch-stage { width:125vw; top:37%; }
+ .le-arch-heading { top:57%; }
+ .le-arch-heading h2 { font-size:32px; }
+ .le-arch-caption span:first-child { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .le-architectural-intro *, .le-architectural-intro *:before, .le-architectural-intro *:after { animation:none!important; }
+ .le-arch-stage { opacity:1; }
+ .le-arch-heading-one { opacity:1; transform:none; }
+ .le-arch-heading-two, .le-arch-signature { display:none; }
+ .le-arch-road { stroke-dashoffset:0; }
+ .le-arch-plots { opacity:1; }
+}
