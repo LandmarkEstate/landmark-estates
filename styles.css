@@ -5615,3 +5615,89 @@ body { overflow-x: clip; }
     gap:7px;
   }
 }
+
+
+/* Reference-matched intro composition: logo, tagline and headline grouped on the left */
+.le-architectural-intro {
+  background:
+    radial-gradient(ellipse at 76% 38%,rgba(24,54,78,.34),transparent 52%),
+    linear-gradient(115deg,#071426 0%,#0a1b2b 62%,#0c2030 100%);
+}
+.le-architectural-intro .le-arch-grid {
+  opacity:.22;
+  background-size:58px 58px;
+  transform:perspective(760px) rotateX(63deg) scale(1.45);
+}
+.le-architectural-intro .le-arch-orbit {
+  left:72%;
+  top:56%;
+  width:min(76vw,920px);
+  opacity:.55;
+}
+.le-architectural-intro .le-arch-orbit-b {
+  width:min(58vw,700px);
+}
+.le-architectural-intro .le-logo-stage {
+  left:clamp(28px,3.5vw,42px);
+  top:clamp(22px,4vh,34px);
+  width:210px;
+  height:210px;
+  z-index:5;
+}
+.le-architectural-intro .le-logo-stage .le-brand-logo {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.le-architectural-intro .le-arch-heading-one {
+  left:clamp(38px,7.8vw,76px);
+  top:clamp(245px,39vh,275px);
+  opacity:1;
+  transform:none;
+  animation:none;
+}
+.le-architectural-intro .le-arch-heading-one>span {
+  margin-bottom:20px;
+  font-size:10px;
+  letter-spacing:.24em;
+}
+.le-architectural-intro .le-arch-heading-one h2 {
+  font-size:clamp(54px,7.1vw,84px);
+  line-height:.98;
+  letter-spacing:-.052em;
+}
+.le-architectural-intro .le-arch-heading-two,
+.le-architectural-intro .le-arch-signature,
+.le-architectural-intro .le-arch-caption {
+  display:none;
+}
+.le-architectural-intro .le-arch-orbit,
+.le-architectural-intro .le-arch-grid { pointer-events:none; }
+@media(max-width:680px) {
+  .le-architectural-intro .le-logo-stage {
+    left:22px;
+    top:20px;
+    width:170px;
+    height:170px;
+  }
+  .le-architectural-intro .le-arch-heading-one {
+    left:28px;
+    top:clamp(205px,35vh,245px);
+    width:calc(100% - 48px);
+  }
+  .le-architectural-intro .le-arch-heading-one>span {
+    font-size:8px;
+    letter-spacing:.16em;
+    margin-bottom:14px;
+  }
+  .le-architectural-intro .le-arch-heading-one h2 {
+    font-size:clamp(42px,10vw,62px);
+  }
+  .le-architectural-intro .le-arch-orbit { left:88%; top:64%; width:125vw; }
+  .le-architectural-intro .le-arch-orbit-b { width:100vw; }
+}
+@media(max-height:520px) and (min-width:681px) {
+  .le-architectural-intro .le-logo-stage { width:150px; height:150px; }
+  .le-architectural-intro .le-arch-heading-one { top:205px; }
+  .le-architectural-intro .le-arch-heading-one h2 { font-size:58px; }
+}
