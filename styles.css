@@ -5526,3 +5526,51 @@ body { overflow-x: clip; }
  .le-logo-stage .le-brand-logo,.le-logo-aura,.le-logo-ring,.le-logo-light-sweep:after { animation:none!important; }
  .le-logo-stage .le-brand-logo { opacity:1; transform:none; }
 }
+
+
+/* Movie-style corner brand placement: logo stays in the upper-left during the intro */
+.le-logo-stage {
+  position:absolute;
+  z-index:8;
+  left:clamp(20px,4.2vw,64px);
+  top:clamp(16px,3.5vh,38px);
+  width:clamp(132px,18vw,220px);
+  height:clamp(82px,12vw,142px);
+  aspect-ratio:auto;
+  margin:0;
+  transform:none;
+  perspective:900px;
+  animation:leCornerLogoEnter 7s ease both;
+}
+.le-logo-stage .le-brand-logo {
+  width:100%;
+  max-height:100%;
+  object-fit:contain;
+  animation:leCornerLogoMotion 7s cubic-bezier(.18,.75,.2,1) both;
+}
+.le-logo-aura { width:78%; filter:blur(12px); }
+.le-logo-ring { width:88%; }
+.le-logo-ring-two { width:108%; }
+.le-logo-light-sweep { inset:8% 2%; }
+@keyframes leCornerLogoEnter {
+  0%,5% { opacity:0; }
+  18%,100% { opacity:1; }
+}
+@keyframes leCornerLogoMotion {
+  0% { opacity:0; transform:perspective(900px) rotateY(-55deg) rotateX(18deg) scale(.55); filter:blur(8px) drop-shadow(0 10px 15px rgba(0,0,0,.5)); }
+  24% { opacity:1; transform:perspective(900px) rotateY(12deg) rotateX(-4deg) scale(1.04); filter:blur(0) drop-shadow(0 10px 15px rgba(0,0,0,.5)); }
+  48%,100% { opacity:1; transform:perspective(900px) rotateY(0) rotateX(0) scale(1); filter:drop-shadow(0 10px 15px rgba(0,0,0,.5)); }
+}
+@media(max-width:680px) {
+  .le-logo-stage {
+    left:16px;
+    top:14px;
+    width:clamp(112px,32vw,160px);
+    height:clamp(70px,21vw,104px);
+  }
+  .le-logo-stage .le-brand-logo { max-height:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .le-logo-stage { opacity:1; }
+  .le-logo-stage .le-brand-logo { opacity:1; transform:none; }
+}
