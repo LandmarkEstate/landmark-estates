@@ -5496,3 +5496,33 @@ body { overflow-x: clip; }
  .le-arch-road { stroke-dashoffset:0; }
  .le-arch-plots { opacity:1; }
 }
+
+
+/* Landmark Estates 3D logo reveal — intro only */
+.le-logo-stage { width:min(48vw,560px); aspect-ratio:1.5/1; display:grid; place-items:center; isolation:isolate; }
+.le-logo-stage .le-brand-logo { position:relative; z-index:3; display:block; width:min(100%,540px); max-height:58vh; object-fit:contain; filter:drop-shadow(0 24px 30px rgba(0,0,0,.55)); transform-style:preserve-3d; animation:leBrandLogoAssemble 7s cubic-bezier(.18,.75,.2,1) both; }
+.le-logo-aura { position:absolute; z-index:0; width:68%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(214,179,106,.28),rgba(214,179,106,.08) 38%,transparent 72%); filter:blur(18px); animation:leLogoAura 7s ease both; }
+.le-logo-ring { position:absolute; z-index:1; width:76%; aspect-ratio:1; border:1px solid rgba(214,179,106,.32); border-radius:50%; transform:rotateX(68deg) scale(.45); opacity:0; }
+.le-logo-ring-one { animation:leLogoRingOne 7s ease-out both; }
+.le-logo-ring-two { width:94%; border-style:dashed; animation:leLogoRingTwo 7s ease-out both; }
+.le-logo-light-sweep { position:absolute; z-index:4; inset:12% 5%; overflow:hidden; pointer-events:none; opacity:0; }
+.le-logo-light-sweep:after { content:""; position:absolute; top:-20%; bottom:-20%; left:-45%; width:24%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),rgba(242,213,150,.5),transparent); filter:blur(8px); transform:skewX(-22deg); animation:leLogoSweep 7s ease-in-out both; }
+@keyframes leBrandLogoAssemble {
+  0% { opacity:0; transform:perspective(900px) rotateY(-48deg) rotateX(22deg) scale(.34) translateY(45px); filter:blur(14px) drop-shadow(0 0 0 transparent); }
+  18% { opacity:1; filter:blur(0) drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+  42% { transform:perspective(900px) rotateY(16deg) rotateX(-7deg) scale(1.08) translateY(-5px); }
+  66% { transform:perspective(900px) rotateY(-7deg) rotateX(3deg) scale(1.02) translateY(0); }
+  88%,100% { opacity:1; transform:perspective(900px) rotateY(0) rotateX(0) scale(1) translateY(0); }
+}
+@keyframes leLogoAura { 0%{opacity:0;scale:.4} 35%,80%{opacity:1;scale:1.15} 100%{opacity:.45;scale:1} }
+@keyframes leLogoRingOne { 0%{opacity:0;transform:rotateX(68deg) scale(.3)} 35%{opacity:.8} 75%,100%{opacity:.18;transform:rotateX(68deg) scale(1.15)} }
+@keyframes leLogoRingTwo { 0%,20%{opacity:0;transform:rotateX(68deg) scale(.25) rotateZ(-20deg)} 48%{opacity:.5} 100%{opacity:.08;transform:rotateX(68deg) scale(1.3) rotateZ(35deg)} }
+@keyframes leLogoSweep { 0%,38%{left:-45%;opacity:0} 48%{opacity:1} 72%{left:125%;opacity:.9} 82%,100%{opacity:0} }
+@media(max-width:680px) {
+ .le-logo-stage { width:86vw; max-width:480px; top:43%; }
+ .le-logo-stage .le-brand-logo { width:100%; max-height:42vh; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .le-logo-stage .le-brand-logo,.le-logo-aura,.le-logo-ring,.le-logo-light-sweep:after { animation:none!important; }
+ .le-logo-stage .le-brand-logo { opacity:1; transform:none; }
+}
