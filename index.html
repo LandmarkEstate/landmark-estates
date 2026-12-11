@@ -31,17 +31,78 @@
 <body>
 
 
-  <!-- 7-second cinematic property opening -->
-  <div class="le-cinematic-intro" id="leCinematicIntro" aria-label="Landmark Estates introduction">
-    <div class="le-intro-scene">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" alt="" fetchpriority="high">
-      <div class="le-intro-shade"></div>
-      <div class="le-intro-copy le-intro-copy-one"><span>LAND · LIFESTYLE · POSSIBILITY</span><h2>Discover a new<br><em>perspective.</em></h2></div>
-      <div class="le-intro-copy le-intro-copy-two"><span>THOUGHTFUL SPACES. PROMISING LOCATIONS.</span><h2>Find the place<br>to <em>belong.</em></h2></div>
-      <div class="le-intro-brand"><span>LANDMARK <i></i> ESTATES</span><small>LIVE · INVEST · GROW</small></div>
-      <div class="le-intro-progress"><span></span></div>
-      <button class="le-intro-skip" id="leIntroSkip" type="button">SKIP INTRO <span>↗</span></button>
+  <!-- 7-second animated architectural intro: intro-only; homepage remains unchanged -->
+  <div class="le-cinematic-intro le-architectural-intro" id="leCinematicIntro" aria-label="Landmark Estates animated property introduction">
+    <div class="le-arch-grid" aria-hidden="true"></div>
+    <div class="le-arch-orbit le-arch-orbit-a" aria-hidden="true"></div>
+    <div class="le-arch-orbit le-arch-orbit-b" aria-hidden="true"></div>
+    <div class="le-arch-stage" aria-hidden="true">
+      <svg class="le-arch-city" viewBox="0 0 1000 650" role="presentation">
+        <defs>
+          <linearGradient id="leArchGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D596"/><stop offset="1" stop-color="#D6B36A"/></linearGradient>
+          <linearGradient id="leArchGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29445D"/><stop offset="1" stop-color="#0D2034"/></linearGradient>
+          <linearGradient id="leArchGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142D43"/><stop offset="1" stop-color="#081728"/></linearGradient>
+          <filter id="leArchGlow"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <ellipse cx="500" cy="530" rx="390" ry="55" fill="#D6B36A" opacity=".12" filter="url(#leArchGlow)"/>
+        <g class="le-arch-land">
+          <path d="M95 390 495 175 905 390 500 610Z" fill="url(#leArchGround)" stroke="#D6B36A" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M95 390 500 610 500 630 95 410Z" fill="#071426"/>
+          <path d="M905 390 500 610 500 630 905 410Z" fill="#0A1B2D"/>
+          <path d="M150 390 500 205 850 390 500 575Z" fill="none" stroke="#D6B36A" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 8"/>
+          <path d="M210 390 500 238 790 390 500 548Z" fill="none" stroke="#D6B36A" stroke-opacity=".24"/>
+          <path d="M500 205V575M150 390 850 390M300 310 700 470M700 310 300 470" stroke="#D6B36A" stroke-opacity=".18" stroke-width="1"/>
+        </g>
+        <g class="le-arch-road">
+          <path d="M90 440 500 218 920 440" fill="none" stroke="#071426" stroke-width="34" stroke-linecap="round"/>
+          <path d="M90 440 500 218 920 440" fill="none" stroke="url(#leArchGold)" stroke-width="2.5" stroke-dasharray="12 13" stroke-linecap="round"/>
+          <path d="M500 610 500 218" fill="none" stroke="#071426" stroke-width="28"/>
+          <path d="M500 610 500 218" fill="none" stroke="#D6B36A" stroke-opacity=".8" stroke-width="2" stroke-dasharray="9 12"/>
+        </g>
+        <g class="le-arch-plots">
+          <path d="M170 390 255 344 340 390 255 437Z" fill="#D6B36A" fill-opacity=".08" stroke="#D6B36A" stroke-width="2"/>
+          <path d="M660 390 745 344 830 390 745 437Z" fill="#D6B36A" fill-opacity=".08" stroke="#D6B36A" stroke-width="2"/>
+          <path d="M375 500 455 457 535 500 455 545Z" fill="#D6B36A" fill-opacity=".07" stroke="#D6B36A" stroke-opacity=".7"/>
+        </g>
+        <g class="le-arch-buildings">
+          <g class="le-arch-tower le-arch-tower-one">
+            <path d="M255 335V230L310 200 310 305Z" fill="#102A40" stroke="#D6B36A" stroke-opacity=".65"/>
+            <path d="M310 200 360 228 360 332 310 305Z" fill="#0A1B2D" stroke="#D6B36A" stroke-opacity=".45"/>
+            <path d="M255 230 305 257 360 228 310 200Z" fill="#35536B" stroke="#F2D596" stroke-opacity=".7"/>
+            <path d="M272 240V315M292 250V326M326 222V310M345 233V322" stroke="#D6B36A" stroke-opacity=".7" stroke-width="3"/>
+          </g>
+          <g class="le-arch-tower le-arch-tower-two">
+            <path d="M640 325V175L695 145V295Z" fill="#102A40" stroke="#D6B36A" stroke-opacity=".65"/>
+            <path d="M695 145 750 175V355L695 325Z" fill="#0A1B2D" stroke="#D6B36A" stroke-opacity=".45"/>
+            <path d="M640 175 695 205 750 175 695 145Z" fill="#35536B" stroke="#F2D596" stroke-opacity=".7"/>
+            <path d="M657 185V315M677 197V325M712 166V335M733 177V345" stroke="#D6B36A" stroke-opacity=".7" stroke-width="3"/>
+          </g>
+          <g class="le-arch-villa">
+            <path d="M395 405 480 358 565 405 480 452Z" fill="#213B4E" stroke="#D6B36A" stroke-width="2"/>
+            <path d="M410 405V345L480 306V366Z" fill="#102A40" stroke="#D6B36A" stroke-opacity=".65"/>
+            <path d="M480 366V306L550 345V405Z" fill="#0A1B2D" stroke="#D6B36A" stroke-opacity=".55"/>
+            <path d="M398 345 480 299 562 345 480 391Z" fill="#3B566A" stroke="#F2D596" stroke-width="2"/>
+            <path d="M457 379V342L482 328V365Z" fill="#D6B36A" fill-opacity=".65"/>
+            <path d="M500 366V342L527 357V381Z" fill="#D6B36A" fill-opacity=".5"/>
+          </g>
+        </g>
+        <g class="le-arch-trees" fill="#183F3E" stroke="#D6B36A" stroke-opacity=".55">
+          <path d="M170 465 185 435 200 465Z"/><path d="M185 460V480" stroke-width="3"/>
+          <path d="M220 495 235 465 250 495Z"/><path d="M235 490V510" stroke-width="3"/>
+          <path d="M760 475 775 445 790 475Z"/><path d="M775 470V490" stroke-width="3"/>
+          <path d="M815 445 830 415 845 445Z"/><path d="M830 440V460" stroke-width="3"/>
+        </g>
+        <path class="le-arch-scan" d="M130 390 500 190 870 390" fill="none" stroke="#F2D596" stroke-width="2" stroke-dasharray="4 10"/>
+        <circle class="le-arch-pin" cx="695" cy="145" r="8" fill="#F2D596"/>
+        <circle class="le-arch-pin le-arch-pin-two" cx="480" cy="299" r="6" fill="#D6B36A"/>
+      </svg>
     </div>
+    <div class="le-arch-heading le-arch-heading-one"><span>LAND · LIFESTYLE · POSSIBILITY</span><h2>A new view<br>of <em>real estate.</em></h2></div>
+    <div class="le-arch-heading le-arch-heading-two"><span>RESIDENTIAL · COMMERCIAL · LAND</span><h2>Discover space.<br><em>See potential.</em></h2></div>
+    <div class="le-arch-signature"><span>LANDMARK <i></i> ESTATES</span><small>LIVE · INVEST · GROW</small></div>
+    <div class="le-arch-caption"><span>PROPERTY, REIMAGINED</span><span>01 — 07 / BENGALURU</span></div>
+    <div class="le-intro-progress"><span></span></div>
+    <button class="le-intro-skip" id="leIntroSkip" type="button">SKIP INTRO <span>↗</span></button>
   </div>
 
 <div class="main-wrapper">
