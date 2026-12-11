@@ -4365,3 +4365,94 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ACCESSIBILITY + VISIBILITY PATCH — 11 DEC 2026
+   Final overrides: keep the warm Landmark editorial palette,
+   but ensure text and controls contrast with their actual backgrounds. */
+:root {
+  --le-readable-ink: #18232D;
+  --le-readable-muted: #59636A;
+  --le-readable-gold: #80602F;
+}
+body { font-size: 16px; }
+.editorial-introduction,
+.editorial-about {
+  background: #FFFFFF !important;
+  color: var(--le-readable-ink) !important;
+}
+.editorial-about-copy,
+.editorial-intro-copy { color: var(--le-readable-ink) !important; }
+.editorial-about-copy h2,
+.editorial-intro-copy h2 { color: var(--le-readable-ink) !important; }
+.editorial-about-copy h2 em,
+.editorial-intro-copy h2 em { color: var(--le-readable-gold) !important; }
+.editorial-about-copy > p,
+.editorial-intro-copy > p { color: var(--le-readable-muted) !important; }
+.editorial-section-label {
+  color: var(--le-readable-gold) !important;
+  font-size: .72rem !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.editorial-underlined-link {
+  color: var(--le-readable-ink) !important;
+  border-bottom-color: #B99A65 !important;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+.editorial-underlined-link span { color: var(--le-readable-gold) !important; }
+.editorial-about-signoff { color: var(--le-readable-gold) !important; }
+.editorial-about-signoff i { color: #A88954 !important; }
+.editorial-value h3 { color: var(--le-readable-ink) !important; }
+.editorial-value p { color: var(--le-readable-muted) !important; }
+.editorial-value > span { color: var(--le-readable-gold) !important; }
+.section-heading > span,
+.green-valley-eyebrow,
+.glass-card-icon,
+.card-arrow { color: var(--le-readable-gold) !important; }
+.section-heading p,
+.section-card p,
+.green-valley-intro,
+.green-valley-location,
+.green-valley-surroundings,
+.green-valley-visit p,
+.green-valley-closing,
+.green-valley-mantra { color: #59636A !important; }
+.section-card h3,
+.green-valley-details h3,
+.green-valley-details h4 { color: var(--le-readable-ink) !important; }
+.green-valley-checks li { color: #59636A !important; }
+.nav-links a { color: #35424B !important; }
+.nav-links a:hover,
+.footer-links a:hover { color: #80602F !important; }
+.editorial-hero .editorial-eyebrow { color: #F2D596 !important; }
+.editorial-hero .editorial-text-link { color: #FFFFFF !important; }
+.editorial-hero .editorial-button-gold { color: #18232D !important; }
+.enquiry-form label { color: #18232D !important; font-size: .95rem; font-weight: 600; }
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea { color: #18232D !important; }
+.enquiry-form input::placeholder,
+.enquiry-form textarea::placeholder { color: #626B70 !important; opacity: 1; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #80602F !important;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .editorial-about,
+  .editorial-introduction { padding: 54px 18px !important; }
+  .editorial-about-copy > p,
+  .editorial-intro-copy > p,
+  .section-heading p,
+  .section-card p { font-size: 1rem; line-height: 1.75; }
+  .editorial-section-label { font-size: .68rem !important; letter-spacing: .12em; }
+  .editorial-underlined-link { font-size: .7rem; }
+  .section-heading h2,
+  .cinematic-services .section-heading h2,
+  .cinematic-contact .section-heading h2 { overflow-wrap: anywhere; }
+}
