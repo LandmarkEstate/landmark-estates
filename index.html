@@ -938,14 +938,36 @@
 
     if (waWindow && !waWindow.closed) {
       waWindow.location.href = waUrl;
-    } else if (!saved) {
-      window.location.href = waUrl;
     } else {
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      // If the browser blocks the new tab, continue in the current tab instead.
+      window.location.href = waUrl;
     }
   });
 </script>
 
+
+<script>
+(() => {
+  const intro = document.getElementById("leCinematicIntro");
+  const skip = document.getElementById("leIntroSkip");
+  if (!intro) return;
+
+  let closed = false;
+  const finish = () => {
+    if (closed) return;
+    closed = true;
+    intro.classList.add("is-finished");
+    window.setTimeout(() => intro.remove(), 950);
+  };
+
+  if (skip) skip.addEventListener("click", finish);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finish();
+  } else {
+    window.setTimeout(finish, 5000);
+  }
+})();
+</script>
 
 </body>
 </html>
