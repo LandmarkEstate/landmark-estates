@@ -623,20 +623,7 @@
 
   const byId = (id) => document.getElementById(id);
 
-  // Cinematic intro: reliable 4.5-second reveal with an accessible skip.
-  const cinematicIntro = byId("cinematicIntro");
-  const finishIntro = () => {
-    if (!cinematicIntro || cinematicIntro.dataset.finished === "true") return;
-    cinematicIntro.dataset.finished = "true";
-    cinematicIntro.classList.add("intro-finished");
-    document.body.classList.remove("intro-playing");
-    window.setTimeout(() => cinematicIntro.remove(), 950);
-  };
-  if (cinematicIntro) {
-    byId("introSkip")?.addEventListener("click", finishIntro);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finishIntro();
-    else window.setTimeout(finishIntro, 5000);
-  }
+  // The current cinematic intro is handled once by the dedicated script at the end of this file.
 
   // Scroll reveals and cinematic image depth, with reduced-motion support.
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -687,9 +674,10 @@
       if (!response.ok) throw new Error("content.json returned " + response.status);
       const data = await response.json();
 
-      const brand = byId("brand");
-      if (brand && data.brand && data.brandSuffix) {
-        brand.replaceChildren(
+      // Update only the visible brand text. Keep the logo image and its link intact.
+      const brandName = document.querySelector("#brand .nav-brand-name");
+      if (brandName && data.brand && data.brandSuffix) {
+        brandName.replaceChildren(
           document.createTextNode(data.brand + " "),
           Object.assign(document.createElement("span"), { className: "dot" }),
           document.createTextNode(" " + data.brandSuffix)
@@ -917,34 +905,43 @@
       "\n\nPlease contact me.";
     const waUrl = "https://wa.me/918861946113?text=" + encodeURIComponent(waText);
 
-    // Open the tab during the click event to avoid popup blockers while the database saves.
+    // Open a blank tab directly from the user's submit action to reduce popup blocking.
     const waWindow = window.open("about:blank", "_blank");
     if (waWindow) waWindow.opener = null;
     button.disabled = true;
     button.textContent = "SAVING ENQUIRY...";
     status.textContent = "Saving your enquiry securely...";
 
-    const { error } = await supabase.from("enquiries").insert({
-      customer_name: name,
-      phone,
-      email: email || null,
-      property_interest: property,
-      message: message || null,
-      status: "New"
-    });
+    let saved = false;
+    try {
+      const { error } = await supabase.from("enquiries").insert({
+        customer_name: name,
+        phone,
+        email: email || null,
+        property_interest: property,
+        message: message || null,
+        status: "New"
+      });
 
-    if (waWindow) waWindow.location.href = waUrl;
-    else window.location.href = waUrl;
-
-    if (error) {
-      console.error("Supabase enquiry save failed:", error);
-      status.textContent = "WhatsApp is opening. Automatic saving failed; please press Send in WhatsApp so our team receives your enquiry.";
-    } else {
+      if (error) throw error;
+      saved = true;
       status.textContent = "Thank you! Your enquiry has been saved. Please press Send in WhatsApp to message our team.";
       form.reset();
+    } catch (error) {
+      console.error("Supabase enquiry save failed:", error);
+      status.textContent = "Automatic saving was unavailable. WhatsApp will open so you can send your enquiry directly.";
+    } finally {
+      // Always restore the form, even when the database or network request fails.
+      button.disabled = false;
+      button.innerHTML = 'SUBMIT ENQUIRY <i class="fas fa-arrow-right"></i>';
     }
-    button.disabled = false;
-    button.innerHTML = 'SUBMIT ENQUIRY <i class="fas fa-arrow-right"></i>';
+
+    if (waWindow && !waWindow.closed) {
+      waWindow.location.href = waUrl;
+    } else {
+      // If the browser blocks the new tab, continue in the current tab instead.
+      window.location.href = waUrl;
+    }
   });
 </script>
 
@@ -954,6 +951,7 @@
   const intro = document.getElementById("leCinematicIntro");
   const skip = document.getElementById("leIntroSkip");
   if (!intro) return;
+
   let closed = false;
   const finish = () => {
     if (closed) return;
@@ -961,11 +959,12 @@
     intro.classList.add("is-finished");
     window.setTimeout(() => intro.remove(), 950);
   };
+
   if (skip) skip.addEventListener("click", finish);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.setTimeout(finish, 1200);
+    finish();
   } else {
-    window.setTimeout(finish, 7000);
+    window.setTimeout(finish, 5000);
   }
 })();
 </script>
