@@ -68,7 +68,25 @@ function render(){
  td.append(sel);tr.append(td);body.append(tr);
  });
 }
-async function load(){ $("dashStatus").textContent="Loading enquiries...";const{data,error}=await db.from("enquiries").select("id,customer_name,phone,email,property_interest,message,status,created_at").order("created_at",{ascending:false});if(error){$("dashStatus").textContent="Could not load enquiries: "+error.message;return;}leads=data||[];render();$("dashStatus").textContent=leads.length?"Enquiries loaded successfully.":"No enquiries yet. New website submissions will appear here.";}
+async function load(){
+ const button=$("refresh");
+ if(button.disabled)return;
+ button.disabled=true;
+ button.textContent="REFRESHING...";
+ $("dashStatus").textContent="Loading enquiries...";
+ try{
+  const{data,error}=await db.from("enquiries").select("id,customer_name,phone,email,property_interest,message,status,created_at").order("created_at",{ascending:false});
+  if(error)throw error;
+  leads=data||[];
+  render();
+  $("dashStatus").textContent=leads.length?"Enquiries loaded successfully.":"No enquiries yet. New website submissions will appear here.";
+ }catch(error){
+  $("dashStatus").textContent="Could not load enquiries: "+(error.message||"Please try again.");
+ }finally{
+  button.disabled=false;
+  button.textContent="REFRESH";
+ }
+}
 async function checkAdmin(){const{data:{user}}=await db.auth.getUser();if(!user)return;const{data,error}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();if(error||!data){await db.auth.signOut();$("loginStatus").textContent="This account is not registered as a Landmark Estates administrator.";return;}show();await load();}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("loginStatus").textContent="Supabase connection is not ready. Refresh this page and try again.";return;}const b=$("loginButton");b.disabled=true;b.textContent="SIGNING IN...";$("loginStatus").textContent="";const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;b.textContent="SIGN IN";if(error){$("loginStatus").textContent="Sign-in failed. Please check your email and password.";return;}await checkAdmin();});
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();leads=[];$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("logout").classList.add("hidden");$("loginStatus").textContent="You have signed out.";});
