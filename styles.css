@@ -5761,3 +5761,20 @@ body { overflow-x: clip; }
     height: 66px !important;
   }
 }
+
+/* Crop the supplied horizontal logo to enlarge its emblem in the header */
+.main-wrapper .nav-brand-logo {
+  width: 104px !important;
+  height: 88px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: left center !important;
+  flex: 0 0 104px !important;
+}
+@media (max-width: 680px) {
+  .main-wrapper .nav-brand-logo {
+    width: 72px !important;
+    height: 66px !important;
+    flex-basis: 72px !important;
+  }
+}
