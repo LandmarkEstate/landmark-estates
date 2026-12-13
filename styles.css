@@ -6031,3 +6031,15 @@ body { overflow-x: clip; }
   .editorial-headline { font-size: clamp(41px, 11.5vw, 48px) !important; }
   .editorial-button { font-size: 9px; letter-spacing: .08em; }
 }
+
+
+/* LANDMARK ESTATES — Property section heading colour refinement */
+.cinematic-properties .section-heading > span {
+  color: #D6B36A !important;
+}
+.cinematic-properties .section-heading h2 {
+  color: #FFFFFF !important;
+}
+.cinematic-properties .section-heading p {
+  color: #D5D9E0 !important;
+}
