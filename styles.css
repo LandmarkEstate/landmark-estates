@@ -5730,3 +5730,15 @@ body { overflow-x: clip; }
   .main-wrapper .nav > #brand.logo { gap:8px; }
   .main-wrapper .nav-brand-name { gap:5px; }
 }
+
+/* Increase the Landmark Estates header logo size */
+.main-wrapper .nav-brand-logo {
+  width: clamp(64px, 5.4vw, 76px);
+  height: clamp(64px, 5.4vw, 76px);
+}
+@media (max-width: 680px) {
+  .main-wrapper .nav-brand-logo {
+    width: 54px;
+    height: 54px;
+  }
+}
