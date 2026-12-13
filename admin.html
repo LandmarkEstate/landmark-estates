@@ -119,12 +119,30 @@ function render(){
  }
 }
 async function load(){
- if(loading)return;loading=true;$("refresh").disabled=true;setStatus("dashStatus","Loading enquiries...");
+ if(loading)return;
+ if(!db){setStatus("dashStatus","Supabase connection is not ready. Please reload the dashboard.","error");return;}
+ const refreshButton=$("refresh");
+ const originalLabel="REFRESH";
+ loading=true;
+ refreshButton.disabled=true;
+ refreshButton.textContent="REFRESHING...";
+ setStatus("dashStatus","Refreshing enquiries from Supabase...");
  try{
-  const{data,error}=await db.from("enquiries").select("id,customer_name,phone,email,property_interest,message,status,created_at").order("created_at",{ascending:false});
-  if(error)throw error;leads=data||[];render();setStatus("dashStatus",leads.length?"Enquiries loaded successfully.":"No enquiries yet. New website submissions will appear here.","success");
- }catch(error){setStatus("dashStatus","Could not load enquiries. Please refresh and try again. "+(error.message||""),"error");}
- finally{loading=false;$("refresh").disabled=false;}
+  const{data,error}=await db.from("enquiries")
+   .select("id,customer_name,phone,email,property_interest,message,status,created_at")
+   .order("created_at",{ascending:false});
+  if(error)throw error;
+  leads=data||[];
+  render();
+  setStatus("dashStatus",`Refresh complete. ${leads.length} ${leads.length===1?"enquiry":"enquiries"} loaded successfully.`,"success");
+ }catch(error){
+  console.error("Enquiry refresh failed:",error);
+  setStatus("dashStatus","Refresh failed. "+(error.message||"Please check your connection and try again."),"error");
+ }finally{
+  loading=false;
+  refreshButton.disabled=false;
+  refreshButton.textContent=originalLabel;
+ }
 }
 async function checkAdmin(){
  try{
