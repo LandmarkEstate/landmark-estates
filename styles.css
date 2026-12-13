@@ -6043,3 +6043,29 @@ body { overflow-x: clip; }
 .cinematic-properties .section-heading p {
   color: #D5D9E0 !important;
 }
+
+
+/* FIX: Keep the Properties section heading visible even if scroll-reveal JS does not run. */
+#properties .section-heading,
+#properties .section-heading > span,
+#properties .section-heading > h2,
+#properties .section-heading > p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+#properties .section-heading {
+  position: relative;
+  z-index: 2;
+}
+#properties .section-heading > span {
+  color: #C9A46A !important;
+}
+#properties .section-heading > h2 {
+  color: #F3EBDD !important;
+}
+#properties .section-heading > p {
+  color: #AEB8C4 !important;
+}
