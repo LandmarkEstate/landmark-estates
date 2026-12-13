@@ -5795,3 +5795,10 @@ body { overflow-x: clip; }
     flex-basis: 54px !important;
   }
 }
+
+/* Fix header emblem: show the complete cropped PNG without clipping */
+.main-wrapper .nav-brand-logo {
+  object-fit: contain !important;
+  object-position: center center !important;
+  overflow: visible !important;
+}
