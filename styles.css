@@ -5778,3 +5778,20 @@ body { overflow-x: clip; }
     flex-basis: 72px !important;
   }
 }
+
+
+/* Use the tightly-cropped emblem in the site header */
+.main-wrapper .nav-brand-logo {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  flex: 0 0 64px !important;
+}
+@media (max-width: 680px) {
+  .main-wrapper .nav-brand-logo {
+    width: 54px !important;
+    height: 54px !important;
+    flex-basis: 54px !important;
+  }
+}
