@@ -5802,3 +5802,28 @@ body { overflow-x: clip; }
   object-position: center center !important;
   overflow: visible !important;
 }
+
+/* Final header logo sizing: target the emblem image directly */
+.main-wrapper .nav #brand > img.nav-brand-logo {
+  display: block !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  max-height: 78px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  flex: 0 0 78px !important;
+}
+@media (max-width: 680px) {
+  .main-wrapper .nav #brand > img.nav-brand-logo {
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    flex-basis: 60px !important;
+  }
+}
