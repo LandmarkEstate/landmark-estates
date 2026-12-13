@@ -689,11 +689,15 @@
 
       const brand = byId("brand");
       if (brand && data.brand && data.brandSuffix) {
-        brand.replaceChildren(
+        const logoImage = brand.querySelector(".nav-brand-logo");
+        const brandName = document.createElement("span");
+        brandName.className = "nav-brand-name";
+        brandName.append(
           document.createTextNode(data.brand + " "),
           Object.assign(document.createElement("span"), { className: "dot" }),
           document.createTextNode(" " + data.brandSuffix)
         );
+        brand.replaceChildren(...(logoImage ? [logoImage, brandName] : [brandName]));
       }
 
       if (data.tagline && byId("tagline")) byId("tagline").textContent = data.tagline;
