@@ -5742,3 +5742,22 @@ body { overflow-x: clip; }
     height: 54px;
   }
 }
+
+/* Prominent Landmark Estates header logo sizing */
+.main-wrapper .nav > #brand.logo {
+  min-height: 104px;
+  gap: 14px;
+}
+.main-wrapper .nav-brand-logo {
+  width: 104px !important;
+  height: 88px !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+@media (max-width: 680px) {
+  .main-wrapper .nav > #brand.logo { min-height: 76px; gap: 9px; }
+  .main-wrapper .nav-brand-logo {
+    width: 72px !important;
+    height: 66px !important;
+  }
+}
