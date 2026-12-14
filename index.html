@@ -1029,6 +1029,30 @@
         link.setAttribute("aria-expanded", String(expanded));
         return;
       }
+
+      // Contact navigation: close the menu first, then scroll directly to the enquiry form.
+      // This avoids the page remaining at the hero/intro position on mobile and desktop.
+      const contactTarget = link.getAttribute("href");
+      if (contactTarget === "#contact") {
+        event.preventDefault();
+        closeNavigation();
+        if (window.location.hash !== "#contact") {
+          window.history.pushState(null, "", "#contact");
+        }
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            const contactSection = byId("contact");
+            if (contactSection) {
+              contactSection.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "start"
+              });
+            }
+          }, 80);
+        });
+        return;
+      }
+
       closeNavigation();
       navLinks.querySelectorAll(".has-submenu.submenu-open").forEach((item) => {
         item.classList.remove("submenu-open");
