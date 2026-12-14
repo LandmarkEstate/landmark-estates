@@ -6069,3 +6069,29 @@ body { overflow-x: clip; }
 #properties .section-heading > p {
   color: #AEB8C4 !important;
 }
+
+
+/* 14 DEC 2026 — mobile footer layout correction */
+@media (max-width: 680px) {
+  .footer-top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 28px !important;
+  }
+  .footer-left,
+  .footer-right {
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start !important;
+  }
+  .footer-right { gap: 18px; }
+  .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    justify-content: start !important;
+    width: 100%;
+    gap: 10px 16px !important;
+  }
+  .footer-social { justify-content: flex-start; }
+}
