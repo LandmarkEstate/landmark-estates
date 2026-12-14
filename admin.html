@@ -43,7 +43,7 @@ th,td{padding:13px;border-bottom:1px solid #ffffff14;text-align:left;vertical-al
 <section id="dashboard" class="hidden">
 <div class="eyebrow">LANDMARK ESTATES / LEAD MANAGEMENT</div><h1>Enquiry dashboard</h1><p class="muted">View website enquiries and update each lead's follow-up status.</p>
 <div class="stats"><div class="stat"><span>TOTAL ENQUIRIES</span><strong id="total">0</strong></div><div class="stat"><span>NEW</span><strong id="new">0</strong></div><div class="stat"><span>CONTACTED</span><strong id="contacted">0</strong></div><div class="stat"><span>INTERESTED</span><strong id="interested">0</strong></div></div>
-<div class="panel"><div class="toolbar"><input id="search" type="search" placeholder="Search name, phone or property"><select id="filter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Interested</option><option>Closed</option></select><button id="refresh" class="secondary" type="button">REFRESH</button></div>
+<div class="panel"><div class="toolbar"><input id="search" type="search" placeholder="Search name, phone or property"><select id="filter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Interested</option><option>Closed</option></select><button id="refresh" class="secondary" type="button">REFRESH</button><button id="exportCsv" class="secondary" type="button">EXPORT CSV</button></div>
 <div class="table-wrap"><table><thead><tr><th>DATE</th><th>CUSTOMER</th><th>PHONE / EMAIL</th><th>PROPERTY</th><th>MESSAGE</th><th>STATUS</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Loading enquiries...</td></tr></tbody></table></div><p id="dashStatus" class="status" role="status"></p></div>
 </section>
 </main>
@@ -90,7 +90,20 @@ async function load(){
 async function checkAdmin(){const{data:{user}}=await db.auth.getUser();if(!user)return;const{data,error}=await db.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();if(error||!data){await db.auth.signOut();$("loginStatus").textContent="This account is not registered as a Landmark Estates administrator.";return;}show();await load();}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("loginStatus").textContent="Supabase connection is not ready. Refresh this page and try again.";return;}const b=$("loginButton");b.disabled=true;b.textContent="SIGNING IN...";$("loginStatus").textContent="";const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;b.textContent="SIGN IN";if(error){$("loginStatus").textContent="Sign-in failed. Please check your email and password.";return;}await checkAdmin();});
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();leads=[];$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("logout").classList.add("hidden");$("loginStatus").textContent="You have signed out.";});
-$("refresh").addEventListener("click",()=>load());$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+$("refresh").addEventListener("click",()=>load());
+$("exportCsv").addEventListener("click",()=>{
+ const q=$("search").value.toLowerCase().trim(),f=$("filter").value;
+ const list=leads.filter(x=>(!q||[x.customer_name,x.phone,x.email,x.property_interest,x.message].join(" ").toLowerCase().includes(q))&&(!f||x.status===f));
+ if(!list.length){$("dashStatus").textContent="There are no enquiries to export for this filter.";return;}
+ const columns=["Date","Customer","Phone","Email","Property","Message","Status"];
+ const cell=value=>{let s=String(value??"");if(/^[=+@\\-\\t\\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const rows=[columns,...list.map(x=>[x.created_at?new Date(x.created_at).toISOString():"",x.customer_name,x.phone,x.email,x.property_interest,x.message,x.status])];
+ const csv="\\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\\r\\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+ const a=document.createElement("a");a.href=url;a.download="landmark-estates-enquiries.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("dashStatus").textContent=list.length+" enquiries exported to CSV.";
+});
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
 try{
  const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
  db=createClient("https://kuapqigmdsbshigydwab.supabase.co","sb_publishable_8k1GtuEWWJWQ6f9JAjWeoA_XjWS3bDh");
