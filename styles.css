@@ -6808,3 +6808,42 @@ html, body {
 @media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
   .editorial-hero-photo { translate: 0 var(--hero-scroll-y, 0px); }
 }
+
+
+/* MOBILE FLOATING CONTROLS — keep the hero actions visible on small screens */
+@media (max-width: 680px) {
+  .whatsapp-button {
+    position: fixed !important;
+    right: 14px !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    z-index: 9999 !important;
+  }
+  .whatsapp-button span { display: none !important; }
+  .whatsapp-button i { font-size: 25px !important; }
+
+  .location-widget {
+    position: fixed !important;
+    left: 14px !important;
+    right: auto !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    z-index: 9998 !important;
+  }
+  .location-toggle.location-icon-only {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+  }
+
+  .editorial-hero-copy {
+    padding-bottom: 112px !important;
+  }
+}
