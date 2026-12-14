@@ -6493,3 +6493,113 @@ html, body {
     z-index: 20 !important;
   }
 }
+
+
+/* 14 DEC 2026 — contact section mobile contrast and form usability */
+@media (max-width: 680px) {
+  .cinematic-contact {
+    padding: 54px 18px 68px !important;
+    background: #F3EFE6 !important;
+    color: #18232D !important;
+  }
+  .cinematic-contact .section-heading {
+    width: 100% !important;
+    margin: 0 auto 28px !important;
+    text-align: left !important;
+  }
+  .cinematic-contact .section-heading > span {
+    display: block !important;
+    color: #80602F !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .2em !important;
+    line-height: 1.5 !important;
+  }
+  .cinematic-contact .section-heading h2 {
+    color: #18232D !important;
+    font-size: clamp(32px, 8.4vw, 42px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.025em !important;
+    overflow-wrap: normal !important;
+    margin: 16px 0 !important;
+  }
+  .cinematic-contact .section-heading p {
+    color: #59636A !important;
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+  }
+  .cinematic-contact .enquiry-form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px 18px 34px !important;
+    gap: 0 !important;
+    background: #0D2034 !important;
+    color: #F3EFE6 !important;
+    border: 1px solid rgba(214,179,106,.5) !important;
+    border-radius: 5px !important;
+    box-sizing: border-box !important;
+  }
+  .cinematic-contact .enquiry-form label {
+    display: block !important;
+    margin: 0 0 9px !important;
+    padding: 0 !important;
+    color: #F2D596 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    letter-spacing: .025em !important;
+    opacity: 1 !important;
+  }
+  .cinematic-contact .enquiry-form input,
+  .cinematic-contact .enquiry-form select,
+  .cinematic-contact .enquiry-form textarea {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 54px !important;
+    margin: 0 0 22px !important;
+    padding: 14px 15px !important;
+    background: #FAF8F4 !important;
+    color: #18232D !important;
+    border: 1px solid #D8D0C2 !important;
+    border-radius: 6px !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+  }
+  .cinematic-contact .enquiry-form input::placeholder,
+  .cinematic-contact .enquiry-form textarea::placeholder {
+    color: #697176 !important;
+    opacity: 1 !important;
+  }
+  .cinematic-contact .enquiry-form textarea {
+    min-height: 132px !important;
+    resize: vertical !important;
+  }
+  .cinematic-contact .enquiry-form button,
+  .cinematic-contact .enquiry-form .btn-primary {
+    width: 100% !important;
+    min-height: 58px !important;
+    margin: 4px 0 18px !important;
+    padding: 15px 12px !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .09em !important;
+    white-space: normal !important;
+  }
+  .cinematic-contact #formMessage {
+    margin: 0 !important;
+    padding: 8px 0 22px !important;
+    color: #D9DDE2 !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+}
