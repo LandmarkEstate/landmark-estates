@@ -6333,3 +6333,77 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .editorial-hero-photo { animation: none !important; }
 }
+
+
+/* 14 DEC 2026 — mobile menu contrast and hamburger visibility fix */
+@media (max-width: 680px) {
+  .nav .hamburger {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    padding: 8px !important;
+    border: 1px solid #DCD8D0 !important;
+    background: transparent !important;
+    cursor: pointer;
+  }
+  .nav .hamburger span {
+    display: block !important;
+    width: 21px !important;
+    height: 2px !important;
+    min-height: 2px !important;
+    margin: 0 !important;
+    border-radius: 2px;
+    background: #18232D !important;
+    opacity: 1 !important;
+  }
+  .nav .hamburger.active span:nth-child(2) { opacity: 0 !important; }
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 10px 18px 14px !important;
+    background: #101D2B !important;
+    border: 1px solid rgba(242,213,150,.35) !important;
+    border-top: 0 !important;
+    box-shadow: 0 18px 35px rgba(0,0,0,.32) !important;
+  }
+  .nav-links.open > li {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .nav-links.open > li > a,
+  .nav-links.open > li > a:visited {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px 8px !important;
+    color: #F3EBDD !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .12em !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .nav-links.open > li > a:hover,
+  .nav-links.open > li > a:focus-visible {
+    color: #F2D596 !important;
+  }
+  .nav-links.open .submenu {
+    background: transparent !important;
+  }
+  .nav-links.open .submenu a,
+  .nav-links.open .submenu a:visited {
+    color: #D5D9E0 !important;
+    min-height: 40px !important;
+    opacity: 1 !important;
+  }
+}
