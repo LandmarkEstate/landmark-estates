@@ -6926,11 +6926,11 @@ html, body {
 }
 
 
-/* LANDMARK ESTATES — floating social links at the bottom-left */
+/* LANDMARK ESTATES — floating social links at the bottom-right */
 .footer .footer-social {
   position: fixed !important;
-  left: 18px !important;
-  right: auto !important;
+  left: auto !important;
+  right: 18px !important;
   bottom: 82px !important;
   z-index: 9997 !important;
   display: flex !important;
@@ -6969,7 +6969,8 @@ html, body {
 }
 @media (max-width: 680px) {
   .footer .footer-social {
-    left: 14px !important;
+    left: auto !important;
+    right: 14px !important;
     bottom: 76px !important;
     z-index: 9997 !important;
   }
