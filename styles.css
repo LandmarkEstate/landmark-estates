@@ -6847,3 +6847,30 @@ html, body {
     padding-bottom: 112px !important;
   }
 }
+
+
+/* MOBILE NAV CONTRAST FIX — readable links on the dark menu panel */
+@media (max-width: 900px) {
+  .nav .nav-links,
+  .nav .nav-links.active,
+  .nav .nav-links.open {
+    background: #071426 !important;
+    border-color: rgba(242,213,150,.32) !important;
+  }
+  .nav .nav-links > li > a,
+  .nav .nav-links .submenu a {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  .nav .nav-links > li > a[aria-current="page"],
+  .nav .nav-links > li.has-submenu > a[aria-current="page"] {
+    color: #F2D596 !important;
+  }
+  .nav .nav-links > li > a:hover,
+  .nav .nav-links > li > a:focus-visible,
+  .nav .nav-links .submenu a:hover,
+  .nav .nav-links .submenu a:focus-visible {
+    color: #F2D596 !important;
+  }
+}
