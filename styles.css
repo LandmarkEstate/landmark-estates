@@ -6916,3 +6916,11 @@ html, body {
   border-color: #D6B36A !important;
   background: rgba(214,179,106,.22) !important;
 }
+
+
+/* Desktop footer social icons — independent of external icon fonts */
+@media (min-width: 361px) {
+  .footer .footer-social { display:flex !important; visibility:visible !important; opacity:1 !important; }
+  .footer .footer-social a.nav-icon { display:inline-flex !important; width:42px !important; height:42px !important; flex:0 0 42px !important; align-items:center !important; justify-content:center !important; border:1px solid rgba(242,213,150,.65) !important; border-radius:50% !important; color:#F2D596 !important; background:rgba(214,179,106,.10) !important; visibility:visible !important; opacity:1 !important; }
+  .footer .footer-social a.nav-icon svg { display:block !important; width:21px !important; height:21px !important; color:#F2D596 !important; }
+}
