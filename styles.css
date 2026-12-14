@@ -6603,3 +6603,180 @@ html, body {
     line-height: 1.65 !important;
   }
 }
+
+
+/* 14 DEC 2026 — properties section mobile layout pass */
+@media (max-width: 680px) {
+  #properties.cinematic-properties {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 54px 16px 58px !important;
+    overflow: clip !important;
+  }
+  #properties > .section-heading {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto 26px !important;
+    text-align: left !important;
+  }
+  #properties > .section-heading > span {
+    color: #D6B36A !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .18em !important;
+    line-height: 1.5 !important;
+  }
+  #properties > .section-heading h2 {
+    color: #F3EBDD !important;
+    font-size: clamp(30px, 8.2vw, 39px) !important;
+    line-height: 1.1 !important;
+    margin: 14px 0 !important;
+    overflow-wrap: normal !important;
+  }
+  #properties > .section-heading p {
+    color: #D5D9E0 !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+  }
+  #properties .green-valley-project {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 26px 0 30px !important;
+    border: 1px solid rgba(214,179,106,.35) !important;
+    border-radius: 7px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #properties .green-valley-image-panel {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  #properties .green-valley-photo {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(210px, 64vw, 290px) !important;
+    min-height: 0 !important;
+    max-height: 290px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  #properties .green-valley-details {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 23px 17px 25px !important;
+    box-sizing: border-box !important;
+  }
+  #properties .green-valley-eyebrow {
+    display: block !important;
+    margin-bottom: 10px !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .14em !important;
+    overflow-wrap: anywhere !important;
+  }
+  #properties .green-valley-details h3 {
+    margin: 0 0 10px !important;
+    font-size: clamp(24px, 7vw, 32px) !important;
+    line-height: 1.14 !important;
+    overflow-wrap: break-word !important;
+  }
+  #properties .green-valley-tagline,
+  #properties .green-valley-location,
+  #properties .green-valley-intro,
+  #properties .green-valley-surroundings,
+  #properties .green-valley-closing,
+  #properties .green-valley-mantra {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    overflow-wrap: break-word !important;
+  }
+  #properties .green-valley-offer {
+    width: 100% !important;
+    margin: 18px 0 22px !important;
+    padding: 17px 15px !important;
+    box-sizing: border-box !important;
+  }
+  #properties .green-valley-offer strong {
+    display: block !important;
+    font-size: clamp(25px, 7vw, 33px) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #properties .green-valley-info-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 17px !important;
+    margin: 20px 0 !important;
+  }
+  #properties .green-valley-info-grid > div,
+  #properties .green-valley-why {
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+  #properties .green-valley-info-grid h4,
+  #properties .green-valley-why h4 {
+    margin: 0 0 8px !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  #properties .green-valley-checks {
+    margin: 0 !important;
+    padding-left: 19px !important;
+  }
+  #properties .green-valley-checks li {
+    margin: 0 0 7px !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    overflow-wrap: break-word !important;
+  }
+  #properties .green-valley-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    margin: 8px 0 !important;
+  }
+  #properties .green-valley-pills span {
+    display: inline-flex !important;
+    align-items: center !important;
+    max-width: 100% !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  #properties .green-valley-visit {
+    align-items: flex-start !important;
+    gap: 11px !important;
+    margin: 18px 0 !important;
+  }
+  #properties .green-valley-cta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    margin-top: 18px !important;
+    padding: 13px 12px !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #properties.cinematic-properties { padding-inline: 13px !important; }
+  #properties .green-valley-details { padding-inline: 14px !important; }
+  #properties .green-valley-photo { height: 220px !important; }
+}
