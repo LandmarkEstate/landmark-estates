@@ -6792,3 +6792,19 @@ html, body {
 .cinematic-contact .section-heading > span {
   color: #80602F !important;
 }
+
+
+/* 14 DEC 2026 — cinematic homepage continuous camera movement */
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-hero-visual { overflow: hidden; }
+  .editorial-hero-photo {
+    translate: 0 var(--hero-scroll-y, 0px);
+    will-change: transform, translate;
+  }
+  .editorial-hero-copy {
+    will-change: transform;
+  }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  .editorial-hero-photo { translate: 0 var(--hero-scroll-y, 0px); }
+}
