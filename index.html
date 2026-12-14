@@ -22,7 +22,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=mobile-nav-final-fix-20261214">
+  <link rel="stylesheet" href="styles.css?v=cinematic-home-motion-20261214">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   
@@ -1199,6 +1199,31 @@
   });
 </script>
 
+
+<script>
+(() => {
+  const hero = document.querySelector(".editorial-hero");
+  const photo = document.querySelector(".editorial-hero-photo");
+  const copy = document.querySelector(".editorial-hero-copy");
+  if (!hero || !photo) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+  let queued = false;
+  const updateCamera = () => {
+    const rect = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+    photo.style.setProperty("--hero-scroll-y", (progress * 34).toFixed(1) + "px");
+    if (copy) copy.style.setProperty("--hero-copy-shift", (progress * -12).toFixed(1) + "px");
+    queued = false;
+  };
+  const requestUpdate = () => {
+    if (!queued) { queued = true; window.requestAnimationFrame(updateCamera); }
+  };
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateCamera();
+})();
+</script>
 
 <script>
 (() => {
