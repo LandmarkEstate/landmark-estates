@@ -97,6 +97,18 @@ jobs:
               }
 
               await page.waitForTimeout(12000);
+              await page.locator('#properties').scrollIntoViewIfNeeded();
+              await page.waitForTimeout(1800);
+              const projectImages = await page.locator('#properties .green-valley-photo').evaluateAll(images =>
+                images.map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth }))
+              );
+              const duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
+                const ids = nodes.map(node => node.id);
+                return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+              });
+              await page.evaluate(() => window.scrollTo(0, 0));
+              await page.waitForTimeout(500);
+              const heroState = await page.locator('.editorial-hero-visual').getAttribute('data-hero3d-state');
               const canvasCount = await page.locator('canvas').count();
               const canvasSize = canvasCount
                 ? await page.locator('canvas').first().evaluate(el => ({
@@ -108,6 +120,10 @@ jobs:
 
               await page.screenshot({
                 path: 'hero-preview-' + device.name + '.png',
+                fullPage: false
+              });
+              await page.screenshot({
+                path: 'hero-preview-' + device.name + '-full.png',
                 fullPage: true
               });
 
@@ -117,11 +133,26 @@ jobs:
                 canvasCount,
                 canvasSize,
                 modelResponses: glbResponses,
+                heroState,
+                projectImages,
+                duplicateIds,
                 pageErrors
               }, null, 2));
 
               if (canvasCount === 0 || !canvasSize || canvasSize.width === 0 || canvasSize.height === 0) {
                 console.error(device.name + ': WebGL canvas missing or has zero size');
+                failed = true;
+              }
+              if (heroState !== 'ready') {
+                console.error(device.name + ': 3D model was not confirmed rendered; state=' + heroState);
+                failed = true;
+              }
+              if (projectImages.some(image => !image.loaded)) {
+                console.error(device.name + ': one or more property images failed to load');
+                failed = true;
+              }
+              if (duplicateIds.length) {
+                console.error(device.name + ': duplicate HTML IDs detected: ' + duplicateIds.join(', '));
                 failed = true;
               }
               if (!glbResponses.includes(200)) {
@@ -153,6 +184,8 @@ jobs:
           path: |
             hero-preview-desktop.png
             hero-preview-mobile.png
+            hero-preview-desktop-full.png
+            hero-preview-mobile-full.png
             /tmp/landmark-preview-server.log
           if-no-files-found: warn
           retention-days: 7
