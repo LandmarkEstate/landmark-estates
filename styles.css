@@ -7119,3 +7119,47 @@ html, body {
   .main-wrapper .nav .hamburger { display: none !important; }
   .main-wrapper .nav .nav-links { display: flex !important; }
 }
+
+
+/* LANDMARK ESTATES — PHOTOREALISTIC 3D HERO ENHANCEMENT
+   Scoped only to the existing hero visual; all existing content and links remain intact. */
+.editorial-hero-visual {
+  isolation: isolate;
+}
+.editorial-hero-visual .editorial-hero-photo {
+  z-index: 0;
+}
+.editorial-hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+  opacity: 1;
+}
+.editorial-hero-visual .editorial-hero-overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+.editorial-hero-visual .editorial-image-caption {
+  z-index: 3;
+}
+@media (max-width: 900px) {
+  .editorial-hero-3d-canvas {
+    opacity: 0;
+  }
+  .editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+    opacity: .92;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hero-3d-canvas {
+    transition: none;
+  }
+}
