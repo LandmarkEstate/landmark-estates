@@ -29,7 +29,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.15 : 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -37,9 +37,9 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   const target = new THREE.Vector3(0, 0.9, 0);
 
-  scene.add(new THREE.HemisphereLight(0xeaf2ff, 0x514537, 2.0));
+  scene.add(new THREE.HemisphereLight(0xeaf2ff, 0x514537, 1.55));
 
-  const key = new THREE.DirectionalLight(0xffe0b1, 3.1);
+  const key = new THREE.DirectionalLight(0xffe0b1, 2.45);
   key.position.set(-4, 8, 6);
   key.castShadow = true;
   key.shadow.mapSize.set(coarsePointer ? 512 : 1024, coarsePointer ? 512 : 1024);
@@ -50,11 +50,11 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
   key.shadow.bias = -0.00018;
   scene.add(key);
 
-  const fill = new THREE.DirectionalLight(0xb6d4ed, 1.25);
+  const fill = new THREE.DirectionalLight(0xb6d4ed, 1.0);
   fill.position.set(5, 4, -5);
   scene.add(fill);
 
-  const rim = new THREE.DirectionalLight(0xf3c987, 1.15);
+  const rim = new THREE.DirectionalLight(0xf3c987, 0.85);
   rim.position.set(1, 5, -7);
   scene.add(rim);
 
@@ -75,6 +75,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
   let pointerY = 0;
   let scrollProgress = 0;
   let baseDistance = 10;
+  let modelRadius = 0;
 
   const loader = new GLTFLoader();
   loader.load(
@@ -115,7 +116,8 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
         return;
       }
 
-      const scale = 4.8 / maxDimension;
+      // Pull the architectural model back from the camera so the full roofline and facade remain visible.
+      const scale = 3.55 / maxDimension;
       modelRoot.scale.setScalar(scale);
       modelRoot.position.set(
         -center.x * scale,
@@ -125,8 +127,11 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
       scene.add(modelRoot);
 
       const scaledSize = size.multiplyScalar(scale);
-      const radius = Math.max(scaledSize.x, scaledSize.y, scaledSize.z) * 0.5;
-      baseDistance = Math.max(7.2, radius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.28);
+      modelRadius = Math.max(scaledSize.x, scaledSize.y, scaledSize.z) * 0.5;
+      const narrow = host.clientWidth < 700;
+      camera.fov = narrow ? 39 : 34;
+      camera.updateProjectionMatrix();
+      baseDistance = Math.max(narrow ? 10.5 : 9.0, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 1.68 : 1.48));
       target.set(0, Math.max(0.55, scaledSize.y * 0.42), 0);
       camera.position.set(baseDistance * 0.82, baseDistance * 0.42, baseDistance);
       camera.lookAt(target);
@@ -148,7 +153,15 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
     const height = Math.max(1, host.clientHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    camera.fov = width < 700 ? 39 : 34;
     camera.updateProjectionMatrix();
+    if (modelRoot && modelRadius) {
+      const narrow = width < 700;
+      baseDistance = Math.max(narrow ? 10.5 : 9.0, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 1.68 : 1.48));
+      camera.position.set(baseDistance * 0.82, baseDistance * 0.42, baseDistance);
+      camera.lookAt(target);
+      renderOnce();
+    }
   }
 
   function renderOnce() {
