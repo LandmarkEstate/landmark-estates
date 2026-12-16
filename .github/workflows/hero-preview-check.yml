@@ -97,8 +97,13 @@ jobs:
               }
 
               await page.waitForTimeout(12000);
-              await page.locator('#properties').scrollIntoViewIfNeeded();
-              await page.waitForTimeout(1800);
+              const projectImageLocators = page.locator('#properties .green-valley-photo');
+              const projectImageCount = await projectImageLocators.count();
+              for (let imageIndex = 0; imageIndex < projectImageCount; imageIndex++) {
+                await projectImageLocators.nth(imageIndex).scrollIntoViewIfNeeded();
+                await page.waitForTimeout(900);
+              }
+              await page.waitForTimeout(5000);
               const projectImages = await page.locator('#properties .green-valley-photo').evaluateAll(images =>
                 images.map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth }))
               );
