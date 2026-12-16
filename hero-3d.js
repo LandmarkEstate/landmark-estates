@@ -7,6 +7,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
   const host = document.querySelector(".editorial-hero-visual");
   const canvas = document.getElementById("editorialHero3D");
   if (!host || !canvas) return;
+  host.dataset.hero3dState = "loading";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -20,6 +21,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
       powerPreference: "low-power"
     });
   } catch (error) {
+    host.dataset.hero3dState = "fallback-webgl";
     console.warn("Landmark Estates hero: WebGL unavailable; retaining the original hero image.", error);
     return;
   }
@@ -79,7 +81,9 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
     "./modern-house-exterior.glb",
     (gltf) => {
       modelRoot = gltf.scene;
+      let meshCount = 0;
       modelRoot.traverse((node) => {
+        if (node.isMesh) meshCount += 1;
         if (!node.isMesh) return;
         node.castShadow = true;
         node.receiveShadow = true;
@@ -95,11 +99,18 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
         }
       });
 
+      if (!meshCount) {
+        host.dataset.hero3dState = "fallback-empty-model";
+        console.warn("Landmark Estates hero: the GLB loaded but contained no renderable meshes.");
+        return;
+      }
+
       const bounds = new THREE.Box3().setFromObject(modelRoot);
       const size = bounds.getSize(new THREE.Vector3());
       const center = bounds.getCenter(new THREE.Vector3());
       const maxDimension = Math.max(size.x, size.y, size.z);
       if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+        host.dataset.hero3dState = "fallback-invalid-model";
         console.warn("Landmark Estates hero: the house model has invalid dimensions.");
         return;
       }
@@ -119,12 +130,15 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
       target.set(0, Math.max(0.55, scaledSize.y * 0.42), 0);
       camera.position.set(baseDistance * 0.82, baseDistance * 0.42, baseDistance);
       camera.lookAt(target);
+      host.dataset.hero3dState = "ready";
+      host.dataset.hero3dMeshes = String(meshCount);
       host.classList.add("hero-3d-ready");
       resize();
       renderOnce();
     },
     undefined,
     (error) => {
+      host.dataset.hero3dState = "fallback-load-error";
       console.warn("Landmark Estates hero: could not load modern-house-exterior.glb; retaining the original hero image.", error);
     }
   );
