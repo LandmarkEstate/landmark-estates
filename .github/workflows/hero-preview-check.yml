@@ -33,8 +33,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Chromium
-        run: npx --yes playwright install --with-deps chromium
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
 
       - name: Start local preview server
         run: |
@@ -50,7 +52,7 @@ jobs:
 
       - name: Test desktop and mobile hero
         run: |
-          cat > /tmp/hero-preview-test.cjs <<'EOF'
+          cat > .hero-preview-test.cjs <<'EOF'
           const { chromium } = require('playwright');
 
           (async () => {
@@ -140,7 +142,8 @@ jobs:
             process.exit(1);
           });
           EOF
-          npm exec --yes --package=playwright -- node /tmp/hero-preview-test.cjs
+          node .hero-preview-test.cjs
+          rm -f .hero-preview-test.cjs
 
       - name: Upload desktop and mobile screenshots
         if: always()
