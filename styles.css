@@ -7151,11 +7151,15 @@ html, body {
   z-index: 3;
 }
 @media (max-width: 900px) {
+  /* Keep the original hero photograph on mobile for a reliable, bright fallback.
+     The desktop 3D experience remains enabled on wider screens. */
   .editorial-hero-3d-canvas {
+    display: none;
     opacity: 0;
   }
   .editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
-    opacity: .92;
+    display: none;
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
