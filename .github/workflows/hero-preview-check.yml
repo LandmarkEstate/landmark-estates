@@ -69,8 +69,11 @@ jobs:
 
             let failed = false;
             for (const device of [
-              { name: 'desktop', width: 1440, height: 1000, isMobile: false },
-              { name: 'mobile', width: 390, height: 844, isMobile: true }
+              { name: 'mobile-narrow', width: 320, height: 740, isMobile: true },
+              { name: 'mobile', width: 390, height: 844, isMobile: true },
+              { name: 'tablet', width: 768, height: 1024, isMobile: false },
+              { name: 'laptop', width: 1024, height: 900, isMobile: false },
+              { name: 'desktop', width: 1440, height: 1000, isMobile: false }
             ]) {
               const page = await browser.newPage({
                 viewport: { width: device.width, height: device.height },
@@ -107,6 +110,10 @@ jobs:
               const projectImages = await page.locator('#properties .green-valley-photo').evaluateAll(images =>
                 images.map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth }))
               );
+              const layoutWidth = await page.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth
+              }));
               const duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
                 const ids = nodes.map(node => node.id);
                 return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
@@ -140,6 +147,7 @@ jobs:
                 modelResponses: glbResponses,
                 heroState,
                 projectImages,
+                layoutWidth,
                 duplicateIds,
                 pageErrors
               }, null, 2));
@@ -154,6 +162,10 @@ jobs:
               }
               if (projectImages.some(image => !image.loaded)) {
                 console.error(device.name + ': one or more property images failed to load');
+                failed = true;
+              }
+              if (layoutWidth.document > layoutWidth.viewport + 2) {
+                console.error(device.name + ': horizontal page overflow detected: ' + JSON.stringify(layoutWidth));
                 failed = true;
               }
               if (duplicateIds.length) {
