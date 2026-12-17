@@ -7119,3 +7119,174 @@ html, body {
   .main-wrapper .nav .hamburger { display: none !important; }
   .main-wrapper .nav .nav-links { display: flex !important; }
 }
+
+
+/* LANDMARK ESTATES — PHOTOREALISTIC 3D HERO ENHANCEMENT
+   Scoped only to the existing hero visual; all existing content and links remain intact. */
+.editorial-hero-visual {
+  isolation: isolate;
+}
+.editorial-hero-visual .editorial-hero-photo {
+  z-index: 0;
+}
+.editorial-hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+  opacity: 1;
+}
+.editorial-hero-visual .editorial-hero-overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+.editorial-hero-visual .editorial-image-caption {
+  z-index: 3;
+}
+@media (max-width: 900px) {
+  /* Keep the original hero photograph on mobile for a reliable, bright fallback.
+     The desktop 3D experience remains enabled on wider screens. */
+  .editorial-hero-3d-canvas {
+    display: none;
+    opacity: 0;
+  }
+  .editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+    display: none;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hero-3d-canvas {
+    transition: none;
+  }
+}
+
+
+/* PREVIEW REVIEW FIXES — make project-image failures visible and keep the 3D hero legible */
+#properties .green-valley-image-panel {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(145deg, #10251d 0%, #071426 100%);
+}
+#properties .green-valley-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+#properties .green-valley-image-panel.image-unavailable::before {
+  content: "LANDMARK ESTATES";
+  position: absolute;
+  inset: auto 18px 18px;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  color: rgba(242,213,150,.82);
+  font: 600 11px/1.4 Inter, sans-serif;
+  letter-spacing: .22em;
+}
+#properties .green-valley-image-panel.image-unavailable::after {
+  content: "Project image temporarily unavailable";
+  position: absolute;
+  inset: 50% 18px auto;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0;
+  color: rgba(255,255,255,.88);
+  font: 400 15px/1.5 Inter, sans-serif;
+  text-align: center;
+}
+#properties .green-valley-image-panel.image-unavailable .green-valley-photo {
+  display: none;
+}
+.editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  .editorial-hero-visual.hero-3d-ready .editorial-hero-3d-canvas {
+    opacity: 1 !important;
+  }
+}
+
+
+/* GREEN VALLEY — responsive four-photo project gallery */
+#properties .green-valley-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(150px, .85fr);
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+  padding: 10px;
+  align-content: stretch;
+  background: #071426;
+}
+#properties .green-valley-gallery figure {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #13251f;
+  border-radius: 4px;
+}
+#properties .green-valley-gallery-feature { min-height: 560px; }
+#properties .green-valley-gallery-feature .green-valley-photo,
+#properties .green-valley-gallery-support .green-valley-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.65,.25,1);
+}
+#properties .green-valley-gallery-feature .green-valley-photo { object-position: center 56%; }
+#properties .green-valley-gallery-support {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 560px;
+}
+#properties .green-valley-gallery figure:hover .green-valley-photo { transform: scale(1.035); }
+#properties .green-valley-gallery-feature figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 16px 13px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(4,12,19,.78));
+  font: 600 10px/1.4 Inter, sans-serif;
+  letter-spacing: .18em;
+  pointer-events: none;
+}
+#properties .green-valley-gallery .image-unavailable { display: none; }
+@media (max-width: 900px) {
+  #properties .green-valley-gallery { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #properties .green-valley-gallery-feature { min-height: 0; aspect-ratio: 4 / 3; }
+  #properties .green-valley-gallery-support {
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 8px;
+  }
+  #properties .green-valley-gallery-support figure { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 480px) {
+  #properties .green-valley-gallery { padding: 7px; }
+  #properties .green-valley-gallery-support { gap: 6px; }
+  #properties .green-valley-gallery-feature figcaption { font-size: 9px; }
+}

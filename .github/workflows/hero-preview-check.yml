@@ -1,0 +1,245 @@
+name: Cinematic hero preview checks
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "hero-3d.js"
+      - "project-image-fallback.js"
+      - "assets/green-valley/**"
+      - "modern-house-exterior.glb"
+      - ".github/workflows/hero-preview-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hero-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out pull request code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start local preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/landmark-preview-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/landmark-preview-server.log
+          exit 1
+
+      - name: Test desktop and mobile hero
+        run: |
+          cat > .hero-preview-test.cjs <<'EOF'
+          const { chromium } = require('playwright');
+
+          (async () => {
+            const browser = await chromium.launch({
+              headless: true,
+              args: [
+                '--enable-webgl',
+                '--ignore-gpu-blocklist',
+                '--use-gl=angle',
+                '--use-angle=swiftshader',
+                '--enable-unsafe-swiftshader'
+              ]
+            });
+
+            let failed = false;
+            for (const device of [
+              { name: 'mobile-narrow', width: 320, height: 740, isMobile: true },
+              { name: 'mobile', width: 390, height: 844, isMobile: true },
+              { name: 'tablet', width: 768, height: 1024, isMobile: false },
+              { name: 'laptop', width: 1024, height: 900, isMobile: false },
+              { name: 'desktop', width: 1440, height: 1000, isMobile: false }
+            ]) {
+              const page = await browser.newPage({
+                viewport: { width: device.width, height: device.height },
+                deviceScaleFactor: device.isMobile ? 2 : 1,
+                isMobile: device.isMobile,
+                hasTouch: device.isMobile
+              });
+              const pageErrors = [];
+              const glbResponses = [];
+              page.on('pageerror', error => pageErrors.push(error.message));
+              page.on('response', response => {
+                if (response.url().includes('modern-house-exterior.glb')) {
+                  glbResponses.push(response.status());
+                }
+              });
+
+              const response = await page.goto('http://127.0.0.1:4173/', {
+                waitUntil: 'networkidle',
+                timeout: 60000
+              });
+              if (!response || !response.ok()) {
+                console.error(device.name + ': homepage did not load successfully');
+                failed = true;
+              }
+
+              await page.waitForTimeout(12000);
+              const projectImageLocators = page.locator('#properties .green-valley-photo');
+              const projectImageCount = await projectImageLocators.count();
+              for (let imageIndex = 0; imageIndex < projectImageCount; imageIndex++) {
+                await projectImageLocators.nth(imageIndex).scrollIntoViewIfNeeded();
+                await page.waitForTimeout(900);
+              }
+              await page.waitForTimeout(5000);
+              const projectImages = await page.locator('#properties .green-valley-photo').evaluateAll(images =>
+                images.map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth }))
+              );
+              const functionality = await page.evaluate(() => {
+                const requiredIds = ['hero', 'properties', 'about', 'services', 'contact'];
+                const navLinks = [...document.querySelectorAll('#navLinks a[href^="#"]')];
+                const brokenNavTargets = navLinks
+                  .map(link => link.getAttribute('href'))
+                  .filter(href => href.length > 1 && !document.querySelector(href));
+                const form = document.getElementById('enquiryForm');
+                const requiredFields = ['customerName', 'customerPhone', 'propertyType'];
+                const missingFields = requiredFields.filter(id => !form?.querySelector('#' + id));
+                const whatsapp = document.querySelector('.whatsapp-button');
+                return {
+                  missingSectionIds: requiredIds.filter(id => !document.getElementById(id)),
+                  brokenNavTargets,
+                  enquiryFormPresent: Boolean(form),
+                  missingRequiredFields: missingFields,
+                  whatsappLinkValid: Boolean(whatsapp && whatsapp.href.startsWith('https://wa.me/'))
+                };
+              });
+              if (device.isMobile) {
+                await page.locator('#hamburger').click();
+                functionality.mobileMenuOpens = await page.locator('#navLinks').evaluate(el => el.classList.contains('open'));
+                functionality.mobileMenuExpanded = await page.locator('#hamburger').getAttribute('aria-expanded');
+                await page.locator('#navLinks a[href="#contact"]').first().click();
+                functionality.mobileMenuClosesOnContact = !(await page.locator('#navLinks').evaluate(el => el.classList.contains('open')));
+                functionality.contactNavigationWorks = await page.evaluate(() => window.location.hash === '#contact');
+              }
+              const layoutWidth = await page.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth
+              }));
+              const duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
+                const ids = nodes.map(node => node.id);
+                return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+              });
+              await page.evaluate(() => window.scrollTo(0, 0));
+              await page.waitForTimeout(500);
+              const heroState = await page.locator('.editorial-hero-visual').getAttribute('data-hero3d-state');
+              const canvasCount = await page.locator('canvas').count();
+              const canvasSize = canvasCount
+                ? await page.locator('canvas').first().evaluate(el => ({
+                    width: el.width,
+                    height: el.height,
+                    rect: el.getBoundingClientRect().toJSON()
+                  }))
+                : null;
+
+              await page.screenshot({
+                path: 'hero-preview-' + device.name + '.png',
+                fullPage: false
+              });
+              await page.screenshot({
+                path: 'hero-preview-' + device.name + '-full.png',
+                fullPage: true
+              });
+
+              console.log(JSON.stringify({
+                device: device.name,
+                pageStatus: response && response.status(),
+                canvasCount,
+                canvasSize,
+                modelResponses: glbResponses,
+                heroState,
+                projectImages,
+                functionality,
+                layoutWidth,
+                duplicateIds,
+                pageErrors
+              }, null, 2));
+
+              if (canvasCount === 0 || !canvasSize || canvasSize.width === 0 || canvasSize.height === 0) {
+                console.error(device.name + ': WebGL canvas missing or has zero size');
+                failed = true;
+              }
+              if (heroState !== 'ready') {
+                console.error(device.name + ': 3D model was not confirmed rendered; state=' + heroState);
+                failed = true;
+              }
+              if (projectImages.some(image => !image.loaded)) {
+                console.error(device.name + ': one or more property images failed to load');
+                failed = true;
+              }
+              if (functionality.missingSectionIds.length || functionality.brokenNavTargets.length || !functionality.enquiryFormPresent || functionality.missingRequiredFields.length || !functionality.whatsappLinkValid) {
+                console.error(device.name + ': website navigation or enquiry configuration check failed: ' + JSON.stringify(functionality));
+                failed = true;
+              }
+              if (device.isMobile && (!functionality.mobileMenuOpens || functionality.mobileMenuExpanded !== 'true' || !functionality.mobileMenuClosesOnContact || !functionality.contactNavigationWorks)) {
+                console.error(device.name + ': mobile menu/contact navigation check failed: ' + JSON.stringify(functionality));
+                failed = true;
+              }
+              if (layoutWidth.document > layoutWidth.viewport + 2) {
+                console.error(device.name + ': horizontal page overflow detected: ' + JSON.stringify(layoutWidth));
+                failed = true;
+              }
+              if (duplicateIds.length) {
+                console.error(device.name + ': duplicate HTML IDs detected: ' + duplicateIds.join(', '));
+                failed = true;
+              }
+              if (!glbResponses.includes(200)) {
+                console.error(device.name + ': 3D model did not return HTTP 200');
+                failed = true;
+              }
+              if (pageErrors.length) {
+                console.error(device.name + ': browser JavaScript errors detected');
+                failed = true;
+              }
+              await page.close();
+            }
+
+            await browser.close();
+            if (failed) process.exit(1);
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          EOF
+          node .hero-preview-test.cjs
+          rm -f .hero-preview-test.cjs
+
+      - name: Upload desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: landmark-estates-cinematic-hero-preview
+          path: |
+            hero-preview-desktop.png
+            hero-preview-mobile.png
+            hero-preview-desktop-full.png
+            hero-preview-mobile-full.png
+            /tmp/landmark-preview-server.log
+          if-no-files-found: warn
+          retention-days: 7
