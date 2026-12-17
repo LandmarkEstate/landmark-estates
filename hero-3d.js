@@ -131,7 +131,7 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
       const narrow = host.clientWidth < 700;
       camera.fov = narrow ? 39 : 34;
       camera.updateProjectionMatrix();
-      baseDistance = Math.max(narrow ? 10.5 : 9.0, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 1.68 : 1.48));
+      baseDistance = Math.max(narrow ? 10.5 : 9.0, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 1.48 : 1.36));
       target.set(0, Math.max(0.55, scaledSize.y * 0.42), 0);
       camera.position.set(baseDistance * 0.82, baseDistance * 0.42, baseDistance);
       camera.lookAt(target);
