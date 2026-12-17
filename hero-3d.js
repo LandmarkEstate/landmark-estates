@@ -133,8 +133,9 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
       camera.updateProjectionMatrix();
       baseDistance = Math.max(narrow ? 13.0 : 11.5, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 2.10 : 2.05));
       // Keep the model to the right of the headline and leave clear breathing room around it.
-      target.set(-0.85, Math.max(0.55, scaledSize.y * 0.42), 0);
-      camera.position.set(target.x + baseDistance * 0.82, target.y + baseDistance * 0.42, target.z + baseDistance);
+      target.set(narrow ? 0 : -0.85, Math.max(0.55, scaledSize.y * 0.42), 0);
+      const horizontalOffset = narrow ? 0.06 : 0.82;
+      camera.position.set(target.x + baseDistance * horizontalOffset, target.y + baseDistance * 0.42, target.z + baseDistance);
       camera.lookAt(target);
       host.dataset.hero3dState = "ready";
       host.dataset.hero3dMeshes = String(meshCount);
@@ -159,7 +160,9 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
     if (modelRoot && modelRadius) {
       const narrow = width < 700;
       baseDistance = Math.max(narrow ? 13.0 : 11.5, modelRadius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * (narrow ? 2.10 : 2.05));
-      camera.position.set(target.x + baseDistance * 0.82, target.y + baseDistance * 0.42, target.z + baseDistance);
+      target.x = narrow ? 0 : -0.85;
+      const horizontalOffset = narrow ? 0.06 : 0.82;
+      camera.position.set(target.x + baseDistance * horizontalOffset, target.y + baseDistance * 0.42, target.z + baseDistance);
       camera.lookAt(target);
       renderOnce();
     }
@@ -196,7 +199,8 @@ import { GLTFLoader } from "https://esm.sh/three@0.161.0/examples/jsm/loaders/GL
     if (modelRoot) {
       const t = time * 0.00012;
       const orbit = Math.sin(t) * 0.055;
-      const desiredX = target.x + baseDistance * 0.82 + Math.sin(orbit + pointerX * 0.035) * baseDistance * 0.025;
+      const horizontalOffset = host.clientWidth < 700 ? 0.06 : 0.82;
+      const desiredX = target.x + baseDistance * horizontalOffset + Math.sin(orbit + pointerX * 0.035) * baseDistance * 0.025;
       const desiredZ = target.z + baseDistance * Math.cos(orbit + pointerX * 0.035);
       const desiredY = target.y + baseDistance * (0.42 + pointerY * 0.018) - scrollProgress * 0.18;
       camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredX, 1.35, delta);
