@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "styles.css"
       - "hero-3d.js"
+      - "project-image-fallback.js"
+      - "assets/green-valley/**"
       - "modern-house-exterior.glb"
       - ".github/workflows/hero-preview-check.yml"
   workflow_dispatch:
@@ -110,6 +112,32 @@ jobs:
               const projectImages = await page.locator('#properties .green-valley-photo').evaluateAll(images =>
                 images.map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth }))
               );
+              const functionality = await page.evaluate(() => {
+                const requiredIds = ['hero', 'properties', 'about', 'services', 'contact'];
+                const navLinks = [...document.querySelectorAll('#navLinks a[href^="#"]')];
+                const brokenNavTargets = navLinks
+                  .map(link => link.getAttribute('href'))
+                  .filter(href => href.length > 1 && !document.querySelector(href));
+                const form = document.getElementById('enquiryForm');
+                const requiredFields = ['customerName', 'customerPhone', 'propertyType'];
+                const missingFields = requiredFields.filter(id => !form?.querySelector('#' + id));
+                const whatsapp = document.querySelector('.whatsapp-button');
+                return {
+                  missingSectionIds: requiredIds.filter(id => !document.getElementById(id)),
+                  brokenNavTargets,
+                  enquiryFormPresent: Boolean(form),
+                  missingRequiredFields: missingFields,
+                  whatsappLinkValid: Boolean(whatsapp && /^https:\\/\\/wa\\.me\\//.test(whatsapp.href))
+                };
+              });
+              if (device.isMobile) {
+                await page.locator('#hamburger').click();
+                functionality.mobileMenuOpens = await page.locator('#navLinks').evaluate(el => el.classList.contains('open'));
+                functionality.mobileMenuExpanded = await page.locator('#hamburger').getAttribute('aria-expanded');
+                await page.locator('#navLinks a[href="#contact"]').first().click();
+                functionality.mobileMenuClosesOnContact = !(await page.locator('#navLinks').evaluate(el => el.classList.contains('open')));
+                functionality.contactNavigationWorks = await page.evaluate(() => window.location.hash === '#contact');
+              }
               const layoutWidth = await page.evaluate(() => ({
                 viewport: document.documentElement.clientWidth,
                 document: document.documentElement.scrollWidth
@@ -147,6 +175,7 @@ jobs:
                 modelResponses: glbResponses,
                 heroState,
                 projectImages,
+                functionality,
                 layoutWidth,
                 duplicateIds,
                 pageErrors
@@ -162,6 +191,14 @@ jobs:
               }
               if (projectImages.some(image => !image.loaded)) {
                 console.error(device.name + ': one or more property images failed to load');
+                failed = true;
+              }
+              if (functionality.missingSectionIds.length || functionality.brokenNavTargets.length || !functionality.enquiryFormPresent || functionality.missingRequiredFields.length || !functionality.whatsappLinkValid) {
+                console.error(device.name + ': website navigation or enquiry configuration check failed: ' + JSON.stringify(functionality));
+                failed = true;
+              }
+              if (device.isMobile && (!functionality.mobileMenuOpens || functionality.mobileMenuExpanded !== 'true' || !functionality.mobileMenuClosesOnContact || !functionality.contactNavigationWorks)) {
+                console.error(device.name + ': mobile menu/contact navigation check failed: ' + JSON.stringify(functionality));
                 failed = true;
               }
               if (layoutWidth.document > layoutWidth.viewport + 2) {
